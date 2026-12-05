@@ -45,14 +45,14 @@
     {
       "name": "luxury.jsonl",
       "type": "luxury",
-      "records": 673,
-      "digest": "09e7c5f34db6fb78"
+      "records": 674,
+      "digest": "1f2ae2603ae4b23b"
     },
     {
       "name": "event_drop.jsonl",
       "type": "event_drop",
       "records": 97,
-      "digest": "8707c1a9f623ec7d"
+      "digest": "f9e0df65052c9cc9"
     },
     {
       "name": "event_vendor.jsonl",
@@ -70,13 +70,13 @@
       "name": "crown_store.jsonl",
       "type": "crown_store",
       "records": 1730,
-      "digest": "266fc4542fbd2f01"
+      "digest": "22c402dd070f0634"
     },
     {
       "name": "recipe.jsonl",
       "type": "recipe",
       "records": 3447,
-      "digest": "06edc8341edfccdc"
+      "digest": "588759ccf3219527"
     },
     {
       "name": "drop.jsonl",
@@ -129,8 +129,8 @@
     {
       "name": "rumour.jsonl",
       "type": "rumour",
-      "records": 353,
-      "digest": "78ad33373c81fc7b"
+      "records": 352,
+      "digest": "1d8c1ce0418c0cb0"
     },
     {
       "name": "ignored.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "f8d3f86840a2e1a8",
+  "digest": "3f0b34c62199b57f",
   "counts": {
     "records": 10215,
     "ids": 12489,
@@ -153,7 +153,7 @@
       "vendor": 1386,
       "pvp_vendor": 84,
       "writ_vendor": 56,
-      "luxury": 673,
+      "luxury": 674,
       "event_drop": 97,
       "event_vendor": 101,
       "crown_crate": 153,
@@ -167,7 +167,7 @@
       "guild_gift": 12,
       "tome_pack": 22,
       "container": 182,
-      "rumour": 353,
+      "rumour": 352,
       "ignored": 343
     }
   }
