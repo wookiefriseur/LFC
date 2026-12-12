@@ -91,6 +91,7 @@ LFCGeneratedConstants={
       ["ZENITHARPARCEL"]=30,
     },
     ["crates"]={
+      ["AETHERIUS"]=41, -- Aetherius
       ["AKA_ALDU"]=7, -- Akatosh vs. Alduin
       ["ALLMAKER"]=12, -- All-Maker
       ["ANU_PAD"]=3, -- Anu vs. Padomay
@@ -635,6 +636,7 @@ LFCGeneratedConstants={
       [38]={["crate"]=4}, -- DWEMER - Dwarven
       [39]={["crate"]=2}, -- WILD_HUNT - Wild Hunt
       [40]={["crate"]=68}, -- HARBINGERS - Harbingers of the Divine
+      [41]={["crate"]=69}, -- AETHERIUS - Aetherius
     },
     ["crown_store_subtypes"]={},
     ["currencies"]={},
@@ -1095,6 +1097,7 @@ LFCGeneratedConstants={
       [38]="DWEMER", -- Dwarven
       [39]="WILD_HUNT", -- Wild Hunt
       [40]="HARBINGERS", -- Harbingers of the Divine
+      [41]="AETHERIUS", -- Aetherius
     },
     ["crown_store_subtypes"]={[1]="housing_editor"},
     ["currencies"]={
@@ -1490,5 +1493,5 @@ LFCGeneratedConstants={
       {nil,2},
     },
   },
-  ["vocabulary"]="e301a650449128e724cdcfefa6148ed2c396224be594b4bc65c01e98d7e9e1e7",
+  ["vocabulary"]="67335c38fba277413c52930aa7f96d03c15906405f497a6eecf21ad1785b628d",
 }

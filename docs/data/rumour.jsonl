@@ -265,13 +265,6 @@
 {"id":117835,"blueprint":227449,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":203898,"blueprint":227453,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":224945,"blueprint":225156,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227217,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227218,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227219,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227220,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227221,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227222,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227223,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227224,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227225,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227226,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
@@ -284,7 +277,6 @@
 {"id":227234,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227235,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227236,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
-{"id":227373,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227374,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227375,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}
 {"id":227376,"source":{"type":"rumour"},"cost":[],"availability":{"version":"NONE"}}

@@ -3,7 +3,6 @@
 {"id":125480,"source":{"type":"crown_crate","crate":"DWEMER"},"cost":[],"availability":{"version":"MORROWIND"}}
 {"id":125654,"source":{"type":"crown_crate","crate":"DWEMER"},"cost":[],"availability":{"version":"MORROWIND"}}
 {"id":126039,"source":{"type":"crown_crate","crate":"DWEMER"},"cost":[],"availability":{"version":"MORROWIND"}}
-{"id":126132,"source":{"type":"crown_crate","crate":"UNKNOWN"},"cost":[],"availability":{"version":"MORROWIND"}}
 {"id":130189,"source":{"type":"crown_crate","crate":"REAPER"},"cost":[],"availability":{"version":"REACH"}}
 {"id":130190,"source":{"type":"crown_crate","crate":"REAPER"},"cost":[],"availability":{"version":"REACH"}}
 {"id":130192,"source":{"type":"crown_crate","crate":"REAPER"},"cost":[],"availability":{"version":"REACH"}}
@@ -151,3 +150,10 @@
 {"id":225349,"source":{"type":"crown_crate","crate":"HARBINGERS"},"cost":[],"availability":{"version":"ECHOES"}}
 {"id":225350,"source":{"type":"crown_crate","crate":"HARBINGERS"},"cost":[],"availability":{"version":"ECHOES"}}
 {"id":119690,"source":{"type":"crown_crate","crate":"WILD_HUNT"},"cost":[],"availability":{"version":"STONET"}}
+{"id":227220,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227221,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227222,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227219,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227223,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227217,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
+{"id":227218,"source":{"type":"crown_crate","crate":"AETHERIUS"},"cost":[],"availability":{"version":"ECHOES"}}
