@@ -1459,6 +1459,12 @@
       "crate": 68,
       "season": "2026-09",
       "name": "Harbingers of the Divine"
+    },
+    {
+      "symbol": "AETHERIUS",
+      "crate": 69,
+      "season": "2026-12",
+      "name": "Aetherius"
     }
   ],
   "packs": [

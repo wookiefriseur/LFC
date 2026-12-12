@@ -264,7 +264,6 @@
 {"id":151899,"source":{"type":"drop","locations":[{"location":"NELSWEYR"}],"subtype":"wardrobe"},"cost":[],"availability":{"version":"KITTY"}}
 {"id":151900,"source":{"type":"drop","locations":[{"location":"NELSWEYR"}],"subtype":"cabinet"},"cost":[],"availability":{"version":"KITTY"}}
 {"id":151900,"source":{"type":"drop","locations":[{"location":"NELSWEYR"}],"subtype":"wardrobe"},"cost":[],"availability":{"version":"KITTY"}}
-{"id":153563,"source":{"type":"drop"},"cost":[],"availability":{"version":"KITTY"}}
 {"id":161204,"source":{"type":"drop","locations":[{"location":"WROTHGAR"}],"subtype":"scryable"},"cost":[],"availability":{"version":"SKYRIM"}}
 {"id":161205,"source":{"type":"drop","locations":[{"location":"COLDH"}],"subtype":"scryable"},"cost":[],"availability":{"version":"SKYRIM"}}
 {"id":161206,"source":{"type":"drop","locations":[{"location":"GREENSHADE"}],"subtype":"scryable"},"cost":[],"availability":{"version":"SKYRIM"}}
