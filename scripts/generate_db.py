@@ -42,6 +42,18 @@ def render_locale(enums, english):
     require(LOCALE_END in rest, 'English locale string markers are reversed')
     _, after = rest.split(LOCALE_END)
     manual = extract_strings((before + after).splitlines())
+    notes = enums.get('note_strings', [])
+    keys = set()
+    names = set()
+    for entry in notes:
+        key, name = entry['symbol'], entry['name']
+        require(key == entry['si'] and re.fullmatch(r'SI_FURC_NOTE_[A-Z][A-Z0-9_]*', key),
+                f'invalid note key: {key}')
+        require(key not in manual and key not in keys, f'duplicate note key: {key}')
+        require(name.strip() and name.strip().casefold() not in names, f'duplicate or empty note: {name}')
+        require("^" not in name and " + " not in name, f"invalid prose note: {name}")
+        keys.add(key)
+        names.add(name.strip().casefold())
     generated = {}
     for entries in enums.values():
         if not isinstance(entries, list):
@@ -50,6 +62,7 @@ def render_locale(enums, english):
             if not isinstance(entry, dict):
                 continue
             key = entry.get('si', '')
+            require(key not in keys or entries is notes, f'note key already in use: {key}')
             # Game-owned SI_* constants already exist in the client.
             if not key.startswith('SI_FURC_') or key in manual:
                 continue
@@ -252,6 +265,8 @@ class Catalogue:
             return result
         if field == 'note':
             require(isinstance(value, str), 'source.note must be text')
+            if value.startswith('SI_FURC_NOTE_'):
+                return self.enum('note_strings', value)
         elif field == 'leads':
             require(type(value) is bool, 'leads must be boolean')
         elif field == 'houses':

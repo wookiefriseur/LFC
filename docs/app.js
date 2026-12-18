@@ -9,7 +9,7 @@ import {
   labelOf, entryOf, noteLabel, crateLabel, recordsForItem, placementsText,
   isUnknownId, setZoneNameLookup, setStrings, mirror,
 } from "./data.js";
-import { renderForm, partitionFields, SITE_ONLY_FIELDS, MIXED } from "./form.js";
+import { saveNoteDefinition, renderForm, partitionFields, SITE_ONLY_FIELDS, MIXED } from "./form.js";
 import {
   DirtyBuffer, buildIssueBody, buildIssueParts, buildIssueURL, suggestTitle, PART_ORDER_NOTE, serialiseDiff,
   MAX_ISSUE_URL_LENGTH, ISSUE_REPO,
@@ -1475,6 +1475,7 @@ function renderDetail() {
   };
   // The id is editable only on a new record: an update line for a changed id is addressed to the new id and silently edits another item's record. `idPrefix` keeps DOM ids from colliding with a quick-edit modal open over it.
   formEl = renderForm(state.editing, state.enums, onChange, {
+    records: withoutDeleted(state.records, state.buffer),
     allowIdEdit: !!state.editing._isNew,
     // Puts the raw schema path in each label's title.
     partition: "open",
@@ -1813,6 +1814,8 @@ function commitEdit() {
         return;
       }
     }
+    const noteError = saveNoteDefinition(e, state);
+    if (noteError) { formMessage(noteError); return; }
     const clone = deepClone(e);
     delete clone._isNew;
     delete clone._pairFrom;
@@ -1843,6 +1846,8 @@ function commitEdit() {
     }
   } else {
     const before = state.index.get(state.selectedKey);
+    const noteError = saveNoteDefinition(e, state);
+    if (noteError) { formMessage(noteError); return; }
     const after = deepClone(e);
     // Addressed to the file the row is in; the serializer emits delete + add for a source change.
     state.buffer.update(e._key, clean(before), clean(after), before._category);

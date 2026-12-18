@@ -1,5 +1,12 @@
 {
   "schema_version": 2,
+  "note_strings": [
+    {
+      "symbol": "SI_FURC_NOTE_NO_LONGER_SOLD",
+      "si": "SI_FURC_NOTE_NO_LONGER_SOLD",
+      "name": "No longer sold"
+    }
+  ],
   "source_types": [
     "vendor",
     "pvp_vendor",

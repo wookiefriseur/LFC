@@ -281,14 +281,14 @@ export function isUnknownId(enums, field, value) {
 // A places symbol in source.note is legacy (it belongs in a placement's `place`); this detects it for the validator and the health screen.
 export function isNoteSymbol(enums, note) {
   if (typeof note !== "string" || note === "") return false;
-  return symbolsOf(enums, "places").includes(note);
+  return !!strings.en?.[note] || !!entryOf(enums, "note_strings", note) || symbolsOf(enums, "places").includes(note);
 }
 
 export function noteLabel(enums, note) {
   if (note == null) return "";
-  if (isNoteSymbol(enums, note)) return labelOf(enums, "places", note);
+  if (entryOf(enums, "places", note)) return labelOf(enums, "places", note);
   // A note may name a string instead of carrying text
-  return (STRING_ID.test(note) && stringOf(note)) || String(note);
+  return (STRING_ID.test(note) && stringOf(note)) || entryOf(enums, "note_strings", note)?.name || String(note);
 }
 
 export function placementText(enums, p) {

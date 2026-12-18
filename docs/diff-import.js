@@ -3,7 +3,7 @@ import { DIFF_VERSION, MUTABLE_FIELDS } from "./diff.js";
 import { canonicalSource, findDuplicateRecord } from "./validate.js";
 import { NAME_KINDS, GAME_LOCALES } from "./reference-data.js";
 import { mirror, newKey, checkTranslation } from "./data.js";
-import { queueEnumValue } from "./maintenance.js";
+import { noteDefinitionError, queueEnumValue } from "./maintenance.js";
 import { interfaceTranslationOf, checkInterfaceText } from "./lexicon.js";
 import { itemDetailsChanges } from "./discovery.js";
 import { isName } from "./names-dump.js";
@@ -124,6 +124,10 @@ export function planDiff(lines, ctx) {
           if (JSON.stringify(found) !== JSON.stringify(entry)) throw new Error(`${line.value} is already in ${line.enum} with different details`);
           warnings.push(`line ${lineNo}: ${line.value} is already in ${line.enum}`);
           continue;
+        }
+        if (line.enum === "note_strings") {
+          const error = noteDefinitionError(enums, line.value, line.meta);
+          if (error) throw new Error(error);
         }
         list.push(entry);
         steps.push({ op: "add-enum", enumName: line.enum, value: line.value, meta: line.meta ?? null });

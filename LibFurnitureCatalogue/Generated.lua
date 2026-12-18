@@ -102,6 +102,9 @@ local function placements(values)
   return result
 end
 local function note(value)
+  if type(value) == "number" then
+    return resolve("note_strings", value)
+  end
   if value == "LEVELUP_REWARD" then
     return SI_FURC_SRC_LVLUP
   end

@@ -1,8 +1,9 @@
 // The quick-edit modal is a view: it renders through the same renderForm() as Batch edit with a reduced partition, validates with validateRecord() and saves through state.buffer.update(). Which fields a record shows is renderForm()'s decision; no per-type field list lives here.
 
+import { saveNoteDefinition } from "./form.js";
 import { labelFor, sourceTypeLabel, subtypeVocab, t, tn } from "./lexicon.js";
 import { entryOf, mirror } from "./data.js";
-import { messageFor, sourceEnumFields } from "./validate.js";
+import { messageFor, sourceEnumFields, withoutDeleted } from "./validate.js";
 
 const FOCUSABLE = [
   "a[href]",
@@ -90,6 +91,7 @@ function render(key) {
     ui.timer = setTimeout(() => { ui.timer = null; paint(); }, 200);
   };
   const formEl = deps.renderForm(ui.draft, state.enums, onChange, {
+    records: withoutDeleted(state.records, state.buffer),
     partition: "reduced",
     allowIdEdit: false,
     allowTypeChange: false,
@@ -299,6 +301,8 @@ function save() {
   const beforeSigs = new Set(ui.before.map(sig));
   if (errors.some((f) => !beforeSigs.has(sig(f)))) { paint(); return; }
 
+  const noteError = saveNoteDefinition(ui.draft, state);
+  if (noteError) { ui.status.textContent = noteError; return; }
   state.buffer.update(key, before, after, live._category);
   mirror(live, after);
   deps.applyFilters();

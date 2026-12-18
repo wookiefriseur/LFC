@@ -1,6 +1,6 @@
 import {
   computeSourcelessIds, isPlaceholderName,
-  symbolOf, entryOf, isNoteSymbol,
+  libraryStrings, symbolOf, entryOf, isNoteSymbol,
 } from "./data.js";
 import { buildTaxonomy, leafOf, renderSourcesSection } from "./taxonomy.js";
 import { tabChanged } from "./masks.js";
@@ -19,6 +19,7 @@ const CODE_WORD_RE = /^[A-Z][A-Z0-9_]*$/;
 
 // Where a vocabulary's values turn up in a record - used to count the buffered records that depend on a pending `add-enum` value.
 const ENUM_DEP_VALUES = {
+  note_strings: (r) => [r.source?.note],
   places: (r) => [r.source?.note],
   versions: (r) => [r.availability?.version],
   currencies: (r) => (Array.isArray(r.cost) ? r.cost : []).map((c) => c?.currency),
@@ -69,6 +70,11 @@ function nextFreeInt(list, key) {
 }
 
 export const ENUM_KINDS = [
+  {
+    key: "note_strings", path: "source.note", label: "Reusable notes",
+    meta: [siField("the same SI_FURC_NOTE_ key as the symbol"),
+      nameField("the English wording shown to players", true)],
+  },
   {
     key: "vendors", path: "source.vendor",
     meta: [
@@ -187,6 +193,17 @@ export function nextFreeIntFor(enums, enumName, key) {
   return nextFreeInt(enums?.[enumName] || [], key);
 }
 
+export function noteDefinitionError(enums, key, meta) {
+  if (!/^SI_FURC_NOTE_[A-Z][A-Z0-9_]*$/.test(key) || meta?.si !== key)
+    return "Use the same SI_FURC_NOTE_ key for the symbol and string ID.";
+  if (libraryStrings().en?.[key]) return "This string ID already exists.";
+  const wording = meta.name?.trim();
+  if (!wording || /\^| \+ /.test(wording)) return "Enter a plain note without a packing marker or source separator.";
+  if ((enums.note_strings || []).some(entry => entry.name.trim().toLowerCase() === wording.toLowerCase()))
+    return "Choose the existing note with this wording.";
+  return "";
+}
+
 /**
  * Queue one new vocabulary value. Refuses a symbol that is malformed, already in the vocabulary or already queued this session; otherwise writes the `add-enum` buffer entry and mirrors the value into the live enums so the rest of the session can use it immediately.
  * @returns {{ok: true, key: string} | {ok: false, error: string}}
@@ -196,6 +213,10 @@ export function queueEnumValue(state, enumName, symbol, meta = null) {
     return { ok: false, error:
       "the value has to be an UPPERCASE symbol - letters, digits and " +
       "underscores, starting with a letter." };
+  }
+  if (enumName === "note_strings") {
+    const error = noteDefinitionError(state.enums, symbol, meta);
+    if (error) return { ok: false, error };
   }
   const existing = (state.enums?.[enumName] || [])
     .map((v) => (typeof v === "string" ? v : v?.symbol));
@@ -1024,11 +1045,11 @@ export function maintenanceMask(deps) {
     const b = elem("button", {
       class: "btn-mini maint-secondary",
       title: "Open the Vocabulary section with this note prefilled as a new " +
-             "enums.places entry.",
+             "reusable note.",
     }, "Promote to a vocabulary entry");
     b.addEventListener("click", () => {
       showSection("vocab");
-      prefillVocabulary("places", String(text));
+      prefillVocabulary("note_strings", String(text));
     });
     return b;
   }
@@ -1264,17 +1285,16 @@ export function maintenanceMask(deps) {
     ksel.value = kindKey;
     renderMetaFields();
     renderExistingEnum();
-    const symbol = suggestSymbol(text);
+    const symbol = "SI_FURC_NOTE_" + suggestSymbol(text);
     $("#maint-enum-value").value = symbol;
     const nameEl = $("#maint-enum-meta-name");
     if (nameEl) nameEl.value = text;
     highlightDuplicateChip();
     const status = $("#maint-enum-status");
     status.className = "muted";
-    status.textContent =
-      `Prefilled from “${truncate(text, 60)}”. Add the SI string id, and ` +
-      `check whether an existing entry already covers it.`;
+    status.textContent = "Check whether an existing note already covers this wording.";
     const si = $("#maint-enum-meta-si");
+    if (si) si.value = symbol;
     (si || $("#maint-enum-value")).focus();
   }
 
@@ -1348,6 +1368,7 @@ export function maintenanceMask(deps) {
       }
 
       const rm = elem("button", { class: "btn-mini" }, "remove");
+      rm.disabled = e.enumName === "note_strings" && dependents > 0;
       rm.addEventListener("click", () => {
         // Drop the buffer entry and undo the in-memory enum mirror.
         state.buffer.entries.delete(e.key);

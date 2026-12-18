@@ -1,7 +1,7 @@
 -- DO NOT MANUALLY EDIT THIS FILE, USE THE WEBINTERFACE PIPELINE INSTEAD
 
 local C=assert(LFCGeneratedConstants,"load GeneratedConstants.lua first")
-assert(C.format==1 and C.vocabulary=="67335c38fba277413c52930aa7f96d03c15906405f497a6eecf21ad1785b628d","generated vocabulary mismatch")
+assert(C.format==1 and C.vocabulary=="9cbb60b89135c91e4bbfdb3df080da3ffe3f127b4b68120fb0902fe9745a1b21","generated vocabulary mismatch")
 LFCGeneratedDatabase={format=1,vocabulary=C.vocabulary,
 items={
   [87709]={1152,2,0,{11,2,{},nil,nil,nil,nil,nil,nil,nil,0,nil,nil,nil,"LEVELUP_REWARD"},{8,2,{{5,65}},nil,nil,nil,nil,nil,1}}, -- Imperial Brazier, Spiked
@@ -4671,7 +4671,7 @@ items={
   [151875]={128,11,0,{8,11,{{5,560}},nil,nil,nil,nil,nil,1}}, -- Elsweyr Bridge, Ancient Stone
   [151876]={128,11,0,{8,11,{{5,590}},nil,nil,nil,nil,nil,1}}, -- Elsweyr Tent, Caravan
   [151877]={128,11,0,{8,11,{{5,590}},nil,nil,nil,nil,nil,1}}, -- Elsweyr Canopy, Bazaar
-  [151878]={128,11,0,{8,11,{{5,450}},nil,nil,nil,nil,nil,1,nil,nil,nil,nil,nil,"has been removed from game"}}, -- Elsweyr Canopy, Peaked
+  [151878]={128,11,0,{8,11,{{5,450}},nil,nil,nil,nil,nil,1,nil,nil,nil,nil,nil,1}}, -- Elsweyr Canopy, Peaked
   [151879]={4224,11,0,{13,11,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{6399}},{8,11,{{5,560}},nil,nil,nil,nil,nil,1}}, -- Cactus, Lunar Tendrils
   [151880]={4224,11,0,{13,11,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{6399}},{8,11,{{5,640}},nil,nil,nil,nil,nil,1}}, -- Cactus, Lunar Branching
   [151881]={4224,11,0,{13,11,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{6399}},{8,11,{{5,640}},nil,nil,nil,nil,nil,1}}, -- Cactus, Lunar Branching Tall

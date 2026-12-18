@@ -278,6 +278,9 @@ LFCGeneratedConstants={
       ["WROTHGAR"]=57,
       ["WSKYRIM"]=58,
     },
+    ["note_strings"]={
+      ["SI_FURC_NOTE_NO_LONGER_SOLD"]=1, -- No longer sold
+    },
     ["npc_classes"]={
       ["CLASS_ALCHEMIST"]=1,
       ["CLASS_ARTISAN"]=2,
@@ -723,6 +726,9 @@ LFCGeneratedConstants={
       [58]={["zone"]=1160}, -- WSKYRIM
       [59]={["zone"]=1570}, -- VOYAGE_ON_THE_ABECEAN_SEA
       [60]={["zone"]=1583}, -- NOWHERE
+    },
+    ["note_strings"]={
+      [1]={["si"]="SI_FURC_NOTE_NO_LONGER_SOLD"}, -- SI_FURC_NOTE_NO_LONGER_SOLD - No longer sold
     },
     ["npc_classes"]={
       [1]={["si"]="SI_MONSTERSOCIALCLASS2"}, -- CLASS_ALCHEMIST
@@ -1244,6 +1250,9 @@ LFCGeneratedConstants={
       [59]="VOYAGE_ON_THE_ABECEAN_SEA",
       [60]="NOWHERE",
     },
+    ["note_strings"]={
+      [1]="SI_FURC_NOTE_NO_LONGER_SOLD", -- No longer sold
+    },
     ["npc_classes"]={
       [1]="CLASS_ALCHEMIST",
       [2]="CLASS_ARTISAN",
@@ -1493,5 +1502,5 @@ LFCGeneratedConstants={
       {nil,2},
     },
   },
-  ["vocabulary"]="67335c38fba277413c52930aa7f96d03c15906405f497a6eecf21ad1785b628d",
+  ["vocabulary"]="9cbb60b89135c91e4bbfdb3df080da3ffe3f127b4b68120fb0902fe9745a1b21",
 }

@@ -3,11 +3,12 @@
 
 import {
   versionsDesc, versionLabel, cratesDesc, crateLabel, latestVersion,
-  symbolOf, symbolsOf, entryOf, labelOf, placementsText, effectivePlacements,
+  libraryStrings, symbolOf, symbolsOf, entryOf, labelOf, placementsText, effectivePlacements,
 } from "./data.js";
 import {
   labelFor, tipFor, sourceTypeLabel, orderedSourceTypes, valueLabel, subtypeVocab, NOT_IN_GAME_DATA, t,
 } from "./lexicon.js";
+import { queueEnumValue } from "./maintenance.js";
 import { messageFor, SOURCE_ENUM_FIELD, allowedSourceFields } from "./validate.js";
 
 // Which side of the build a field lands on: "game" reaches the in-game addon DB, "browser" is stripped.
@@ -559,32 +560,100 @@ function renderCostRows(ctx) {
 
 // source.note
 
+const draftNotes = new WeakMap();
+
+// Attach a new definition to the same contribution only when its record is saved.
+export function saveNoteDefinition(record, state) {
+  const draft = draftNotes.get(record);
+  if (!draft) {
+    const key = record.source?.note;
+    if (key?.startsWith("SI_FURC_NOTE_") && !state.enums.note_strings?.some(e => e.symbol === key))
+      return t("form.note.missing");
+    return "";
+  }
+  const key = record.source.note;
+  if (key !== "SI_FURC_NOTE_" + draft.suffix) return "";
+  if (!draft.confirmed) return t("form.note.confirm");
+  if (!/^[A-Z][A-Z0-9_]*$/.test(draft.suffix)) return t("form.note.invalid_key");
+  const existing = state.enums.note_strings.find(e => e.symbol === key);
+  if (existing?.name === draft.text) return "";
+  if (existing || libraryStrings().en?.[key]) return t("form.note.collision");
+  const meta = { si: key, name: draft.text };
+  const result = queueEnumValue(state, "note_strings", key, meta);
+  if (!result.ok) return result.error;
+  draftNotes.delete(record);
+  return "";
+}
+
 function renderNoteField(ctx, id) {
   const source = ctx.record.source;
   const wrap = h("div", { class: "note-field" });
   const mixed = source.note === MIXED;
-  const txt = h("input", {
-    type: "text", id,
-    value: mixed ? "" : source.note ?? "",
-    placeholder: mixed ? mixedLabel()
-      : t(NOTE_PLACEHOLDER[source.type] || "form.note.placeholder"),
-    "data-field": "source.note",
-  });
-  const empty = () => {
-    if (mixed) source.note = MIXED;
-    else delete source.note;
+  const choices = new Map((ctx.enums.note_strings || []).map(e => [e.symbol, e.name]));
+  const english = libraryStrings().en || {};
+  const uses = new Map();
+  for (const row of ctx.opts.records || []) {
+    const key = row.source?.note;
+    if (!key) continue;
+    if (!uses.has(key)) uses.set(key, []);
+    uses.get(key).push(row.id ?? row.blueprint);
+    if (english[key]) choices.set(key, english[key]);
+  }
+  const pending = draftNotes.get(ctx.record);
+  const current = mixed ? "" : source.note || "";
+  const txt = h("input", { type: "text", id, list: id + "-choices",
+    value: pending?.text ?? choices.get(current) ?? current,
+    placeholder: t(NOTE_PLACEHOLDER[source.type] || "form.note.placeholder"),
+    "data-field": "source.note" });
+  const list = h("datalist", { id: id + "-choices" });
+  for (const [key, name] of choices) {
+    list.append(h("option", { value: name, label: key + " (" + (uses.get(key)?.length || 0) + ")" }));
+  }
+  const usedBy = h("details", {});
+  const showUses = key => {
+    const ids = uses.get(key) || [];
+    usedBy.hidden = !ids.length;
+    usedBy.replaceChildren(h("summary", {}, t("form.note.uses", { n: ids.length })),
+      h("span", {}, [...new Set(ids)].join(", ")));
   };
-  txt.addEventListener("input", (e) => {
-    const raw = e.target.value.trim();
-    if (raw === "") empty();
-    else source.note = raw;
+  showUses(current);
+  const suffix = h("input", { type: "text", value: pending?.suffix || "",
+    "aria-label": t("form.note.key"), pattern: "[A-Z][A-Z0-9_]*" });
+  const confirm = h("input", { type: "checkbox", checked: pending?.confirmed });
+  const keyRow = h("div", { hidden: !pending },
+    h("label", {}, h("span", { class: "muted" }, "SI_FURC_NOTE_"), suffix),
+    h("label", {}, confirm, t("form.note.create")));
+  confirm.addEventListener("change", () => {
+    const draft = draftNotes.get(ctx.record);
+    if (draft) draft.confirmed = confirm.checked;
     ctx.onChange();
   });
-  wrap.append(h("div", { class: "note-combo" }, txt, clearLink(() => {
-    txt.value = "";
-    empty();
+  const update = (suggest) => {
+    const text = txt.value.trim();
+    const match = [...choices].find(([key, name]) =>
+      key === text || name.trim().toLowerCase() === text.toLowerCase());
+    draftNotes.delete(ctx.record);
+    keyRow.hidden = !text || !!match;
+    showUses(match?.[0]);
+    if (!text) {
+      if (mixed) source.note = MIXED;
+      else delete source.note;
+    } else if (match) {
+      source.note = match[0];
+    } else {
+      if (suggest) suffix.value = text.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      source.note = "SI_FURC_NOTE_" + suffix.value;
+      confirm.checked = false;
+      draftNotes.set(ctx.record, { text, suffix: suffix.value, confirmed: false });
+    }
     ctx.onChange();
-  })));
+  };
+  txt.addEventListener("input", () => update(true));
+  suffix.addEventListener("input", () => update(false));
+  wrap.append(h("div", { class: "note-combo" }, txt, list, clearLink(() => {
+    txt.value = "";
+    update(true);
+  })), keyRow, usedBy);
   return wrap;
 }
 

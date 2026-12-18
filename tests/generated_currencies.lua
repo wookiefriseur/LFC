@@ -49,12 +49,18 @@ for name in pairs(expected) do
   count = count + 1
   symbols[count] = name
   items[count] = { 1, 2, 0, { 1, 2, { { count, 25 } } } }
+  if name == "CROWNS" then
+    items[count][4][8] = 1 -- First source field is the note id
+  end
 end
+env.SI_FURC_NOTE_TEST_EXISTING = 900001
+
 env.LFCGeneratedConstants = {
   rowFields = { "sources", "version", "blueprint" },
   recordFields = { "type", "version", "cost", "last_seen", "rarity", "container", "blueprint" },
   sourceFieldOffset = 7,
-  sourceFields = {},
+  sourceFields = { "note" },
+  metadata = { note_strings = { { si = "SI_FURC_NOTE_TEST_EXISTING" } } },
   sourceVocabularies = {},
   symbols = { source_types = { "drop" }, currencies = symbols },
 }
@@ -64,7 +70,10 @@ setfenv(chunk, env)
 chunk()
 for id, name in ipairs(symbols) do
   local record = env.LibFurnitureCatalogue.Internal.Generated.Records(id)[1]
-  assert(record.cost.currency == expected[name], name)
+  assert(record.cost.currency == expected[name] and record.cost.amount == 25, name)
+  if name == "CROWNS" then
+    assert(record.source.note == env.SI_FURC_NOTE_TEST_EXISTING)
+  end
 end
 
 -- The published API promises packs is always a list

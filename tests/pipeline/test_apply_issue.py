@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
@@ -44,6 +45,22 @@ class IssueApplicationTests(unittest.TestCase):
         return {str(p.relative_to(ROOT)): p.read_bytes()
                 for folder in ('docs/data', 'docs/reference-data', 'LibFurnitureCatalogue/data')
                 for p in (ROOT / folder).rglob('*') if p.is_file()}
+
+    def test_reusable_note_definition_and_record_apply_together(self):
+        token = uuid.uuid4().hex
+        key = 'SI_FURC_NOTE_TEST_' + token.upper()
+        name = 'Test note ' + token
+        definition = {'v': 1, 'op': 'add-enum', 'enum': 'note_strings', 'value': key,
+                      'meta': {'si': key, 'name': name}}
+        row = {'id': 999994, 'source': {'type': 'drop', 'note': key}, 'cost': [],
+               'availability': {'version': 'HOMESTEAD'}}
+        edit = {'v': 1, 'op': 'add', 'id': row['id'], 'category': 'drop', 'record': row}
+        files, _ = self.run_plan(edit, definition)
+        self.assertEqual(json.loads(files['docs/data/strings.json'])['en'][key], name)
+        self.assertIn(key.encode(), files['LibFurnitureCatalogue/data/GeneratedConstants.lua'])
+        self.assertNotIn(key.encode(), files['LibFurnitureCatalogue/data/GeneratedDatabase.lua'])
+        with self.assertRaisesRegex(ValueError, 'unknown note_strings'):
+            self.run_plan(edit)
 
     def test_single_update_minimal_deterministic_and_no_writes(self):
         before = self.snapshot()

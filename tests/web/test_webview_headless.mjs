@@ -437,6 +437,46 @@ test("batch edit: the form renders note, rarity and notes, and follows source.ty
   assertAtLeast(notes, 1, "note combo missing after a source.type switch");
 });
 
+test("reusable notes require confirmation and save a key alongside its definition", async (page) => {
+  const result = await page.evaluate(async () => {
+    const { renderForm, saveNoteDefinition } = await import("./form.js");
+    const { DirtyBuffer } = await import("./diff.js");
+    const { libraryStrings, setStrings } = await import("./data.js");
+    const enums = await (await fetch("./data/enums.json")).json();
+    const key = "SI_FURC_NOTE_TEST_EXISTING";
+    enums.note_strings = [{ symbol: key, si: key, name: "Existing note" }];
+    const record = { id: 999994, source: { type: "drop", note: key }, cost: [], availability: { version: "HOMESTEAD" } };
+    const previous = libraryStrings();
+    setStrings({ en: { [key]: "Existing note" } });
+    try {
+      const state = { enums, buffer: new DirtyBuffer() };
+      const form = renderForm(record, enums, () => {}, { records: [record] });
+      document.body.append(form);
+      const text = form.querySelector('[data-field="source.note"]');
+      const enter = value => { text.value = value; text.dispatchEvent(new Event("input")); };
+      const start = text.value;
+      enter("existing note");
+      const existing = record.source.note;
+      enter("Test renewable note");
+      const blocked = !!saveNoteDefinition(record, state) && state.buffer.size() === 0;
+      form.querySelector(".note-field input[type=checkbox]").click();
+      const saved = saveNoteDefinition(record, state);
+      const definition = state.buffer.list()[0];
+      enter("");
+      form.remove();
+      return { start, existing, blocked, saved, definition, cleared: !record.source.note };
+    } finally {
+      setStrings(previous);
+    }
+  });
+  assertEq(result.start, "Existing note", "published key shows its wording");
+  assertEq(result.existing, "SI_FURC_NOTE_TEST_EXISTING", "exact wording reuses the key");
+  assert(result.blocked && result.cleared, "creation and removal must be explicit");
+  assertEq(result.saved, "", "confirmed note rejected");
+  assertEq(result.definition.value, "SI_FURC_NOTE_TEST_RENEWABLE_NOTE", "generated key");
+  assertEq(result.definition.meta.name, "Test renewable note", "English definition lost");
+});
+
 test("Batch edit Discard only resets unsaved draft changes", async (page) => {
   try {
     await page.reload({ waitUntil: "domcontentloaded" });

@@ -92,6 +92,9 @@ for name, expected in pairs(heads) do
 end
 assert(constants.sourceFieldOffset == #heads.recordFields, "source field offset mismatch")
 local function sourceValue(kind, field, value)
+  if field == "note" and type(value) == "number" then
+    return symbol("note_strings", value)
+  end
   local vocabulary = vocabularies[field] or (field == "subtype" and kind .. "_subtypes")
   if vocabulary then
     if type(value) ~= "table" then

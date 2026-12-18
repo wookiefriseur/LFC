@@ -147,6 +147,7 @@
         "meta": { "$ref": "#/$defs/enumMeta" }
       },
       "allOf": [
+        { "$ref": "#/$defs/metaFor/note_strings" },
         { "$ref": "#/$defs/metaFor/vendors" },
         { "$ref": "#/$defs/metaFor/locations" },
         { "$ref": "#/$defs/metaFor/places" },
@@ -370,6 +371,11 @@
       }
     },
     "metaFor": {
+      "note_strings": {
+        "if": { "properties": { "enum": { "const": "note_strings" } }, "required": ["enum"] },
+        "then": { "required": ["meta"], "properties": { "meta": {
+          "required": ["si", "name"], "propertyNames": { "enum": ["si", "name"] } } } }
+      },
       "description": "One conditional per vocabulary: which keys its entry may carry and which it must. This table and the editor's own ENUM_KINDS state the same fact, and tools/test_diff_schema.mjs is what stops them drifting.",
       "vendors": {
         "if": { "properties": { "enum": { "const": "vendors" } }, "required": ["enum"] },

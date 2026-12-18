@@ -933,7 +933,7 @@ export function browseMask(deps) {
     const sym = isNoteSymbol(state.enums, value);
     return elem("span", {
       class: sym ? "note-symbol" : "note-freetext",
-      title: sym ? `${value} · enums.places` : String(value),
+      title: String(value),
     }, plainLabel(noteLabel(state.enums, value)));
   }
 
