@@ -28,8 +28,9 @@ local function copy(value)
   end
   return result
 end
+env._G = env
 env.ZO_DeepTableCopy = copy
-env.LibFurnitureCatalogue = { Internal = { Constants = { ItemSources = { DROP = 14 }, SOURCE_PRIORITY = {} } } }
+env.LibFurnitureCatalogue = { Internal = { Constants = { NpcIds = {}, ItemSources = { DROP = 14 }, SOURCE_PRIORITY = {} } } }
 local expected = {
   GOLD = 1,
   AP = 2,
@@ -57,7 +58,7 @@ env.LFCGeneratedConstants = {
   sourceVocabularies = {},
   symbols = { source_types = { "drop" }, currencies = symbols },
 }
-env.LFCGeneratedDatabase = { items = items }
+env.LFCGeneratedDatabase = { items = items, rumours = {}, blueprints = {} }
 local chunk = assert(loadfile(root .. "/LibFurnitureCatalogue/Generated.lua"))
 setfenv(chunk, env)
 chunk()
@@ -87,3 +88,24 @@ for i, field in ipairs(env.LFCGeneratedConstants.sourceFields) do
 end
 local packs = env.LibFurnitureCatalogue.Internal.Generated.Records(225351)[1].source.packs
 assert(type(packs) == "table" and #packs == 1 and packs[1] == 225361)
+
+-- Plain text must neither trigger undefined-global hooks nor pick up an unrelated global.
+local row = env.LFCGeneratedDatabase.items[225351][4]
+for i, field in ipairs(env.LFCGeneratedConstants.sourceFields) do
+  if field == "note" then
+    local column = env.LFCGeneratedConstants.sourceFieldOffset + i
+    local previous = row[column]
+    env.Clothing = 42
+    local fallback = getmetatable(env).__index
+    getmetatable(env).__index = function(t, key)
+      assert(key ~= "Wood" and key ~= "SI_MISSING", key)
+      return fallback(t, key)
+    end
+    for _, value in ipairs({ "Wood", "Clothing", "SI_MISSING" }) do
+      row[column] = value
+      assert(env.LibFurnitureCatalogue.Internal.Generated.Records(225351)[1].source.note == value)
+    end
+    getmetatable(env).__index = fallback
+    row[column] = previous
+  end
+end

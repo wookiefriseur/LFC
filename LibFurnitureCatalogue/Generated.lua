@@ -108,7 +108,12 @@ local function note(value)
   if constants.NpcIds[value] then
     return { npc = constants.NpcIds[value] }
   end
-  return _G[value] or value
+
+  -- Keep the plaintext' name out of your xhuthing mouth! 🙂👏
+  if type(value) == "string" and value:find("^SI_") then
+    return rawget(_G, value) or value
+  end
+  return value
 end
 
 local ROW = { sources = 1, version = 2, blueprint = 3 }
