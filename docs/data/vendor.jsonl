@@ -1277,7 +1277,7 @@
 {"id":206538,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"SCHOLAR"}],"achievement":4101,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"WEALD"}}
 {"id":207961,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"SCHOLAR"}],"achievement":4104,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":65000}],"availability":{"version":"WEALD"}}
 {"id":211504,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"REAPER"}],"achievement":4248,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"BASE44"}}
-{"id":211506,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"REAPER"}],"achievement":4245,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"BASE44"}}
+{"id":211506,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"AURIDON"}],"achievement":4245,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"BASE44"}}
 {"id":211507,"source":{"type":"vendor","vendor":"HGF","locations":[{"location":"WEALD"}],"subtype":"home_goods"},"cost":[{"currency":"GOLD","amount":1000}],"availability":{"version":"WEALD"}}
 {"id":211508,"source":{"type":"vendor","vendor":"HGF","locations":[{"location":"WEALD"}],"subtype":"home_goods"},"cost":[{"currency":"GOLD","amount":500}],"availability":{"version":"WEALD"}}
 {"id":211509,"source":{"type":"vendor","vendor":"HGF","locations":[{"location":"WEALD"}],"subtype":"home_goods"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"WEALD"}}
