@@ -26,7 +26,16 @@ local strings = {
   SI_FURC_ITEMPACK_DAWNBREAKER = "Dawnbreaker Style",
   SI_FURC_ITEMPACK_FEARSTRUCK = "Fearstruck Style",
   SI_FURC_LOC_GRAHTWOOD_REDFUR = "Redfur Trading Post",
+  SI_FURC_NOTE_ALCHEMY = "Alchemy",
+  SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL = "Antiquity during High Seas of Tamriel",
+  SI_FURC_NOTE_BLACKSMITHING = "Blacksmithing",
+  SI_FURC_NOTE_BLACKSMITHING_AND_JEWELRY = "Blacksmithing and Jewelry",
+  SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED = "Blueprint has been removed",
+  SI_FURC_NOTE_CLOTHING = "Clothing",
+  SI_FURC_NOTE_CLOTHING_AND_ALCHEMY = "Clothing and Alchemy",
+  SI_FURC_NOTE_INFINITE_ARCHIVE = "Infinite Archive",
   SI_FURC_NOTE_NO_LONGER_SOLD = "No longer sold",
+  SI_FURC_NOTE_WOODWORKING = "Woodworking",
   SI_FURC_TOMESPACK_UNDERCROFT = "Undercroft Bundle",
   -- END WEBINTERFACE STRINGS
 

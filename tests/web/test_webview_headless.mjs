@@ -445,6 +445,7 @@ test("reusable notes require confirmation and save a key alongside its definitio
     const enums = await (await fetch("./data/enums.json")).json();
     const key = "SI_FURC_NOTE_TEST_EXISTING";
     enums.note_strings = [{ symbol: key, si: key, name: "Existing note" }];
+    enums.events = [{ symbol: "TEST", si: "SI_FURC_EVENT_TEST", name: "Test Festival" }];
     const record = { id: 999994, source: { type: "drop", note: key }, cost: [], availability: { version: "HOMESTEAD" } };
     const previous = libraryStrings();
     setStrings({ en: { [key]: "Existing note" } });
@@ -463,6 +464,8 @@ test("reusable notes require confirmation and save a key alongside its definitio
         !saveNoteDefinition(record, state) && state.buffer.size() === 0;
       enter("existing note");
       const existing = record.source.note;
+      enter("Test Festival");
+      const eventKey = record.source.note;
       enter("Test renewable note");
       const blocked = !!saveNoteDefinition(record, state) && state.buffer.size() === 0;
       form.querySelector(".note-field input[type=checkbox]").click();
@@ -470,7 +473,7 @@ test("reusable notes require confirmation and save a key alongside its definitio
       const definition = state.buffer.list()[0];
       enter("");
       form.remove();
-      return { start, offered, reused, existing, blocked, saved, definition, cleared: !record.source.note };
+      return { start, offered, reused, existing, eventKey, blocked, saved, definition, cleared: !record.source.note };
     } finally {
       setStrings(previous);
     }
@@ -479,6 +482,7 @@ test("reusable notes require confirmation and save a key alongside its definitio
   assertEq(result.offered, "Existing note", "focus offers wording instead of the key");
   assert(result.reused, "picking a fuzzy match must reuse its key without a new definition");
   assertEq(result.existing, "SI_FURC_NOTE_TEST_EXISTING", "exact wording reuses the key");
+  assertEq(result.eventKey, "SI_FURC_EVENT_TEST", "an event needs no prior note usage or new definition");
   assert(result.blocked && result.cleared, "creation and removal must be explicit");
   assertEq(result.saved, "", "confirmed note rejected");
   assertEq(result.definition.value, "SI_FURC_NOTE_TEST_RENEWABLE_NOTE", "generated key");

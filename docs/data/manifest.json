@@ -76,13 +76,13 @@
       "name": "recipe.jsonl",
       "type": "recipe",
       "records": 3447,
-      "digest": "588759ccf3219527"
+      "digest": "a104d8501a876d19"
     },
     {
       "name": "drop.jsonl",
       "type": "drop",
       "records": 711,
-      "digest": "33cf1f8ebb086915"
+      "digest": "2a95e3b93afa2fab"
     },
     {
       "name": "quest_reward.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "282c47d89d2ec2cf",
+  "digest": "9704f375c5205c8a",
   "counts": {
     "records": 10215,
     "ids": 12489,

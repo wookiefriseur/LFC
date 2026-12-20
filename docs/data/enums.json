@@ -5,6 +5,51 @@
       "symbol": "SI_FURC_NOTE_NO_LONGER_SOLD",
       "si": "SI_FURC_NOTE_NO_LONGER_SOLD",
       "name": "No longer sold"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_ALCHEMY",
+      "si": "SI_FURC_NOTE_ALCHEMY",
+      "name": "Alchemy"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_CLOTHING_AND_ALCHEMY",
+      "si": "SI_FURC_NOTE_CLOTHING_AND_ALCHEMY",
+      "name": "Clothing and Alchemy"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_CLOTHING",
+      "si": "SI_FURC_NOTE_CLOTHING",
+      "name": "Clothing"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_INFINITE_ARCHIVE",
+      "si": "SI_FURC_NOTE_INFINITE_ARCHIVE",
+      "name": "Infinite Archive"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_BLACKSMITHING_AND_JEWELRY",
+      "si": "SI_FURC_NOTE_BLACKSMITHING_AND_JEWELRY",
+      "name": "Blacksmithing and Jewelry"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_BLACKSMITHING",
+      "si": "SI_FURC_NOTE_BLACKSMITHING",
+      "name": "Blacksmithing"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_WOODWORKING",
+      "si": "SI_FURC_NOTE_WOODWORKING",
+      "name": "Woodworking"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED",
+      "si": "SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED",
+      "name": "Blueprint has been removed"
+    },
+    {
+      "symbol": "SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL",
+      "si": "SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL",
+      "name": "Antiquity during High Seas of Tamriel"
     }
   ],
   "source_types": [

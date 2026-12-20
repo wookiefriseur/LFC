@@ -600,6 +600,9 @@ function renderNoteField(ctx, id) {
   const mixed = source.note === MIXED;
   const choices = new Map((ctx.enums.note_strings || []).map(e => [e.symbol, e.name]));
   const english = libraryStrings().en || {};
+  for (const event of ctx.enums.events || []) {
+    if (event.si) choices.set(event.si, english[event.si] || event.name);
+  }
   const uses = new Map();
   for (const row of ctx.opts.records || []) {
     const key = row.source?.note;

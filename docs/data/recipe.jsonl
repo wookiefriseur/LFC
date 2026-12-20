@@ -963,7 +963,7 @@
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":119405,"id":118050}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":119406,"id":118051}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":119407,"id":118052}
-{"source":{"type":"recipe","note":"Blueprint has been removed"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":121098,"id":118053}
+{"source":{"type":"recipe","note":"SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":121098,"id":118053}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":121104,"id":118063}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"MARKAT"},"blueprint":119408,"id":118067}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"HOMESTEAD"},"blueprint":121120,"id":118080}
@@ -3367,8 +3367,8 @@
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226899,"id":226757}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226897,"id":226755}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226906,"id":226770}
-{"source":{"type":"recipe","note":"Antiquity during High Seas of Tamriel"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226903,"id":226766}
-{"id":226768,"source":{"type":"recipe","note":"Antiquity during High Seas of Tamriel"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226905}
+{"source":{"type":"recipe","note":"SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226903,"id":226766}
+{"id":226768,"source":{"type":"recipe","note":"SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":226905}
 {"id":224915,"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":225128}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":225143,"id":224932}
 {"source":{"type":"recipe"},"cost":[],"availability":{"version":"ECHOES"},"blueprint":225144,"id":224933}
