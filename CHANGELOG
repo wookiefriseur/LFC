@@ -1,3 +1,12 @@
+1.5.0 (2026-12-20)
+- added aetherius crown crate items
+- fixed source for Empathic Portal Remnant (thanks Leila Graylock)
+- lux furnishing updates
+- removed undefined global reference lookups (thanks Baertram)
+- less DB overhead and cleaner generated files
+- improved custom note support for DB entries
+- search index improvements
+
 1.4.0 (2026-11-23)
 - More lux furnishing updates
 - Updated sourcing on a large number of items
