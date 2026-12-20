@@ -101,9 +101,13 @@ local function placements(values)
   end
   return result
 end
+local noteIds = {}
+for id, key in ipairs(vocabulary.symbols.note_strings or {}) do
+  noteIds[id] = assert(_G[key], key)
+end
 local function note(value)
   if type(value) == "number" then
-    return resolve("note_strings", value)
+    return assert(noteIds[value], "unknown generated note")
   end
   if value == "LEVELUP_REWARD" then
     return SI_FURC_SRC_LVLUP

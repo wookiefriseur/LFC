@@ -15,7 +15,7 @@ from typing import Any
 from luaDoc_generateStr import TRANSL_END_MARKER, TRANSL_START_MARKER, extract_strings
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMAT = 1
+FORMAT = 2
 LUA_MAX_EXACT_INTEGER = 2**53 - 1
 # Fixed heads in column order, published so the reader addresses them by name
 ROW_FIELDS = ('sources', 'version', 'blueprint')
@@ -466,6 +466,10 @@ def load_inputs(data_dir, recipes_path):
     return catalogue, records
 
 
+def runtime_symbols(group):
+    return group in {'source_types', 'currencies', 'rarities', 'companions', 'note_strings'} or group.endswith('_subtypes')
+
+
 def render(constants, database, labels=None):
     """labels: {'items': {id: name}, 'enums': {group: {symbol: name}}} for comments; they never change the data."""
     items, enums = (labels or {}).get('items', {}), (labels or {}).get('enums', {})
@@ -482,10 +486,6 @@ def render(constants, database, labels=None):
             return enums.get(path[1], {}).get(symbols[path[1]].get(key)) if path[0] == 'symbols' else symbol(path[1], key)
         if path == ('vendorLocations',):
             return symbol(constants['sourceVocabularies']['vendor'], key)
-        if path == ('currencyDefaults',):
-            return 'default' if key == 0 else symbol('source_types', key)
-        if path == ('sourcePriority',):
-            return symbol('item_sources', constants['sourcePriority'][key])
         return None
 
     def rows(table):
@@ -496,13 +496,26 @@ def render(constants, database, labels=None):
             f'LFCGeneratedDatabase={{format={FORMAT},vocabulary=C.vocabulary,\nitems={{\n' + rows(database['items'])
             + '},\n-- rumours[furnishing or blueprint id] = version\nrumours={\n' + rows(database['rumours'])
             + '},\n-- blueprints[blueprint id] = furnishing id\nblueprints={\n' + rows(database['blueprints']) + '}}\n')
-    return {'GeneratedConstants.lua': HEADER + 'LFCGeneratedConstants=' + lua_block(constants, note) + '\n', 'GeneratedDatabase.lua': data}
+    # Keep the full encoding vocabulary in Python. Ship only lookups read by Constants.lua and Generated.lua.
+    named = {'versions', 'locations', 'places', 'vendors', 'npc_groups', 'crates', 'packs',
+             'tome_packs', 'bundles', 'skill_lines', 'events'}
+    resolved = named.union(constants['sourceVocabularies'].values())
+    runtime = {k: v for k, v in constants.items() if k not in ('currencyDefaults', 'sourcePriority')}
+    runtime['ids'] = {k: v for k, v in constants['ids'].items() if k in named}
+    runtime['symbols'] = {k: v for k, v in symbols.items() if runtime_symbols(k)}
+    runtime['metadata'] = {k: v for k, v in constants['metadata'].items() if v and k in resolved}
+    return {'GeneratedConstants.lua': HEADER + 'LFCGeneratedConstants=' + lua_block(runtime, note) + '\n', 'GeneratedDatabase.lua': data}
 
 
-def verify(output, projection, lua_command):
+def verify(output, projection, lua_command, constants, *, check_runtime=False):
     with tempfile.TemporaryDirectory() as temp:
         decoded = Path(temp) / 'decoded.jsonl'
-        command = [*lua_command, str(ROOT / 'tests/decode_generated_db.lua'), str(output), str(decoded)]
+        fixture = Path(temp) / 'vocabulary.lua'
+        reverse = {k: v for k, v in constants['symbols'].items() if not runtime_symbols(k)}
+        fixture.write_text('return ' + lua(reverse) + ', ' + lua(constants['ids']['item_sources']))
+        command = [*lua_command, str(ROOT / 'tests/decode_generated_db.lua'), str(output), str(decoded), str(fixture)]
+        if check_runtime:
+            command.append(str(ROOT))
         result = subprocess.run(command, text=True, capture_output=True, timeout=120, check=False)
         require(result.returncode == 0, f'Lua decode failed:\n{result.stdout}\n{result.stderr}')
         actual = sorted((read_json(line) for line in decoded.read_text().splitlines()), key=canonical)
@@ -530,7 +543,7 @@ def main():
         candidate = Path(temp)
         for name, content in artifacts.items():
             (candidate / name).write_text(content, encoding='utf-8')
-        verify(candidate, projection, command)
+        verify(candidate, projection, command, constants)
         outputs = {args.output / name: content for name, content in artifacts.items()}
         outputs[locale] = english
         if args.data == ROOT / 'docs/data':

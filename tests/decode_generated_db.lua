@@ -1,4 +1,4 @@
-local directory, destination = assert(arg[1]), assert(arg[2])
+local directory, destination, fixture, runtimeRoot = unpack(arg, 1, 4)
 local env = { assert = assert }
 for _, name in ipairs({ "GeneratedConstants.lua", "GeneratedDatabase.lua" }) do
   local chunk = assert(loadfile(directory .. "/" .. name))
@@ -6,7 +6,7 @@ for _, name in ipairs({ "GeneratedConstants.lua", "GeneratedDatabase.lua" }) do
   chunk()
 end
 local constants, database = env.LFCGeneratedConstants, env.LFCGeneratedDatabase
-assert(constants.format == 1 and database.format == 1)
+assert(constants.format == 2 and database.format == 2)
 assert(constants.vocabulary == database.vocabulary)
 
 local arrays = setmetatable({}, { __mode = "k" })
@@ -48,8 +48,9 @@ local function json(value)
   end
   return "{" .. table.concat(parts, ",") .. "}"
 end
+local symbols, itemSources = dofile(assert(fixture))
 local function symbol(vocabulary, value)
-  return assert(assert(constants.symbols[vocabulary], vocabulary)[value], "unknown vocabulary id")
+  return assert(assert(constants.symbols[vocabulary] or symbols[vocabulary], vocabulary)[value], "unknown vocabulary id")
 end
 local fields = {
   "vendor",
@@ -79,18 +80,20 @@ assert(#constants.sourceFields == #fields)
 for index, field in ipairs(fields) do
   assert(constants.sourceFields[index] == field, "source field layout mismatch")
 end
--- This decoder reads both heads by position, so the published layout has to be the one it knows
-local heads = {
-  rowFields = { "sources", "version", "blueprint" },
-  recordFields = { "type", "version", "cost", "last_seen", "rarity", "container", "blueprint" },
-}
-for name, expected in pairs(heads) do
+-- Check the published layout independently before using its named columns.
+local function columns(name, expected)
+  local indices = {}
   assert(#constants[name] == #expected, name .. " layout mismatch")
   for index, field in ipairs(expected) do
     assert(constants[name][index] == field, name .. " layout mismatch")
+    indices[field] = index
   end
+  return indices
 end
-assert(constants.sourceFieldOffset == #heads.recordFields, "source field offset mismatch")
+local ROW = columns("rowFields", { "sources", "version", "blueprint" })
+local RECORD = columns("recordFields", { "type", "version", "cost", "last_seen", "rarity", "container", "blueprint" })
+local firstRecord = #constants.rowFields + 1
+assert(constants.sourceFieldOffset == #constants.recordFields, "source field offset mismatch")
 local function sourceValue(kind, field, value)
   if field == "note" and type(value) == "number" then
     return symbol("note_strings", value)
@@ -108,14 +111,14 @@ local function sourceValue(kind, field, value)
   elseif field == "locations" then
     local result = array()
     for _, placement in ipairs(value) do
-      local entry = {}
-      if placement[1] then
-        entry.location = symbol("locations", placement[1])
+      local location, place, note = unpack(placement, 1, 3)
+      local entry = { note = note }
+      if location then
+        entry.location = symbol("locations", location)
       end
-      if placement[2] then
-        entry.place = symbol("places", placement[2])
+      if place then
+        entry.place = symbol("places", place)
       end
-      entry.note = placement[3]
       result[#result + 1] = entry
     end
     return result
@@ -128,37 +131,39 @@ local output = assert(io.open(destination, "w"))
 local unknownVersion = assert(constants.ids.versions.NONE)
 for id, row in pairs(database.items) do
   local seen, mask, version, blueprint = {}, 0, math.huge, nil
-  for index = 4, #row do
+  for index = firstRecord, #row do
     local record = row[index]
-    local kind = symbol("source_types", record[1])
+    local sourceType = record[RECORD.type]
+    local kind = symbol("source_types", sourceType)
     assert(kind ~= "rumour")
-    if not seen[record[1]] then
-      mask = mask + 2 ^ (record[1] - 1)
-      seen[record[1]] = true
+    if not seen[sourceType] then
+      mask = mask + 2 ^ (sourceType - 1)
+      seen[sourceType] = true
     end
-    if record[2] ~= unknownVersion then
-      version = math.min(version, record[2])
+    if record[RECORD.version] ~= unknownVersion then
+      version = math.min(version, record[RECORD.version])
     end
-    if record[7] then
-      assert(not blueprint or blueprint == record[7])
-      blueprint = record[7]
+    if record[RECORD.blueprint] then
+      assert(not blueprint or blueprint == record[RECORD.blueprint])
+      blueprint = record[RECORD.blueprint]
       assert(database.blueprints[blueprint] == id, "blueprint index mismatch")
     end
     local decoded = {
       id = id,
-      blueprint = record[7],
+      blueprint = record[RECORD.blueprint],
       source = { type = kind },
       cost = array(),
-      availability = { version = symbol("versions", record[2]), last_seen = record[4] },
+      availability = { version = symbol("versions", record[RECORD.version]), last_seen = record[RECORD.last_seen] },
     }
-    for _, cost in ipairs(record[3]) do
-      decoded.cost[#decoded.cost + 1] = { currency = symbol("currencies", cost[1]), amount = cost[2] }
+    for _, cost in ipairs(record[RECORD.cost]) do
+      local currency, amount = unpack(cost)
+      decoded.cost[#decoded.cost + 1] = { currency = symbol("currencies", currency), amount = amount }
     end
-    if record[5] then
-      decoded.rarity = symbol("rarities", record[5])
+    if record[RECORD.rarity] then
+      decoded.rarity = symbol("rarities", record[RECORD.rarity])
     end
-    if record[6] then
-      decoded.container = assert(({ "books", "folio" })[record[6]])
+    if record[RECORD.container] then
+      decoded.container = assert(({ "books", "folio" })[record[RECORD.container]])
     end
     for fieldIndex, field in ipairs(fields) do
       local value = record[constants.sourceFieldOffset + fieldIndex]
@@ -171,7 +176,7 @@ for id, row in pairs(database.items) do
   if version == math.huge then
     version = unknownVersion
   end
-  assert(row[1] == mask and row[2] == version and row[3] == (blueprint or 0), "item summary mismatch")
+  assert(row[ROW.sources] == mask and row[ROW.version] == version and row[ROW.blueprint] == (blueprint or 0), "item summary mismatch")
 end
 for id, version in pairs(database.rumours) do
   assert(not database.items[id], "rumour also confirmed")
@@ -189,14 +194,14 @@ for id, version in pairs(database.rumours) do
 end
 output:close()
 
-if arg[3] then
-  local sandbox = dofile(arg[3] .. "/tests/eso_sandbox.lua")()
+if runtimeRoot then
+  local sandbox = dofile(runtimeRoot .. "/tests/eso_sandbox.lua")()
   sandbox.LFCGeneratedConstants = constants
-  local chunk = assert(loadfile(arg[3] .. "/LibFurnitureCatalogue/Constants.lua"))
+  local chunk = assert(loadfile(runtimeRoot .. "/LibFurnitureCatalogue/Constants.lua"))
   setfenv(chunk, sandbox)
   chunk()
   local legacy = sandbox.LibFurnitureCatalogue.Internal.Constants
-  for name, id in pairs(constants.ids.item_sources) do
+  for name, id in pairs(itemSources) do
     assert(legacy.ItemSources[name] == id, "item source constant differs: " .. name)
   end
   for name, id in pairs(constants.ids.versions) do

@@ -1,8 +1,8 @@
 -- DO NOT MANUALLY EDIT THIS FILE, USE THE WEBINTERFACE PIPELINE INSTEAD
 
 local C=assert(LFCGeneratedConstants,"load GeneratedConstants.lua first")
-assert(C.format==1 and C.vocabulary=="9cbb60b89135c91e4bbfdb3df080da3ffe3f127b4b68120fb0902fe9745a1b21","generated vocabulary mismatch")
-LFCGeneratedDatabase={format=1,vocabulary=C.vocabulary,
+assert(C.format==2 and C.vocabulary=="1321f2e3064b717ca2f21c5d4e7f938830d5ecd829ace11964f034285c4fb941","generated vocabulary mismatch")
+LFCGeneratedDatabase={format=2,vocabulary=C.vocabulary,
 items={
   [87709]={1152,2,0,{11,2,{},nil,nil,nil,nil,nil,nil,nil,0,nil,nil,nil,"LEVELUP_REWARD"},{8,2,{{5,65}},nil,nil,nil,nil,nil,1}}, -- Imperial Brazier, Spiked
   [94091]={4224,2,0,{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1309,4794}},{8,2,{{5,95}},nil,nil,nil,nil,nil,1}}, -- Imperial Carpet, Arkay

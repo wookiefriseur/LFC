@@ -9,7 +9,10 @@ from pathlib import Path
 
 from generate_db import (
     LUA_MAX_EXACT_INTEGER,
+    RECORD_FIELDS,
     ROOT,
+    ROW_FIELDS,
+    SOURCE_FIELDS,
     Catalogue,
     canonical,
     load_inputs,
@@ -40,7 +43,7 @@ class GeneratedDatabaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             for name, content in render(constants, database, self.catalogue.labels).items():
                 (Path(temp) / name).write_text(content)
-            verify(Path(temp), projection, self.command)
+            verify(Path(temp), projection, self.command, constants)
         return constants, database, projection
 
     def test_full_catalogue(self):
@@ -132,14 +135,26 @@ class GeneratedDatabaseTests(unittest.TestCase):
                          cost=[{'currency': 'GOLD', 'amount': 20000}])]
         constants, database, _ = self.roundtrip(rows)
         row = database['items'][114327]
-        self.assertEqual(row[:3], [2**(constants['ids']['source_types']['recipe'] - 1) +
-                                  2**(constants['ids']['source_types']['luxury'] - 1), 2, 118991])
-        self.assertEqual(sorted(r[1] for r in row[3:]), [2, constants['ids']['versions']['TIDES']])
-        self.assertEqual(sum(r[6] is not None for r in row[3:]), 1)
-        luxury = next(r for r in row[3:] if r[0] == constants['ids']['source_types']['luxury'])
-        self.assertEqual(luxury[:8], [constants['ids']['source_types']['luxury'],
-                                    constants['ids']['versions']['TIDES'], [[1, 20000]],
-                                    '2026-09-18', None, None, None, constants['ids']['vendors']['LUXF']])
+        ids = constants['ids']
+        types, versions = ids['source_types'], ids['versions']
+        summary = dict(zip(ROW_FIELDS, row))
+        self.assertEqual(summary['sources'], 2**(types['recipe'] - 1) + 2**(types['luxury'] - 1))
+        self.assertEqual(summary['version'], versions['HOMESTEAD'])
+        self.assertEqual(summary['blueprint'], 118991)
+
+        records = row[len(ROW_FIELDS):]
+        version = RECORD_FIELDS.index('version')
+        blueprint = RECORD_FIELDS.index('blueprint')
+        source_type = RECORD_FIELDS.index('type')
+        self.assertCountEqual([r[version] for r in records], [versions['HOMESTEAD'], versions['TIDES']])
+        self.assertEqual(sum(r[blueprint] is not None for r in records), 1)
+        luxury = next(r for r in records if r[source_type] == types['luxury'])
+        self.assertEqual(dict(zip(RECORD_FIELDS, luxury)), {
+            'type': types['luxury'], 'version': versions['TIDES'], 'cost': [[ids['currencies']['GOLD'], 20000]],
+            'last_seen': '2026-09-18', 'rarity': None, 'container': None, 'blueprint': None,
+        })
+        vendor = len(RECORD_FIELDS) + SOURCE_FIELDS.index('vendor')
+        self.assertEqual(luxury[vendor], ids['vendors']['LUXF'])
 
     def test_unknown_version_is_not_the_oldest(self):
         versions = self.catalogue.ids['versions']
@@ -148,15 +163,16 @@ class GeneratedDatabaseTests(unittest.TestCase):
                 self.row(114327, {'type': 'luxury', 'vendor': 'LUXF'}, availability={'version': 'TIDES'}),
                 self.row(114328, availability=unknown)]
         _, database, _ = self.roundtrip(rows)
-        self.assertEqual(database['items'][114327][1], versions['TIDES'])
-        self.assertEqual(database['items'][114328][1], versions['NONE'])
+        version = ROW_FIELDS.index('version')
+        self.assertEqual(database['items'][114327][version], versions['TIDES'])
+        self.assertEqual(database['items'][114328][version], versions['NONE'])
 
     def test_same_source_multiple_offers(self):
         a = self.row(source={'type': 'crown_store', 'packs': ['ALCHEMIST']})
         b = self.row(source={'type': 'crown_store', 'packs': ['AMBITIONS']})
         constants, db, result = self.roundtrip([a, b])
         self.assertEqual(len(result), 2)
-        self.assertEqual(db['items'][1][0], 2**(constants['ids']['source_types']['crown_store'] - 1))
+        self.assertEqual(db['items'][a['id']][ROW_FIELDS.index('sources')], 2**(constants['ids']['source_types']['crown_store'] - 1))
 
     def test_blueprint_only_confirmed_is_resolved(self):
         row = self.row(source={'type': 'recipe'}, blueprint=118991)
@@ -230,26 +246,26 @@ class GeneratedDatabaseTests(unittest.TestCase):
             path = Path(temp) / 'GeneratedConstants.lua'
             path.write_text(path.read_text().replace(constants['vocabulary'], 'wrong'))
             with self.assertRaisesRegex(ValueError, 'vocabulary mismatch'):
-                verify(Path(temp), [], self.command)
+                verify(Path(temp), [], self.command, constants)
 
     def test_corrupt_record_is_caught(self):
         constants, db, projection = self.catalogue.build([self.row(cost=[{'currency': 'GOLD', 'amount': 42}])])
-        db['items'][1][3][2][0][1] = 43
+        record = db['items'][1][len(ROW_FIELDS)]
+        cost = record[RECORD_FIELDS.index('cost')]
+        currency, amount = cost[0]
+        cost[0] = [currency, amount + 1]
         with tempfile.TemporaryDirectory() as temp:
             for name, content in render(constants, db).items():
                 (Path(temp) / name).write_text(content)
             with self.assertRaisesRegex(ValueError, 'roundtrip differs'):
-                verify(Path(temp), projection, self.command)
+                verify(Path(temp), projection, self.command, constants)
 
     def test_runtime_enum_compatibility(self):
-        constants, db, _ = self.catalogue.build(self.records)
+        constants, db, projection = self.catalogue.build(self.records)
         with tempfile.TemporaryDirectory() as temp:
             for name, content in render(constants, db).items():
                 (Path(temp) / name).write_text(content)
-            command = [*self.command, str(ROOT / 'tests/decode_generated_db.lua'), temp,
-                       str(Path(temp) / 'decoded.jsonl'), str(ROOT)]
-            result = subprocess.run(command, text=True, capture_output=True, timeout=120, check=False)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            verify(Path(temp), projection, self.command, constants, check_runtime=True)
 
     def test_name_comments_cannot_break_out(self):
         records = [self.row(1)]
@@ -259,7 +275,7 @@ class GeneratedDatabaseTests(unittest.TestCase):
             for name, content in render(constants, database, labels).items():
                 (Path(temp) / name).write_text(content)
             self.assertIn('-- Chair error("escaped") --', (Path(temp) / 'GeneratedDatabase.lua').read_text())
-            verify(Path(temp), projection, self.command)
+            verify(Path(temp), projection, self.command, constants)
 
     def test_container_cycle(self):
         rows = [self.row(1, {'type': 'container', 'part_of': 2}, container='books'),

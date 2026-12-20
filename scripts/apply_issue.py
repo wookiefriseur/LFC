@@ -369,7 +369,7 @@ def apply(lines, root=ROOT, lua_command=None):
         require(outputs == render(*catalogue.build(records)[:2], catalogue.labels), 'generation is not deterministic')
         for name, content in outputs.items():
             (candidate / name).write_text(content, encoding='utf-8')
-        verify(candidate, projection, command)
+        verify(candidate, projection, command, constants)
         locale = 'LibFurnitureCatalogue/locale/en.lua'
         english = render_locale(enums, files.read(locale).decode())
         # A hand-written definition outside the generated block wins over enums.json, so a rename rewrites it in place, keeping its grammar suffix (^n,from)

@@ -112,7 +112,7 @@ test("source moves preserve original identity, data notes and metadata through r
 });
 test("LFC and canonical ignored item identities agree", () => {
   const read = (name) => fs.readFileSync(new URL(`../../LibFurnitureCatalogue/data/${name}`, import.meta.url), "utf8");
-  const type = read("GeneratedConstants.lua").match(/\["ignored"\]=(\d+)/)[1];
+  const type = read("GeneratedConstants.lua").match(/\[(\d+)\]="ignored"/)[1];
   const ids = [...read("GeneratedDatabase.lua").matchAll(new RegExp(`^\\s*\\[(\\d+)\\]=\\{\\d+,\\d+,\\d+,\\{${type},`, "gm"))].map((m) => Number(m[1]));
   assert.deepEqual(ids.sort((a,b) => a-b), ignoredRecords.map((r) => r.id).sort((a,b) => a-b));
 });
