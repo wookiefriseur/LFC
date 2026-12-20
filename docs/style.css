@@ -1597,9 +1597,16 @@ table.maint-table .ext-icon-placeholder::after { line-height: 24px; font-size: 1
 /* `.source-fields .form-row` sets the grid to 120px/1fr; a block row inside it (the note row) must stay full width or its four children flow into the two columns. */
 .source-fields .form-row-block { grid-template-columns: 1fr; }
 
-/* The `note` combo: a places <select> OR free text, never both. */
+.note-example { display: block; margin: .4rem 0; }
+.note-create { display: flex; align-items: center; gap: .4rem; margin-top: .3rem; }
+.note-create:has(input:not(:checked)) { color: var(--danger); background: var(--danger-bg); }
+.note-create input:not(:checked):not(:focus-visible) { outline: 1px solid var(--danger); }
+.note-create input[type="checkbox"] { width: auto; margin: 0; }
+.note-field summary { cursor: pointer; color: var(--muted); font-size: .9em; }
+.note-results { max-height: 10rem; overflow-y: auto; padding: .2rem; font-size: .9em; }
+.note-results button { display: block; width: 100%; text-align: left; white-space: normal; border: 0; }
+.note-results button:hover, .note-results button:focus-visible { background: var(--border); }
 .note-combo { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
-.note-combo select { flex: 0 1 15rem; min-width: 8rem; }
 .note-combo input { flex: 1 1 12rem; min-width: 8rem; }
 
 .int-list input {

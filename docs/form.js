@@ -8,6 +8,7 @@ import {
 import {
   labelFor, tipFor, sourceTypeLabel, orderedSourceTypes, valueLabel, subtypeVocab, NOT_IN_GAME_DATA, t,
 } from "./lexicon.js";
+import { costNode } from "./external-links.js";
 import { queueEnumValue } from "./maintenance.js";
 import { messageFor, SOURCE_ENUM_FIELD, allowedSourceFields } from "./validate.js";
 
@@ -205,7 +206,15 @@ function fieldLabel(ctx, path, opts = {}) {
   if (opts.forId) el.setAttribute("for", opts.forId);
   if (opts.required) el.append(h("span", { class: "req" }, " *"));
   const showPath = ctx.opts.partition === "open" ? path : "";
-  const tip = tipAffordance(ctx, opts.tip ?? tipFor(path, type), text, showPath);
+  let help = opts.tip ?? tipFor(path, type);
+  if (path === "source.note" && type !== "guild_gift") {
+    const example = (label, detail) => h("span", { class: "note-example" },
+      h("strong", {}, t(label)), h("br"), t("form.note.example"),
+      costNode([{ amount: 150, currency: "CROWNS" }]), t(detail));
+    help = [help, example("form.note.good", "form.note.sold"),
+      example("form.note.bad", "form.note.chests"), t("form.note.explain")];
+  }
+  const tip = tipAffordance(ctx, help, text, showPath);
   if (tip) {
     el.append(tip);
     el.classList.add("has-tip");
@@ -601,14 +610,55 @@ function renderNoteField(ctx, id) {
   }
   const pending = draftNotes.get(ctx.record);
   const current = mixed ? "" : source.note || "";
-  const txt = h("input", { type: "text", id, list: id + "-choices",
+  const txt = h("input", { type: "text", id, autocomplete: "off",
     value: pending?.text ?? choices.get(current) ?? current,
     placeholder: t(NOTE_PLACEHOLDER[source.type] || "form.note.placeholder"),
     "data-field": "source.note" });
-  const list = h("datalist", { id: id + "-choices" });
-  for (const [key, name] of choices) {
-    list.append(h("option", { value: name, label: key + " (" + (uses.get(key)?.length || 0) + ")" }));
+  const heading = h("summary", {}, t("form.note.browse", { n: choices.size }));
+  const results = h("div", { class: "note-results" });
+  const list = h("details", { hidden: !choices.size }, heading, results);
+  function suggestNotes(query = "") {
+    const words = query.toLowerCase().trim().split(/\s+/);
+    const matches = [...choices].filter(([key, name]) => {
+      const label = name.toLowerCase();
+      const haystack = label + " " + key.toLowerCase();
+      return words.every(word => {
+        if (haystack.includes(word)) return true;
+        // Allow skipped letters, e.g. "lng sld" for "No longer sold".
+        let i = 0;
+        for (const c of label) if (c === word[i]) i++;
+        return i === word.length;
+      });
+    });
+    heading.textContent = t(query ? "form.note.matches" : "form.note.browse", { n: matches.length });
+    results.replaceChildren(...matches.map(([key, name]) =>
+      h("button", { type: "button", onclick: () => {
+        txt.value = name;
+        update(false, key);
+        txt.focus();
+        list.open = false;
+      } }, name)));
+    if (!matches.length) results.append(t("form.note.none"));
   }
+  suggestNotes();
+  txt.addEventListener("focus", () => {
+    suggestNotes();
+    list.open = true;
+  });
+  txt.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" && results.firstElementChild) {
+      e.preventDefault();
+      list.open = true;
+      results.firstElementChild.focus();
+    }
+  });
+  wrap.addEventListener("keydown", e => {
+    if (e.key === "Escape" && list.open) {
+      e.stopPropagation();
+      txt.focus();
+      list.open = false;
+    }
+  });
   const usedBy = h("details", {});
   const showUses = key => {
     const ids = uses.get(key) || [];
@@ -619,27 +669,27 @@ function renderNoteField(ctx, id) {
   showUses(current);
   const suffix = h("input", { type: "text", value: pending?.suffix || "",
     "aria-label": t("form.note.key"), pattern: "[A-Z][A-Z0-9_]*" });
-  const confirm = h("input", { type: "checkbox", checked: pending?.confirmed });
+  const confirm = h("input", { type: "checkbox", "aria-required": "true", checked: pending?.confirmed });
   const keyRow = h("div", { hidden: !pending },
     h("label", {}, h("span", { class: "muted" }, "SI_FURC_NOTE_"), suffix),
-    h("label", {}, confirm, t("form.note.create")));
+    h("label", { class: "note-create" }, confirm, t("form.note.create")));
   confirm.addEventListener("change", () => {
     const draft = draftNotes.get(ctx.record);
     if (draft) draft.confirmed = confirm.checked;
     ctx.onChange();
   });
-  const update = (suggest) => {
+  const update = (suggest, selectedKey) => {
     const text = txt.value.trim();
-    const match = [...choices].find(([key, name]) =>
-      key === text || name.trim().toLowerCase() === text.toLowerCase());
+    const match = selectedKey || [...choices].find(([key, name]) =>
+      key === text || name.trim().toLowerCase() === text.toLowerCase())?.[0];
     draftNotes.delete(ctx.record);
     keyRow.hidden = !text || !!match;
-    showUses(match?.[0]);
+    showUses(match);
     if (!text) {
       if (mixed) source.note = MIXED;
       else delete source.note;
     } else if (match) {
-      source.note = match[0];
+      source.note = match;
     } else {
       if (suggest) suffix.value = text.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
       source.note = "SI_FURC_NOTE_" + suffix.value;
@@ -648,12 +698,17 @@ function renderNoteField(ctx, id) {
     }
     ctx.onChange();
   };
-  txt.addEventListener("input", () => update(true));
-  suffix.addEventListener("input", () => update(false));
-  wrap.append(h("div", { class: "note-combo" }, txt, list, clearLink(() => {
-    txt.value = "";
+  txt.addEventListener("input", () => {
+    suggestNotes(txt.value.trim());
+    list.open = true;
     update(true);
-  })), keyRow, usedBy);
+  });
+  suffix.addEventListener("input", () => update(false));
+  wrap.append(h("div", { class: "note-combo" }, txt, clearLink(() => {
+    txt.value = "";
+    txt.focus();
+    update(true);
+  })), list, keyRow, usedBy);
   return wrap;
 }
 

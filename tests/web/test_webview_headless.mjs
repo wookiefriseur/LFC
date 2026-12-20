@@ -455,6 +455,12 @@ test("reusable notes require confirmation and save a key alongside its definitio
       const text = form.querySelector('[data-field="source.note"]');
       const enter = value => { text.value = value; text.dispatchEvent(new Event("input")); };
       const start = text.value;
+      text.focus();
+      const offered = form.querySelector(".note-field details[open] .note-results button")?.textContent;
+      enter("nt exst");
+      form.querySelector(".note-results button").click();
+      const reused = text.value === "Existing note" && record.source.note === key &&
+        !saveNoteDefinition(record, state) && state.buffer.size() === 0;
       enter("existing note");
       const existing = record.source.note;
       enter("Test renewable note");
@@ -464,12 +470,14 @@ test("reusable notes require confirmation and save a key alongside its definitio
       const definition = state.buffer.list()[0];
       enter("");
       form.remove();
-      return { start, existing, blocked, saved, definition, cleared: !record.source.note };
+      return { start, offered, reused, existing, blocked, saved, definition, cleared: !record.source.note };
     } finally {
       setStrings(previous);
     }
   });
   assertEq(result.start, "Existing note", "published key shows its wording");
+  assertEq(result.offered, "Existing note", "focus offers wording instead of the key");
+  assert(result.reused, "picking a fuzzy match must reuse its key without a new definition");
   assertEq(result.existing, "SI_FURC_NOTE_TEST_EXISTING", "exact wording reuses the key");
   assert(result.blocked && result.cleared, "creation and removal must be explicit");
   assertEq(result.saved, "", "confirmed note rejected");
