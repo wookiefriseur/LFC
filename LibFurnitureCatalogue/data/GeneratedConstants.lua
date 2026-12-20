@@ -723,15 +723,8 @@ LFCGeneratedConstants={
     ["dungeon_drop_subtypes"]={[1]="chest"},
     ["note_strings"]={
       [1]="SI_FURC_NOTE_NO_LONGER_SOLD", -- No longer sold
-      [2]="SI_FURC_NOTE_ALCHEMY", -- Alchemy
-      [3]="SI_FURC_NOTE_CLOTHING_AND_ALCHEMY", -- Clothing and Alchemy
-      [4]="SI_FURC_NOTE_CLOTHING", -- Clothing
-      [5]="SI_FURC_NOTE_INFINITE_ARCHIVE", -- Infinite Archive
-      [6]="SI_FURC_NOTE_BLACKSMITHING_AND_JEWELRY", -- Blacksmithing and Jewelry
-      [7]="SI_FURC_NOTE_BLACKSMITHING", -- Blacksmithing
-      [8]="SI_FURC_NOTE_WOODWORKING", -- Woodworking
-      [9]="SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED", -- Blueprint has been removed
-      [10]="SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL", -- Antiquity during High Seas of Tamriel
+      [2]="SI_FURC_NOTE_BLUEPRINT_HAS_BEEN_REMOVED", -- Blueprint has been removed
+      [3]="SI_FURC_NOTE_ANTIQUITY_DURING_HIGH_SEAS_OF_TAMRIEL", -- Antiquity during High Seas of Tamriel
     },
     ["quest_reward_subtypes"]={[1]="daily"},
     ["rarities"]={[1]="common",[2]="rare",[3]="extremely_rare"},
@@ -770,5 +763,5 @@ LFCGeneratedConstants={
       {nil,2},
     },
   },
-  ["vocabulary"]="57a1d2a0f97cb2eb7cbba26fe87ff3908fe5bd80dd12065cf6d6616748961d8d",
+  ["vocabulary"]="387a771a446de5aec176f60c77ae19d6deabcc71ed2e93274c64148bdca82c55",
 }

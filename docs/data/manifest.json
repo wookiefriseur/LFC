@@ -82,7 +82,7 @@
       "name": "drop.jsonl",
       "type": "drop",
       "records": 711,
-      "digest": "2a95e3b93afa2fab"
+      "digest": "2f4276b1b717ec54"
     },
     {
       "name": "quest_reward.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "8cac0120c3221d5b",
+  "digest": "9eee82683fecef88",
   "counts": {
     "records": 10215,
     "ids": 12489,

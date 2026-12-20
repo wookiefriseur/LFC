@@ -1,7 +1,7 @@
 -- DO NOT MANUALLY EDIT THIS FILE, USE THE WEBINTERFACE PIPELINE INSTEAD
 
 local C=assert(LFCGeneratedConstants,"load GeneratedConstants.lua first")
-assert(C.format==2 and C.vocabulary=="57a1d2a0f97cb2eb7cbba26fe87ff3908fe5bd80dd12065cf6d6616748961d8d","generated vocabulary mismatch")
+assert(C.format==2 and C.vocabulary=="387a771a446de5aec176f60c77ae19d6deabcc71ed2e93274c64148bdca82c55","generated vocabulary mismatch")
 LFCGeneratedDatabase={format=2,vocabulary=C.vocabulary,
 items={
   [87709]={1152,2,0,{11,2,{},nil,nil,nil,nil,nil,nil,nil,0,nil,nil,nil,"LEVELUP_REWARD"},{8,2,{{5,65}},nil,nil,nil,nil,nil,1}}, -- Imperial Brazier, Spiked
@@ -1168,7 +1168,7 @@ items={
   [118050]={256,2,119405,{9,2,{},nil,nil,nil,119405}}, -- Common Trap, Hunting
   [118051]={256,2,119406,{9,2,{},nil,nil,nil,119406}}, -- Common Cargo, Sealed
   [118052]={256,2,119407,{9,2,{},nil,nil,nil,119407}}, -- Common Cargo, Reinforced
-  [118053]={4496,2,121098,{9,2,{},nil,nil,nil,121098,nil,nil,nil,nil,nil,nil,nil,9},{5,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,10,19},{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1071,5169,1310}},{8,2,{{5,80}},nil,nil,nil,nil,nil,1}}, -- Common Campfire, Outdoor
+  [118053]={4496,2,121098,{9,2,{},nil,nil,nil,121098,nil,nil,nil,nil,nil,nil,nil,2},{5,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,10,19},{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1071,5169,1310}},{8,2,{{5,80}},nil,nil,nil,nil,nil,1}}, -- Common Campfire, Outdoor
   [118054]={4224,2,0,{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{5169,8323,7600,5757}},{8,2,{{5,80}},nil,nil,nil,nil,nil,1}}, -- Common Firepit, Outdoor
   [118055]={4480,2,227460,{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{}},{8,2,{{5,80}},nil,nil,nil,nil,nil,1},{9,1,{},nil,nil,nil,227460}}, -- Common Firepit, Piled
   [118056]={384,2,227461,{8,2,{{5,15}},nil,nil,nil,nil,nil,1},{9,1,{},nil,nil,nil,227461}}, -- Common Stewpot, Hanging
@@ -2516,7 +2516,7 @@ items={
   [125533]={256,3,126858,{9,3,{},nil,nil,nil,126858}}, -- Dwarven Pipeline, Full Column
   [125535]={256,3,126857,{9,3,{},nil,nil,nil,126857}}, -- Dwarven Pipeline, Junction
   [125537]={128,3,0,{8,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{43}}}, -- Dwarven Piston Cylinder
-  [125543]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Fern, Ashen
+  [125543]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Fern, Ashen
   [125544]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Fern, Strong Dusky
   [125545]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11525,11223}},{8,3,{{5,30}},nil,nil,nil,nil,nil,1}}, -- Fern, Young Dusky
   [125546]={4224,2,0,{13,2,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1245,14778,14779}},{8,2,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flower Patch, Lava Blooms
@@ -2524,13 +2524,13 @@ items={
   [125548]={128,3,0,{8,3,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flower, Towering Purple Bat Bloom
   [125549]={128,3,0,{8,3,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flowers, Double Purple Bat Blooms
   [125550]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{12732,11223,1245,14778,14779}},{8,3,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flowers, Lava Blooms
-  [125551]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Flowers, Netch Cabbage
-  [125552]={512,3,0,{10,3,{},nil,2,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Flowers, Netch Cabbage Patch
-  [125553]={512,3,0,{10,3,{},nil,2,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Flowers, Netch Cabbage Stalks
+  [125551]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flowers, Netch Cabbage
+  [125552]={512,3,0,{10,3,{},nil,2,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flowers, Netch Cabbage Patch
+  [125553]={512,3,0,{10,3,{},nil,2,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flowers, Netch Cabbage Stalks
   [125554]={128,3,0,{8,3,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flowers, Opposing Purple Bat Blooms
   [125555]={128,3,0,{8,3,{{5,85}},nil,nil,nil,nil,nil,1}}, -- Flowers, Sullen Purple Bat Blooms
   [125561]={4096,33,0,{13,33,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{12732}}}, -- Mushrooms, Mucksponge Podlet
-  [125562]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Grass, Foxtail Cluster
+  [125562]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Grass, Foxtail Cluster
   [125565]={4096,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1243,14779}}}, -- Hlaalu Lantern, Hanging Paper
   [125566]={4096,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1243}}}, -- Hlaalu Shed, Enclosed
   [125567]={4224,3,0,{8,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,6},{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1244}}}, -- Hlaalu Shed, Open
@@ -2540,7 +2540,7 @@ items={
   [125579]={4096,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1243}}}, -- Hlaalu Well, Braced Sillar Stone
   [125580]={4096,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1244}}}, -- Hlaalu Well, Covered Sillar Stone
   [125581]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{1245}},{8,3,{{5,25}},nil,nil,nil,nil,nil,1}}, -- Mushroom, Buttercake
-  [125583]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,2}}, -- Mushroom, Cave Bracket
+  [125583]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{["craft"]=4}}}, -- Mushroom, Cave Bracket
   [125587]={1,3,0,{1,3,{{1,15000}},nil,nil,nil,nil,16,2,{{55}}}}, -- Mushroom, Funnel Caps
   [125588]={1,3,0,{1,3,{{1,750}},nil,nil,nil,nil,16,2,{{55,21}}}}, -- Mushroom, Lanky Erupted Stinkcap
   [125589]={16,3,0,{5,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,14,20}}, -- Mushroom, Lavaburst Bud
@@ -2552,16 +2552,16 @@ items={
   [125597]={512,3,0,{10,3,{},nil,3,nil,nil,nil,nil,{{55}},nil,nil,nil,nil,"SI_FURC_SRC_MOBS_SHROOM_BEETLES"}}, -- Mushroom, Polyp Stinkhorn
   [125598]={16,3,0,{5,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,14,20}}, -- Mushroom, Emerging Stinkhorn
   [125599]={1,3,0,{1,3,{{1,750}},nil,nil,nil,nil,16,2,{{55,21}}}}, -- Mushroom, Spongecap Button
-  [125600]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Mushroom, Spongecap Patch
+  [125600]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Mushroom, Spongecap Patch
   [125601]={1,3,0,{1,3,{{1,750}},nil,nil,nil,nil,16,2,{{55}}}}, -- Mushroom, Stinkcap Sprout
   [125602]={1,3,0,{1,3,{{1,750}},nil,nil,nil,nil,16,2,{{55}}}}, -- Mushroom, Stinkcap Button
   [125603]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{14779}},{8,3,{{5,50}},nil,nil,nil,nil,nil,1}}, -- Mushroom, Stinkhorn Spore
   [125604]={1,3,0,{1,3,{{1,750}},nil,nil,nil,nil,16,2,{{55,21}}}}, -- Mushroom, Sturdy Milkcap
   [125605]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{14779}},{8,3,{{5,10}},nil,nil,nil,nil,nil,1}}, -- Mushroom, Young Erupted Stinkcap
-  [125606]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Mushroom, Young Milkcap
+  [125606]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Mushroom, Young Milkcap
   [125607]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11223,12732,11525,14779}},{8,3,{{5,10}},nil,nil,nil,nil,nil,1}}, -- Mushroom, Young Netch Shield
   [125608]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Mushrooms, Buttercake Cluster
-  [125609]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Mushrooms, Buttercake Stack
+  [125609]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Mushrooms, Buttercake Stack
   [125610]={4224,3,0,{13,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11223,11525,14779}},{8,3,{{5,25}},nil,nil,nil,nil,nil,1}}, -- Mushrooms, Cave Bracket Cluster
   [125612]={1,3,0,{1,3,{{1,22500}},nil,nil,nil,nil,16,2,{{55}}}}, -- Mushrooms, Funnel Cap Cluster
   [125613]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Mushrooms, Lavaburst Sprouts
@@ -2570,17 +2570,17 @@ items={
   [125617]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plant, Bitter Stalk
   [125618]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plant, Golden Lichen
   [125619]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plant, Hanging Pitcher
-  [125620]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Plant, Hefty Elkhorn
+  [125620]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Plant, Hefty Elkhorn
   [125621]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plant, Lava Brier
   [125622]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plant, Lava Leaf
   [125628]={128,3,0,{8,3,{{5,70}},nil,nil,nil,nil,nil,1}}, -- Plant, Rosetted Sundew
-  [125630]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Plant, Young Elkhorn
+  [125630]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Plant, Young Elkhorn
   [125631]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plants, Ash Frond
   [125632]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plants, Hanging Pitcher Cluster
   [125633]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plants, Hanging Pitcher Pair
-  [125634]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Plants, Lava Pitcher Cluster
+  [125634]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Plants, Lava Pitcher Cluster
   [125635]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plants, Lava Pitcher Shoots
-  [125636]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Plants, Swamp Pitcher Cluster
+  [125636]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Plants, Swamp Pitcher Cluster
   [125637]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Plants, Swamp Pitcher Shoots
   [125638]={1,3,0,{1,3,{{1,100}},nil,nil,nil,nil,16,2,{{55}}}}, -- Rock, Volcanic Chunk
   [125639]={1,3,0,{1,3,{{1,100}},nil,nil,nil,nil,16,2,{{55}}}}, -- Rock, Volcanic Slab
@@ -2589,9 +2589,9 @@ items={
   [125643]={1,3,0,{1,3,{{1,250}},nil,nil,nil,nil,16,2,{{55,21}}}}, -- Saplings, Sturdy Ash Laurel
   [125644]={1,3,0,{1,3,{{1,250}},nil,nil,nil,nil,16,2,{{55}}}}, -- Sapling, Tall Ashland
   [125645]={1,3,0,{1,3,{{1,250}},nil,nil,nil,nil,16,2,{{55}}}}, -- Saplings, Ashland
-  [125647]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Shrub, Bitter Brush
-  [125648]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Shrub, Bitter Cluster
-  [125649]={512,3,0,{10,3,{},nil,3,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Shrub, Flowering Dusk
+  [125647]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Shrub, Bitter Brush
+  [125648]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Shrub, Bitter Cluster
+  [125649]={512,3,0,{10,3,{},nil,3,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Shrub, Flowering Dusk
   [125650]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Shrub, Golden Lichen
   [125654]={64,3,0,{7,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,38}}, -- Tapestry, Clavicus Vile
   [125670]={528,3,0,{5,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,14,20},{10,3,{},nil,nil,nil,nil,nil,6,{{55}}}}, -- Toadstool, Bloodtooth
@@ -2956,8 +2956,8 @@ items={
   [126656]={256,3,126888,{9,3,{},nil,nil,nil,126888}}, -- Dwarven Pot, Sealed
   [126657]={256,3,126889,{9,3,{},nil,nil,nil,126889}}, -- Dwarven Urn, Sealed
   [126658]={256,21,126862,{9,21,{},nil,nil,nil,126862}}, -- Dwarven Pipeline Cap, Sealed
-  [126659]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,nil,{{55}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Dwarven Gear, Flat
-  [126660]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,nil,{{55}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Dwarven Gear, Tiered
+  [126659]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,nil,{{55}},nil,nil,nil,nil,{["npc"]=11}}}, -- Dwarven Gear, Flat
+  [126660]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,nil,{{55}},nil,nil,nil,nil,{["npc"]=11}}}, -- Dwarven Gear, Tiered
   [126661]={256,3,126869,{9,3,{},nil,nil,nil,126869}}, -- Dwarven Table, Workbench
   [126662]={256,3,126867,{9,3,{},nil,nil,nil,126867}}, -- Dwarven Bench, Forged
   [126663]={256,3,126890,{9,3,{},nil,nil,nil,126890}}, -- Dwarven Basin, Forged
@@ -3070,7 +3070,7 @@ items={
   [126827]={65536,3,0,{17,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,126792}}, -- The 36 Lessons: Sermon 34
   [126828]={65536,3,0,{17,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,126792}}, -- The 36 Lessons: Sermon 35
   [126829]={65536,3,0,{17,3,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,126792}}, -- The 36 Lessons: Sermon 36
-  [126830]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,3}}, -- Mushrooms, Volcanic Cluster
+  [126830]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,6,{{55}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Mushrooms, Volcanic Cluster
   [126831]={256,3,127104,{9,3,{},nil,nil,nil,127104}}, -- Hlaalu Boxes, Compact
   [127149]={512,3,0,{10,3,{},nil,nil,nil,nil,nil,nil,{{55},{41}}}}, -- Morrowind Banner of the 6th House
   [130066]={256,4,132184,{9,4,{},nil,nil,nil,132184}}, -- Daedric Doorway, Spiked
@@ -3144,7 +3144,7 @@ items={
   [130277]={1,4,0,{1,4,{{1,5000}},nil,nil,nil,nil,16,2,{{11}}}}, -- Tree, Towering Withered
   [130278]={1,4,0,{1,4,{{1,5000}},nil,nil,nil,nil,16,2,{{11}}}}, -- Tree, Strong Withered
   [130279]={1,4,0,{1,4,{{1,2500}},nil,nil,nil,nil,16,2,{{11}}}}, -- Tree, Petrified Ashen
-  [130280]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Sapling, Petrified Ashen
+  [130280]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Sapling, Petrified Ashen
   [130281]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6}}, -- Coldharbour Glowstalk, Towering
   [130282]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6}}, -- Coldharbour Glowstalk, Strong
   [130283]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6}}, -- Coldharbour Glowstalk, Sprout
@@ -3157,16 +3157,16 @@ items={
   [130290]={1,4,0,{1,4,{{1,250}},nil,nil,nil,nil,16,2,{{29}}}}, -- Stump, Rotten Hollow
   [130291]={1,9,0,{1,9,{{1,100}},nil,nil,nil,nil,16,2,{{29}}}}, -- Stump, Rotten Pine
   [130292]={1,9,0,{1,9,{{1,100}},nil,nil,nil,nil,16,2,{{29}}}}, -- Stump, Fetid Swamp
-  [130293]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Curved Burnt
-  [130294]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Forked Burnt
-  [130295]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Sturdy Burnt
-  [130296]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Sturdy Laurel
-  [130297]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Forked Laurel
-  [130298]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Branch, Curved Laurel
-  [130299]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Saplings, Burnt Cluster
-  [130300]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Saplings, Burnt Tall
-  [130301]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Saplings, Burnt Sparse
-  [130302]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,8}}, -- Shrub, Burnt Brush
+  [130293]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Curved Burnt
+  [130294]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Forked Burnt
+  [130295]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Sturdy Burnt
+  [130296]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Sturdy Laurel
+  [130297]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Forked Laurel
+  [130298]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Branch, Curved Laurel
+  [130299]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Saplings, Burnt Cluster
+  [130300]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Saplings, Burnt Tall
+  [130301]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Saplings, Burnt Sparse
+  [130302]={512,4,0,{10,4,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=6}}}, -- Shrub, Burnt Brush
   [130303]={1,4,0,{1,4,{{1,250}},nil,nil,nil,nil,16,2,{{29}}}}, -- Shrub, Swamp Sprig
   [130304]={1,4,0,{1,4,{{1,250}},nil,nil,nil,nil,16,2,{{29}}}}, -- Saplings, Marsh Cluster
   [130305]={1,9,0,{1,9,{{1,100}},nil,nil,nil,nil,16,2,{{29}}}}, -- Stone, Mossy Swamp
@@ -3429,12 +3429,12 @@ items={
   [134401]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,4}}, -- Soft Leather, Folded
   [134402]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,4}}, -- Spool, Empty
   [134403]={512,5,0,{10,5,{},nil,3,nil,nil,nil,12,{{33}}}}, -- Spool, Red Thread
-  [134404]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Knee, Obsolete
-  [134405]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Arm, Obsolete
-  [134406]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Body, Obsolete
-  [134407]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Torso, Obsolete
-  [134408]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Elbow, Obsolete
-  [134409]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,"ENEMY_AUTOMATON"}}, -- Factotum Head, Obsolete
+  [134404]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Knee, Obsolete
+  [134405]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Arm, Obsolete
+  [134406]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Body, Obsolete
+  [134407]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Torso, Obsolete
+  [134408]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Elbow, Obsolete
+  [134409]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,nil,{{13}},nil,nil,nil,nil,{["npc"]=11}}}, -- Factotum Head, Obsolete
   [134410]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,5,{{13}}},{10,5,{},nil,nil,nil,nil,nil,2,{{13}}}}, -- Clockwork Crank, Miniature
   [134411]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,5,{{13}}},{10,5,{},nil,nil,nil,nil,nil,2,{{13}}}}, -- Clockwork Gear Shaft, Miniature
   [134412]={512,5,0,{10,5,{},nil,nil,nil,nil,nil,5,{{13}}},{10,5,{},nil,nil,nil,nil,nil,2,{{13}}}}, -- Clockwork Piston, Miniature
@@ -3719,16 +3719,16 @@ items={
   [138746]={262144,1,0,{19,1,{}}}, -- Woodworking Station (Nocturnal's Favor)
   [138747]={262144,1,0,{19,1,{}}}, -- Blacksmithing Station (Nocturnal's Favor)
   [138748]={262144,1,0,{19,1,{}}}, -- Jewelry Station (Nocturnal's Favor)
-  [139059]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,"ENEMY_ECHATERE"}}, -- Ivory, Polished
+  [139059]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{["npc"]=12}}}, -- Ivory, Polished
   [139060]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_CLAM_GIANT"},{10,6,{},nil,nil,nil,nil,nil,nil,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_GEYSER"}}, -- Giant Clam, Ancient
   [139061]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_CLAM_GIANT"},{10,6,{},nil,nil,nil,nil,nil,nil,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_GEYSER"}}, -- Giant Clam, Sealed
   [139062]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53},{34}},nil,nil,nil,nil,"SI_FURC_SRC_CLAM_GIANT"},{10,6,{},nil,nil,nil,nil,nil,nil,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_GEYSER"}}, -- Pearl, Large
   [139063]={512,6,0,{10,6,{},nil,2,nil,nil,nil,6,{{53},{34}},nil,nil,nil,nil,"SI_FURC_SRC_CLAM_GIANT"},{10,6,{},nil,nil,nil,nil,nil,nil,{{53}},nil,nil,nil,nil,"SI_FURC_SRC_GEYSER"}}, -- Pearl, Enormous
-  [139064]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,3}}, -- Flowers, Hummingbird Mint
-  [139065]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,4}}, -- Flowers, Lizard Tail
-  [139066]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,2}}, -- Plant, Redtop Grass
+  [139064]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flowers, Hummingbird Mint
+  [139065]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,nil,nil,nil,nil,nil,{["craft"]=2}}}, -- Flowers, Lizard Tail
+  [139066]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,{["craft"]=4}}}, -- Plant, Redtop Grass
   [139067]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}}}}, -- Flower, Yellow Oleander
-  [139068]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,4}}, -- Plants, Springwheeze
+  [139068]={512,6,0,{10,6,{},nil,nil,nil,nil,nil,6,{{53}},nil,nil,nil,nil,{["craft"]=2}}}, -- Plants, Springwheeze
   [139069]={512,6,0,{10,6,{},nil,2,nil,nil,nil,1,{{53}}}}, -- Painting of Gryphon Nest, Elegant
   [139070]={512,6,0,{10,6,{},nil,2,nil,nil,nil,1,{{53}}}}, -- Painting of College of the Sapiarchs, Refined
   [139071]={512,6,0,{10,6,{},nil,2,nil,nil,nil,1,{{53}}}}, -- Painting of High Elf Tower, Refined
@@ -4333,7 +4333,7 @@ items={
   [145556]={4224,8,0,{13,8,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{5756}},{8,8,{{5,60}},nil,nil,nil,nil,nil,1}}, -- Tree, Tall Snowy Fir
   [145557]={1,8,0,{1,8,{{1,350}},nil,nil,nil,nil,16,2,{{38}}}}, -- Plant Cluster, Spadeleaf
   [145576]={1,8,0,{1,8,{{1,40000}},nil,nil,nil,nil,1,1,{{38}},2357}}, -- Timid Vine-Tongue
-  [145595]={512,21,0,{10,21,{},nil,nil,nil,nil,nil,6,{{38}}}}, -- Scuttlebloom
+  [145595]={512,21,0,{10,21,{},nil,nil,nil,nil,nil,6,{{38}},nil,nil,nil,nil,{["item"]=145595}}}, -- Scuttlebloom
   [145596]={1,8,0,{1,8,{{1,15000}},nil,nil,1,nil,1,1,{{38}},2341}}, -- Look upon Their Nothing Eyes
   [145597]={65536,8,0,{17,8,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,145596}}, -- Scales of Shadow
   [145923]={65536,8,0,{17,8,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,145596}}, -- Lies of the Dread-Father
@@ -6808,7 +6808,7 @@ items={
   [198107]={4224,28,0,{13,28,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11260}},{8,28,{{5,40}},nil,nil,nil,nil,nil,1}}, -- Trees, Dead Oak Sapling Cluster
   [198108]={4224,28,0,{13,28,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11260}},{8,28,{{5,40}},nil,nil,nil,nil,nil,1}}, -- Tree, Twisted Dead Oak Sapling
   [198109]={4224,28,0,{13,28,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11260}},{8,28,{{5,40}},nil,nil,nil,nil,nil,1}}, -- Trees, Dead Oak Sapling Duo
-  [198325]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5,nil,nil,nil,nil,nil,nil,nil,nil,nil,true}}, -- Vision of Mora
+  [198325]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20},nil,nil,nil,nil,nil,nil,nil,nil,nil,true}}, -- Vision of Mora
   [198371]={256,29,198479,{9,29,{},nil,nil,nil,198479}}, -- Necrom Lamp Post, Wood
   [198372]={16,28,0,{5,28,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,14,20}}, -- Apocrypha Ink Bottle, Black
   [198373]={16,28,0,{5,28,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,14,20}}, -- Apocrypha Ink Bottle, Green
@@ -6972,11 +6972,11 @@ items={
   [199116]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,9}}, -- Chromatic Reservoir Tapestry
   [199117]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,9}}, -- Chromatic Reservoir Tapestry, Large
   [199118]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,true}}, -- Apocryphal Clothier Station
-  [199119]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5,nil,nil,nil,nil,nil,nil,nil,nil,nil,true}}, -- Infinite Tome
+  [199119]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20},nil,nil,nil,nil,nil,nil,nil,nil,nil,true}}, -- Infinite Tome
   [199122]={8,29,0,{4,29,{{1,15000}},"2026-06-12",nil,nil,nil,18}}, -- Redguard Bottle, Glowing
   [199126]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}}}}, -- Forged Black Book
-  [199127]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5}}, -- Petrified Watcher
-  [199128]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5}}, -- Watchful Light
+  [199127]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20}}}, -- Petrified Watcher
+  [199128]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20}}}, -- Watchful Light
   [199129]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}}}}, -- Apocrypha Fossil, Ribcage
   [199130]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}}}}, -- Apocrypha Fossil, Slug
   [199131]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}}}}, -- Apocrypha Fossil, Wall Beast
@@ -6986,8 +6986,8 @@ items={
   [199135]={128,29,0,{8,29,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{14}}}, -- Apocrypha Pool, Inky
   [199136]={128,29,0,{8,29,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{14}},{8,29,{{5,130}},nil,nil,nil,nil,nil,1}}, -- Apocrypha Stalks, Scryeball Patch
   [199890]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}}}}, -- Archival Light Diffuser, Large
-  [199932]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5}}, -- Scrying Brazier, Short
-  [199933]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,5}}, -- Scrying Brazier, Tall
+  [199932]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20}}}, -- Scrying Brazier, Short
+  [199933]={512,29,0,{10,29,{},nil,nil,nil,nil,nil,8,{{54},{2}},nil,nil,nil,nil,{["zone"]=20}}}, -- Scrying Brazier, Tall
   [203132]={4224,29,0,{13,29,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11687}},{8,29,{{5,50}},nil,nil,nil,nil,nil,1}}, -- Mushroom, Apocrypha Fossilized
   [203133]={4224,29,0,{13,29,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,{11687}},{8,29,{{5,20}},nil,nil,nil,nil,nil,1}}, -- Apocrypha Coral, Spiky
   [203134]={8,29,0,{4,29,{{1,20000}},"2026-02-06",nil,nil,nil,18}}, -- Wedding Planter, Octagonal
@@ -7910,16 +7910,16 @@ items={
   [214475]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,5,{{49}}}}, -- Lychee, Display
   [214476]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,5,{{49}}}}, -- Mango, Display
   [214477]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,5,{{49}}}}, -- Green Coconut, Display
-  [214478]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,6}}, -- Solstice Bismuth, Deposit I
-  [214479]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,6}}, -- Solstice Bismuth, Deposit II
-  [214480]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,3}}, -- Flowers, Poinsettia
-  [214481]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,3}}, -- Flower Patch, Flame Lily
-  [214482]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Fanik Goc, Sprouted
-  [214483]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Flowering Gorse, Orange
-  [214484]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Grass, Pampas Cluster
-  [214485]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,3}}, -- Plant, Pineapple
-  [214486]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Flowers, Sea Lavender Cluster
-  [214487]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,3}}, -- Bush, Sea Lavender
+  [214478]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=1},{["craft"]=7}}}}, -- Solstice Bismuth, Deposit I
+  [214479]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=1},{["craft"]=7}}}}, -- Solstice Bismuth, Deposit II
+  [214480]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flowers, Poinsettia
+  [214481]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Flower Patch, Flame Lily
+  [214482]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Fanik Goc, Sprouted
+  [214483]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Flowering Gorse, Orange
+  [214484]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Grass, Pampas Cluster
+  [214485]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Plant, Pineapple
+  [214486]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Flowers, Sea Lavender Cluster
+  [214487]={512,35,0,{10,35,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{{["craft"]=2},{["craft"]=4}}}}, -- Bush, Sea Lavender
   [214488]={32,37,0,{6,37,{{1,5000}},nil,nil,nil,nil,nil,nil,nil,1719,nil,nil,nil,nil,nil,8,13}}, -- Jester's Mask, Happy
   [214489]={32,37,0,{6,37,{{1,10000}},nil,nil,nil,nil,nil,nil,nil,1720,nil,nil,nil,nil,nil,8,13}}, -- Jester's Garland, Long
   [214490]={32,37,0,{6,37,{{1,10000}},nil,nil,nil,nil,nil,nil,nil,1720,nil,nil,nil,nil,nil,8,13}}, -- Jester's Garland, Short
@@ -8252,12 +8252,12 @@ items={
   [223165]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,3,{{49}}}}, -- Kelp, Long Brown Pile
   [223166]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,3,{{49}}}}, -- Knife, Fishing
   [223167]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,3,{{49}}}}, -- Argonian Paddle, Wooden
-  [223168]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,7}}, -- Stone, Smooth Limestone
-  [223169]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,7}}, -- Stones, Jagged Granite Cluster
-  [223170]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Plant, Corrupted Flowering Fanik Goc
-  [223171]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,4}}, -- Plant, Corrupted Fanik Goc
-  [223172]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,8}}, -- Leaf Pile, Thatch Palm
-  [223173]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,8}}, -- Leaf Pile, Royal Palm
+  [223168]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=1}}}, -- Stone, Smooth Limestone
+  [223169]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=1}}}, -- Stones, Jagged Granite Cluster
+  [223170]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Plant, Corrupted Flowering Fanik Goc
+  [223171]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=2}}}, -- Plant, Corrupted Fanik Goc
+  [223172]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=6}}}, -- Leaf Pile, Thatch Palm
+  [223173]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,6,{{49}},nil,nil,nil,nil,{["craft"]=6}}}, -- Leaf Pile, Royal Palm
   [223174]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,1,{{49}}}}, -- Cook's Still Life Painting, Unfinished
   [223176]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,nil,{{49}},nil,nil,nil,nil,"SI_FURC_SRC_MOBS_PUBLIC"}}, -- Leg Armor, Arrow-Damaged
   [223177]={512,37,0,{10,37,{},nil,nil,nil,nil,nil,nil,{{49}},nil,nil,nil,nil,"SI_FURC_SRC_MOBS_PUBLIC"}}, -- Skull, Extinct Seabeast
@@ -8340,11 +8340,11 @@ items={
   [223864]={256,38,223938,{9,38,{},nil,nil,nil,223938}}, -- Fargrave Paper Lantern, Blue Flat
   [223865]={256,38,223939,{9,38,{},nil,nil,nil,223939}}, -- Fargrave Paper Lantern, Purple Round
   [223866]={256,38,223940,{9,38,{},nil,nil,nil,223940}}, -- Fargrave Paper Lantern, Purple Flat
-  [223867]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,"SI_FURC_EVENT_NIGHTMARKET"}}, -- Bearer of Fargrave, Skeletal Jaw
-  [223868]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,"SI_FURC_EVENT_NIGHTMARKET"}}, -- Bearer of Fargrave, Broken Skull
-  [223869]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,"SI_FURC_EVENT_NIGHTMARKET"}}, -- Imperial Titan Slayer
-  [223870]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,"SI_FURC_EVENT_NIGHTMARKET"}}, -- Valenwood Skull Blocks
-  [223871]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,"SI_FURC_EVENT_NIGHTMARKET"}}, -- Hourglass of Akatosh Brace, Massive
+  [223867]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,{["event"]=11}}}, -- Bearer of Fargrave, Skeletal Jaw
+  [223868]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,{["event"]=11}}}, -- Bearer of Fargrave, Broken Skull
+  [223869]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,{["event"]=11}}}, -- Imperial Titan Slayer
+  [223870]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,{["event"]=11}}}, -- Valenwood Skull Blocks
+  [223871]={512,38,0,{10,38,{},nil,nil,nil,nil,nil,8,{{11}},nil,nil,nil,nil,{["event"]=11}}}, -- Hourglass of Akatosh Brace, Massive
   [223875]={8,38,0,{4,38,{{1,2000}},"2026-05-08",nil,nil,nil,18}}, -- Clockwork Grating, Pedestal
   [223876]={8,38,0,{4,38,{{1,100000}},"2026-05-15",nil,nil,nil,18}}, -- Clockwork Door, Mechanical
   [223877]={8,38,0,{4,38,{{1,4900}},"2026-05-22",nil,nil,nil,18}}, -- Colovian Medallion, Winery
@@ -8598,14 +8598,14 @@ items={
   [226744]={4,40,226782,{3,40,{{4,125}},nil,nil,nil,226782,22}}, -- Cheese Pile, Impressive
   [226745]={4,40,226783,{3,40,{{4,125}},nil,nil,nil,226783,22}}, -- Token of Mara
   [226746]={256,40,227313,{9,40,{},nil,nil,nil,227313}}, -- Mural, Fluffy Clouds Tile
-  [226747]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Giant Sea Beast Tail
-  [226748]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Giant Sea Beast Head
-  [226749]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Mudcrab
-  [226750]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Mud Hopper
-  [226751]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Slaughterfish
-  [226752]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Fossil, Yaghra
+  [226747]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Giant Sea Beast Tail
+  [226748]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Giant Sea Beast Head
+  [226749]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Mudcrab
+  [226750]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Mud Hopper
+  [226751]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Slaughterfish
+  [226752]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,{["event"]=17}}}, -- Fossil, Yaghra
   [226753]={32,40,0,{6,40,{{1,50000}},nil,nil,nil,nil,17,nil,nil,4691,nil,nil,nil,nil,nil,17}}, -- Aquarium, Conjured Sphere
-  [226754]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Cursed Ship's Bell
+  [226754]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{33}},nil,nil,nil,nil,{["event"]=17}}}, -- Cursed Ship's Bell
   [226755]={272,40,226897,{9,40,{},nil,nil,nil,226897},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Driftwood Bowl
   [226756]={272,40,226898,{9,40,{},nil,nil,nil,226898},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Driftwood Divider, Folding
   [226757]={272,40,226899,{9,40,{},nil,nil,nil,226899},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Driftwood Arrangement, Hanging
@@ -8616,10 +8616,10 @@ items={
   [226762]={272,40,226900,{9,40,{},nil,nil,nil,226900},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Scrimshaw, Horn
   [226763]={272,40,226901,{9,40,{},nil,nil,nil,226901},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Scrimshaw, Skull
   [226764]={272,40,226902,{9,40,{},nil,nil,nil,226902},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Scrimshaw, Tooth
-  [226765]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,"SI_FURC_EVENT_HIGHSEAS"}}, -- Ship in a Bottle, Yokudan
-  [226766]={256,40,226903,{9,40,{},nil,nil,nil,226903,nil,nil,nil,nil,nil,nil,nil,10}}, -- Fountain, Grand Seashell
+  [226765]={512,40,0,{10,40,{},nil,nil,nil,nil,nil,8,{{30}},nil,nil,nil,nil,{["event"]=17}}}, -- Ship in a Bottle, Yokudan
+  [226766]={256,40,226903,{9,40,{},nil,nil,nil,226903,nil,nil,nil,nil,nil,nil,nil,3}}, -- Fountain, Grand Seashell
   [226767]={272,40,226904,{9,40,{},nil,nil,nil,226904},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Sandcastle, Abecean Seafloor
-  [226768]={256,40,226905,{9,40,{},nil,nil,nil,226905,nil,nil,nil,nil,nil,nil,nil,10}}, -- Ancient Dwarven Mechanism
+  [226768]={256,40,226905,{9,40,{},nil,nil,nil,226905,nil,nil,nil,nil,nil,nil,nil,3}}, -- Ancient Dwarven Mechanism
   [226769]={16,40,0,{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Ship Figurehead, Yokudan
   [226770]={272,40,226906,{9,40,{},nil,nil,nil,226906},{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Fish Bowl, Small
   [226771]={16,40,0,{5,40,{},nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,17}}, -- Driftwood Sculpture, Large
