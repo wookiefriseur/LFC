@@ -50,7 +50,10 @@ local function json(value)
 end
 local symbols, itemSources = dofile(assert(fixture))
 local function symbol(vocabulary, value)
-  return assert(assert(constants.symbols[vocabulary] or symbols[vocabulary], vocabulary)[value], "unknown vocabulary id")
+  return assert(
+    assert(constants.symbols[vocabulary] or symbols[vocabulary], vocabulary)[value],
+    "unknown vocabulary id"
+  )
 end
 local fields = {
   "vendor",
@@ -191,7 +194,10 @@ for id, row in pairs(database.items) do
   if version == math.huge then
     version = unknownVersion
   end
-  assert(row[ROW.sources] == mask and row[ROW.version] == version and row[ROW.blueprint] == (blueprint or 0), "item summary mismatch")
+  assert(
+    row[ROW.sources] == mask and row[ROW.version] == version and row[ROW.blueprint] == (blueprint or 0),
+    "item summary mismatch"
+  )
 end
 for id, version in pairs(database.rumours) do
   assert(not database.items[id], "rumour also confirmed")

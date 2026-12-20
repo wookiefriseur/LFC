@@ -33,7 +33,8 @@ local function copy(value)
 end
 env._G = env
 env.ZO_DeepTableCopy = copy
-env.LibFurnitureCatalogue = { Internal = { Constants = { NpcIds = {}, ItemSources = { DROP = 14 }, SOURCE_PRIORITY = {} } } }
+env.LibFurnitureCatalogue =
+  { Internal = { Constants = { NpcIds = {}, ItemSources = { DROP = 14 }, SOURCE_PRIORITY = {} } } }
 local expected = {
   GOLD = 1,
   AP = 2,
@@ -68,7 +69,11 @@ env.LFCGeneratedConstants = {
   sourceFieldOffset = #recordFields,
   sourceFields = { "note" },
   sourceVocabularies = {},
-  symbols = { source_types = { [drop] = "drop" }, currencies = symbols, note_strings = { [noteId] = "SI_FURC_NOTE_TEST_EXISTING" } },
+  symbols = {
+    source_types = { [drop] = "drop" },
+    currencies = symbols,
+    note_strings = { [noteId] = "SI_FURC_NOTE_TEST_EXISTING" },
+  },
 }
 env.LFCGeneratedDatabase = { items = items, rumours = {}, blueprints = {} }
 local chunk = assert(loadfile(root .. "/LibFurnitureCatalogue/Generated.lua"))
