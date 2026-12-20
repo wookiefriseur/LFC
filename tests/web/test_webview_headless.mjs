@@ -437,6 +437,96 @@ test("batch edit: the form renders note, rarity and notes, and follows source.ty
   assertAtLeast(notes, 1, "note combo missing after a source.type switch");
 });
 
+test("note picker and validation follow FC source rendering", async (page) => {
+  const cases = await page.evaluate(async () => {
+    const { renderForm } = await import("./form.js");
+    const { validateRecord } = await import("./validate.js");
+    const enums = await (await fetch("./data/enums.json")).json();
+    const pair = [{ zone: "DUNG_IA" }, { event: "HIGHSEAS" }];
+    function check(source, cost = []) {
+      const row = { id: 999994, source, cost, availability: { version: "HOMESTEAD" } };
+      const picker = !!renderForm(row, enums, () => {}).querySelector(".note-combo select");
+      source.note = pair;
+      const errors = validateRecord(row, enums).errors.filter(e => e.field === "source.note");
+      const add = !!renderForm(row, enums, () => {}).querySelector('[data-action="add-note"]');
+      return { source, picker, add, valid: !errors.length };
+    }
+    const price = [{ currency: "GOLD", amount: 1 }];
+    return {
+      supported: [check({ type: "drop" }), check({ type: "guild_gift" }), check({ type: "recipe" }),
+        check({ type: "quest_reward" }), check({ type: "dungeon_drop", locations: [{ location: "ALIKR" }] }, price)],
+      unsupported: ["vendor", "crown_crate", "event_drop", "companion", "container"].map(type => check({ type })),
+      conflicts: [check({ type: "drop", npc_group: "ENEMY_RND" }), check({ type: "recipe", event: "HIGHSEAS" }),
+        check({ type: "quest_reward", vendor: "AF" }), check({ type: "quest_reward", quest: 0 }),
+        check({ type: "guild_gift" }, price)],
+    };
+  });
+  for (const c of cases.supported) assert(c.picker && c.add && c.valid, JSON.stringify(c));
+  for (const c of cases.unsupported) assert(!c.picker && !c.add && !c.valid, JSON.stringify(c));
+  for (const c of cases.conflicts) assert(!c.valid, JSON.stringify(c));
+});
+
+test("drop note references round-trip and reject partial or duplicate choices", async (page) => {
+  const result = await page.evaluate(async () => {
+    const { renderForm, saveNoteDefinition } = await import("./form.js");
+    const { validateRecord } = await import("./validate.js");
+    const { noteLabel, noteItemIds } = await import("./data.js");
+    const enums = await (await fetch("./data/enums.json")).json();
+    enums.events = [{ symbol: "TEST", si: "SI_FURC_EVENT_TEST", name: "Test Festival" }];
+    const record = { id: 999994, source: { type: "drop" }, cost: [], availability: { version: "HOMESTEAD" } };
+    const form = renderForm(record, enums, () => {}, { records: [] });
+    document.body.append(form);
+    const errors = () => validateRecord(record, enums).errors.filter(e => e.field === "source.note").map(e => e.code);
+    const type = kind => {
+      const select = form.querySelector(".note-combo select");
+      select.value = kind;
+      select.dispatchEvent(new Event("change"));
+    };
+    const pick = query => {
+      const text = [...form.querySelectorAll('[data-field="source.note"]')].at(-1);
+      text.value = query;
+      text.dispatchEvent(new Event("input"));
+      text.closest(".note-field").querySelector(".note-results button").click();
+      return structuredClone(record.source.note);
+    };
+    try {
+      type("event");
+      const partial = errors();
+      const event = pick("Test Festival");
+      type("zone");
+      const zone = pick("DUNG_IA");
+      type("npc");
+      const npc = pick("ENEMY_AUTOMATON");
+      type("item");
+      const itemId = noteItemIds()[0];
+      const item = pick(noteLabel(enums, { item: itemId }) + " (" + itemId + ")");
+      type("craft");
+      pick("Clothing");
+      form.querySelector('[data-action="add-note"]').click();
+      pick("Clothing");
+      const duplicate = errors();
+      const pair = pick("Alchemy");
+      const valid = !errors().length && !saveNoteDefinition(record, { enums });
+      const reopened = renderForm(record, enums, () => {});
+      const labels = [...reopened.querySelectorAll('[data-field="source.note"]')].map(e => e.value);
+      form.querySelector(".note-combo .clear-link").click();
+      const single = record.source.note;
+      record.source.type = "crown_store";
+      return { partial, event, zone, npc, item, itemId, duplicate, pair, valid, labels, single,
+        blocked: errors(), preview: noteLabel(enums, pair) };
+    } finally { form.remove(); }
+  });
+  assert(result.partial.includes("note_reference") && result.duplicate.includes("note_reference"), "invalid references accepted");
+  assertEq(result.event.event, "TEST", "event vocabulary");
+  assertEq(result.zone.zone, "DUNG_IA", "zone vocabulary");
+  assertEq(result.npc.npc, "ENEMY_AUTOMATON", "NPC vocabulary");
+  assertEq(result.item.item, result.itemId, "item name lookup");
+  assert(result.valid && result.blocked.includes("note_source"), "reference source validation");
+  assertEq(result.pair[0].craft, "CLOTHING", "first craft");
+  assertEq(result.single.craft, "ALCHEMY", "remaining reference");
+  assertEq(result.labels.join(" / "), result.preview, "reopened names match the preview");
+});
+
 test("reusable notes require confirmation and save a key alongside its definition", async (page) => {
   const result = await page.evaluate(async () => {
     const { renderForm, saveNoteDefinition } = await import("./form.js");
@@ -445,7 +535,7 @@ test("reusable notes require confirmation and save a key alongside its definitio
     const enums = await (await fetch("./data/enums.json")).json();
     const key = "SI_FURC_NOTE_TEST_EXISTING";
     enums.note_strings = [{ symbol: key, si: key, name: "Existing note" }];
-    enums.events = [{ symbol: "TEST", si: "SI_FURC_EVENT_TEST", name: "Test Festival" }];
+
     const record = { id: 999994, source: { type: "drop", note: key }, cost: [], availability: { version: "HOMESTEAD" } };
     const previous = libraryStrings();
     setStrings({ en: { [key]: "Existing note" } });
@@ -464,8 +554,6 @@ test("reusable notes require confirmation and save a key alongside its definitio
         !saveNoteDefinition(record, state) && state.buffer.size() === 0;
       enter("existing note");
       const existing = record.source.note;
-      enter("Test Festival");
-      const eventKey = record.source.note;
       enter("Test renewable note");
       const blocked = !!saveNoteDefinition(record, state) && state.buffer.size() === 0;
       form.querySelector(".note-field input[type=checkbox]").click();
@@ -473,7 +561,7 @@ test("reusable notes require confirmation and save a key alongside its definitio
       const definition = state.buffer.list()[0];
       enter("");
       form.remove();
-      return { start, offered, reused, existing, eventKey, blocked, saved, definition, cleared: !record.source.note };
+      return { start, offered, reused, existing, blocked, saved, definition, cleared: !record.source.note };
     } finally {
       setStrings(previous);
     }
@@ -482,7 +570,6 @@ test("reusable notes require confirmation and save a key alongside its definitio
   assertEq(result.offered, "Existing note", "focus offers wording instead of the key");
   assert(result.reused, "picking a fuzzy match must reuse its key without a new definition");
   assertEq(result.existing, "SI_FURC_NOTE_TEST_EXISTING", "exact wording reuses the key");
-  assertEq(result.eventKey, "SI_FURC_EVENT_TEST", "an event needs no prior note usage or new definition");
   assert(result.blocked && result.cleared, "creation and removal must be explicit");
   assertEq(result.saved, "", "confirmed note rejected");
   assertEq(result.definition.value, "SI_FURC_NOTE_TEST_RENEWABLE_NOTE", "generated key");
@@ -2226,7 +2313,7 @@ test("Quick Edit shows only what a contributor should reach for", async (page) =
   assert(!names.some((n) => /goes to the game data/.test(n)), "a label still says it goes to the game data");
   const note = drop.find((l) => l.text === "Extra detail");
   assert(note, `no "Extra detail" in Quick Edit: ${names.join(", ")}`);
-  assert(/shown in the game/.test(note.tip), `the note's help does not explain where it appears: ${note.tip}`);
+  assert(/in game/i.test(note.tip), `the note's help does not explain where it appears: ${note.tip}`);
   assertEq(drop.find((l) => l.text === "Price")?.tip, "Blank means no price.", "the price help");
 
   const lux = await quick("luxury");

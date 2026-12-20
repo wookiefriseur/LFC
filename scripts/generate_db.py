@@ -275,7 +275,6 @@ class Catalogue:
             return result
         if field == 'note':
             if not isinstance(value, str):
-                require(source_type == 'drop', 'note references require a drop')
                 if isinstance(value, list):
                     require(len(value) >= 2 and len(set(map(canonical, value))) == len(value),
                             'expected distinct note alternatives')
@@ -304,7 +303,17 @@ class Catalogue:
         kind = source['type']
         self.enum('source_types', kind)
         if isinstance(source.get('note'), (dict, list)):
+            # FC 9.0.0 joins alternatives in renderCategory and the plain recipe path.
+            require(kind in ('drop', 'dungeon_drop', 'quest_reward', 'guild_gift', 'recipe'),
+                    f'{kind} cannot display note references')
             require('npc_group' not in source, 'NPC group already supplies the note')
+            require('vendor' not in source and 'tome' not in source, 'vendor and tome offers cannot show note references')
+            if kind == 'recipe':
+                require('event' not in source, 'event recipes cannot show note references')
+            else:
+                require(source.get('quest') != 0, 'unknown quests hide note references')
+                require(not record['cost'] or source.get('locations') or source.get('event'),
+                        'priced sources need a place to show note references')
         for key in self.enums['source_type_contracts'][kind]['required']:
             require(key in source and source[key] not in (None, '', []), f'{kind} requires {key}')
         for field, value in source.items():

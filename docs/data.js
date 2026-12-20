@@ -279,13 +279,37 @@ export function isUnknownId(enums, field, value) {
 }
 
 // A places symbol in source.note is legacy (it belongs in a placement's `place`); this detects it for the validator and the health screen.
+export const NOTE_GROUPS = { zone: "locations", npc: "vendors", item: "items", event: "events", craft: "crafts" };
+let noteItems;
+let craftName = () => null;
+export function setNoteNames(items, lookup) {
+  noteItems = items;
+  craftName = lookup;
+}
+
+export function noteItemIds() {
+  return Object.keys(noteItems?.base || {}).map(Number);
+}
+
 export function isNoteSymbol(enums, note) {
+  if (note && typeof note === "object") return true;
   if (typeof note !== "string" || note === "") return false;
   return !!strings.en?.[note] || !!entryOf(enums, "note_strings", note) || symbolsOf(enums, "places").includes(note);
 }
 
 export function noteLabel(enums, note) {
   if (note == null) return "";
+  if (Array.isArray(note)) return note.map(part => noteLabel(enums, part)).join(" / ");
+  if (typeof note === "object") {
+    const [kind, value] = Object.entries(note)[0] || [];
+    if (!value) return "";
+    if (kind === "item") return noteItems?.get(value) || String(value);
+    if (kind === "craft") {
+      const id = entryOf(enums, "crafts", value)?.ordinal;
+      return craftName(id) || value.replaceAll("_", " ").toLowerCase();
+    }
+    return labelOf(enums, NOTE_GROUPS[kind], value);
+  }
   if (entryOf(enums, "places", note)) return labelOf(enums, "places", note);
   // A note may name a string instead of carrying text
   return (STRING_ID.test(note) && stringOf(note)) || entryOf(enums, "note_strings", note)?.name || String(note);

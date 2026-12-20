@@ -124,6 +124,22 @@ class GeneratedDatabaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.catalogue.project(self.row(source={**source, 'note': notes[0]}))
 
+    def test_note_alternatives_follow_fc_renderers(self):
+        note = [{'zone': 'DUNG_IA'}, {'event': 'HIGHSEAS'}]
+        cost = [{'currency': 'GOLD', 'amount': 1}]
+        self.roundtrip([
+            self.row(source={'type': 'dungeon_drop', 'locations': [{'location': 'ALIKR'}], 'note': note}, cost=cost),
+            self.row(source={'type': 'quest_reward', 'note': note}),
+            self.row(source={'type': 'guild_gift', 'note': note}),
+            self.row(source={'type': 'recipe', 'note': note}),
+        ])
+        for source in [{'type': 'recipe', 'event': 'HIGHSEAS'}, {'type': 'quest_reward', 'vendor': 'AF'},
+                       {'type': 'drop', 'tome': 'TEST'}, {'type': 'quest_reward', 'quest': 0}]:
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'note references'):
+                self.catalogue.project(self.row(source={**source, 'note': note}))
+        with self.assertRaisesRegex(ValueError, 'priced sources'):
+            self.catalogue.project(self.row(source={'type': 'guild_gift', 'note': note}, cost=cost))
+
     def test_every_field_and_string_escaping(self):
         source = {
             'type': 'vendor', 'vendor': 'AF', 'subtype': 'achievement',

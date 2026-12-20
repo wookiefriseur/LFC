@@ -1607,6 +1607,8 @@ table.maint-table .ext-icon-placeholder::after { line-height: 24px; font-size: 1
 .note-results button { display: block; width: 100%; text-align: left; white-space: normal; border: 0; }
 .note-results button:hover, .note-results button:focus-visible { background: var(--border); }
 .note-combo { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.note-combo select { flex: 0 1 9rem; }
+.note-combo input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-bg); }
 .note-combo input { flex: 1 1 12rem; min-width: 8rem; }
 
 .int-list input {

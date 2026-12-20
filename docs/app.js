@@ -7,7 +7,7 @@ import {
   loadAll, newKey, categoriesFrom, NameStore, isPlaceholderName,
   versionsDesc, versionLabel, latestVersion,
   labelOf, entryOf, noteLabel, crateLabel, recordsForItem, placementsText,
-  isUnknownId, setZoneNameLookup, setStrings, mirror,
+  isUnknownId, setNoteNames, setZoneNameLookup, setStrings, mirror,
 } from "./data.js";
 import { saveNoteDefinition, renderForm, partitionFields, SITE_ONLY_FIELDS, MIXED } from "./form.js";
 import {
@@ -143,6 +143,7 @@ async function init() {
     state.manifest = manifest;
     state.categories = categoriesFrom(manifest);
     state.names = new NameStore(names);
+    setNoteNames(state.names, id => referenceData.gameName("skills", id));
     state.records = records;
     // Trade links need to know whether a name exists in the chosen language, which NameStore.get hides behind its English fallback.
     setItemNameLookup((id) => ({ local: state.names.translated?.get(Number(id)) || "", english: state.names.english(id) }));
@@ -1178,7 +1179,7 @@ function sourceValueText(key, value, sourceType) {
     return value.map((v) => sourceValueText(key, v, sourceType)).join(", ");
   }
   const raw = String(value);
-  if (key === "note") return noteLabel(state.enums, raw);
+  if (key === "note") return noteLabel(state.enums, value);
   if (key === "subtype") return valueLabel(subtypeVocab(sourceType), raw);
   const vocab = SOURCE_VOCAB[key];
   if (!vocab) return raw;

@@ -2,7 +2,7 @@
 
 import { saveNoteDefinition } from "./form.js";
 import { labelFor, sourceTypeLabel, subtypeVocab, t, tn } from "./lexicon.js";
-import { entryOf, mirror } from "./data.js";
+import { entryOf, mirror, noteLabel } from "./data.js";
 import { messageFor, sourceEnumFields, withoutDeleted } from "./validate.js";
 
 const FOCUSABLE = [
@@ -190,7 +190,8 @@ function sourceLocator(source) {
   const full = [];
   for (const [k, v] of Object.entries(source)) {
     if (k === "type" || k.startsWith("_")) continue;
-    const shown = Array.isArray(v) ? v.join("/") : String(v);
+    const shown = k === "note" ? noteLabel(ui.deps.state.enums, v)
+      : Array.isArray(v) ? v.join("/") : String(v);
     vals.push(shown);
     full.push(`${labelFor(`source.${k}`, source.type)}: ${shown}`);
   }

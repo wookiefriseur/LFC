@@ -4,7 +4,7 @@ import { isIgnoredItem, ignoredMessage } from "./ignored-items.js";
 // A finding is { level: "error"|"warning", field, message, code, value?, type? }. Errors block submission; warnings do not.
 // `code` is the stable half and messageFor() the plain-English half: `message` interpolates values, so presentation keyed on it would silently break on a wording change. Nothing keys on `message`.
 
-import { symbolsOf, entryOf, unknownIdFields, isSourceSlug } from "./data.js";
+import { NOTE_GROUPS, symbolsOf, entryOf, unknownIdFields, isSourceSlug } from "./data.js";
 import { labelFor, sourceTypeLabel, t } from "./lexicon.js";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -123,6 +123,8 @@ const CODE_MESSAGES = {
   cost_invalid: () => t("finding.cost_invalid"),
   currency_required: () => t("finding.currency_required"),
   date_format: (f) => t("finding.date_format", { field: fieldLabel(f) }),
+  note_source: () => t("finding.note_source"),
+  note_reference: () => t("finding.note_reference"),
   note_invalid: () => t("finding.note_invalid"),
   note_packed: () => t("finding.note_packed"),
   note_is_zone: (f) => t("finding.note_is_zone", { value: f.value }),
@@ -178,6 +180,10 @@ function hasSymbol(enums, key, member) {
   if (symbolSet(enums, key).has(member)) return true;
   return symbolSet(enums, key, true).has(member);
 }
+
+// FC 9.0.0 joins note alternatives in renderCategory and the plain recipe path.
+// Keep the picker stable while editing other fields. Validate the final combination below.
+export const NOTE_REFERENCE_TYPES = new Set(["drop", "dungeon_drop", "quest_reward", "guild_gift", "recipe"]);
 
 // `allRecords` is optional; pass it to also get the composite-identity duplicate check.
 export function validateRecord(record, enums, allRecords) {
@@ -354,7 +360,27 @@ export function validateRecord(record, enums, allRecords) {
   // 9b. source.note
   const note = record.source?.note;
   if (note != null) {
-    if (typeof note !== "string" || note === "") {
+    if (typeof note === "object") {
+      const parts = Array.isArray(note) ? note : [note];
+      const seen = new Set();
+      const valid = parts.every(part => {
+        if (!part || typeof part !== "object" || Object.keys(part).length !== 1) return false;
+        const [kind, value] = Object.entries(part)[0];
+        const key = JSON.stringify(part);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return kind === "item" ? isPositiveInt(value)
+          : hasOwn(NOTE_GROUPS, kind) && hasSymbol(enums, NOTE_GROUPS[kind], value);
+      });
+      const { type, npc_group, vendor, tome, event, locations, quest } = record.source;
+      const priceOnly = record.cost?.length && !locations?.length && !event;
+      if (!NOTE_REFERENCE_TYPES.has(type) || npc_group != null || vendor != null || tome != null
+          || (type === "recipe" ? event != null : priceOnly || quest === 0)) {
+        err("source.note", "This source cannot use note references", "note_source");
+      } else if (!valid || (Array.isArray(note) && parts.length < 2)) {
+        err("source.note", "Choose distinct references from the list", "note_reference");
+      }
+    } else if (typeof note !== "string" || note === "") {
       err("source.note", "note must be a non-empty string", "note_invalid");
     } else if (note.includes(" + ")) {
       err("source.note",

@@ -3,14 +3,14 @@
 
 import {
   versionsDesc, versionLabel, cratesDesc, crateLabel, latestVersion,
-  libraryStrings, symbolOf, symbolsOf, entryOf, labelOf, placementsText, effectivePlacements,
+  NOTE_GROUPS, noteItemIds, noteLabel, libraryStrings, symbolOf, symbolsOf, entryOf, labelOf, placementsText, effectivePlacements,
 } from "./data.js";
 import {
   labelFor, tipFor, sourceTypeLabel, orderedSourceTypes, valueLabel, subtypeVocab, NOT_IN_GAME_DATA, t,
 } from "./lexicon.js";
 import { costNode } from "./external-links.js";
 import { queueEnumValue } from "./maintenance.js";
-import { messageFor, SOURCE_ENUM_FIELD, allowedSourceFields } from "./validate.js";
+import { messageFor, NOTE_REFERENCE_TYPES, SOURCE_ENUM_FIELD, allowedSourceFields } from "./validate.js";
 
 // Which side of the build a field lands on: "game" reaches the in-game addon DB, "browser" is stripped.
 export const FIELD_META = {
@@ -576,7 +576,7 @@ export function saveNoteDefinition(record, state) {
   const draft = draftNotes.get(record);
   if (!draft) {
     const key = record.source?.note;
-    if (key?.startsWith("SI_FURC_NOTE_") && !state.enums.note_strings?.some(e => e.symbol === key))
+    if (typeof key === "string" && key.startsWith("SI_FURC_NOTE_") && !state.enums.note_strings?.some(e => e.symbol === key))
       return t("form.note.missing");
     return "";
   }
@@ -594,29 +594,9 @@ export function saveNoteDefinition(record, state) {
   return "";
 }
 
-function renderNoteField(ctx, id) {
-  const source = ctx.record.source;
-  const wrap = h("div", { class: "note-field" });
-  const mixed = source.note === MIXED;
-  const choices = new Map((ctx.enums.note_strings || []).map(e => [e.symbol, e.name]));
-  const english = libraryStrings().en || {};
-  for (const event of ctx.enums.events || []) {
-    if (event.si) choices.set(event.si, english[event.si] || event.name);
-  }
-  const uses = new Map();
-  for (const row of ctx.opts.records || []) {
-    const key = row.source?.note;
-    if (!key) continue;
-    if (!uses.has(key)) uses.set(key, []);
-    uses.get(key).push(row.id ?? row.blueprint);
-    if (english[key]) choices.set(key, english[key]);
-  }
-  const pending = draftNotes.get(ctx.record);
-  const current = mixed ? "" : source.note || "";
-  const txt = h("input", { type: "text", id, autocomplete: "off",
-    value: pending?.text ?? choices.get(current) ?? current,
-    placeholder: t(NOTE_PLACEHOLDER[source.type] || "form.note.placeholder"),
-    "data-field": "source.note" });
+function noteSuggestions(wrap, txt, choices, choose, emptyHint) {
+  // Bound DOM work even when the item picker searches the entire catalogue.
+  const resultLimit = 40;
   const heading = h("summary", {}, t("form.note.browse", { n: choices.size }));
   const results = h("div", { class: "note-results" });
   const list = h("details", { hidden: !choices.size }, heading, results);
@@ -624,7 +604,7 @@ function renderNoteField(ctx, id) {
     const words = query.toLowerCase().trim().split(/\s+/);
     const matches = [...choices].filter(([key, name]) => {
       const label = name.toLowerCase();
-      const haystack = label + " " + key.toLowerCase();
+      const haystack = label + " " + String(key).toLowerCase();
       return words.every(word => {
         if (haystack.includes(word)) return true;
         // Allow skipped letters, e.g. "lng sld" for "No longer sold".
@@ -634,16 +614,18 @@ function renderNoteField(ctx, id) {
       });
     });
     heading.textContent = t(query ? "form.note.matches" : "form.note.browse", { n: matches.length });
-    results.replaceChildren(...matches.map(([key, name]) =>
+    results.replaceChildren(...matches.slice(0, resultLimit).map(([key, name]) =>
       h("button", { type: "button", onclick: () => {
         txt.value = name;
-        update(false, key);
+        choose(key);
         txt.focus();
         list.open = false;
       } }, name)));
-    if (!matches.length) results.append(t("form.note.none"));
+    if (matches.length > resultLimit) results.append(t("form.note.more", { n: resultLimit }));
+    if (!matches.length) results.append(t(emptyHint));
   }
-  suggestNotes();
+  if (choices.size <= resultLimit) suggestNotes();
+  else list.addEventListener("toggle", () => { if (list.open && !results.childNodes.length) suggestNotes(); });
   txt.addEventListener("focus", () => {
     suggestNotes();
     list.open = true;
@@ -662,6 +644,120 @@ function renderNoteField(ctx, id) {
       list.open = false;
     }
   });
+  txt.addEventListener("input", () => {
+    suggestNotes(txt.value.trim());
+    list.open = true;
+  });
+  return list;
+}
+
+function renderNoteField(ctx, id) {
+  const source = ctx.record.source;
+  const references = NOTE_REFERENCE_TYPES.has(source.type);
+  if (!references && typeof source.note !== "object") return customNote(ctx, id);
+  const wrap = h("div", { class: "note-field" });
+  const kinds = Object.keys(NOTE_GROUPS);
+  const labels = {
+    custom: t("form.note.custom"), zone: t("form.note.zone"), npc: t("form.note.npc"),
+    item: t("form.note.item"), event: t("form.note.event"), craft: t("form.note.craft"),
+  };
+  const options = kind => ({ value: kind, label: labels[kind] });
+  const parts = Array.isArray(source.note) ? [...source.note]
+    : source.note && typeof source.note === "object" ? [source.note] : [];
+
+  function sync() {
+    draftNotes.delete(ctx.record);
+    if (!parts.length) delete source.note;
+    else source.note = parts.length === 1 ? parts[0] : [...parts];
+    ctx.onChange();
+  }
+
+  function draw() {
+    wrap.replaceChildren();
+    const available = references ? kinds : [];
+    for (const [index, part] of (parts.length ? parts : [null]).entries()) {
+      const [kind, current] = part ? Object.entries(part)[0] || [] : ["custom"];
+      const fieldId = index ? id + "-" + index : id;
+      const types = parts.length > 1 ? available : ["custom", ...available];
+      const select = selectFromPairs(fieldId + "-type", kind, types.map(options), { empty: false });
+      select.setAttribute("aria-label", t("form.note.type"));
+      select.addEventListener("change", () => {
+        if (select.value === "custom") parts.length = 0;
+        else parts[index] = { [select.value]: "" };
+        sync();
+        draw();
+        wrap.querySelectorAll('[data-field="source.note"]')[index]?.focus();
+      });
+      if (!part) {
+        const custom = customNote(ctx, fieldId);
+        custom.querySelector(".note-combo").prepend(select);
+        wrap.append(custom);
+        continue;
+      }
+      const keys = kind === "item" ? noteItemIds() : symbolsOf(ctx.enums, NOTE_GROUPS[kind]);
+      const choices = new Map(keys.map(key => {
+        const name = noteLabel(ctx.enums, { [kind]: key });
+        return [key, kind === "item" ? name + " (" + key + ")" : name];
+      }));
+      const txt = h("input", { id: fieldId, autocomplete: "off", "data-field": "source.note",
+        "aria-label": labels[kind], placeholder: t("form.note.search"),
+        value: choices.get(current) || noteLabel(ctx.enums, part) });
+      const choose = key => {
+        parts[index] = { [kind]: key };
+        txt.setAttribute("aria-invalid", String(!key));
+        sync();
+      };
+      const box = h("div", { class: "note-field" });
+      const list = noteSuggestions(box, txt, choices, choose, "form.note.no_reference");
+      txt.addEventListener("input", () => choose(""));
+      box.append(h("div", { class: "note-combo" }, select, txt, clearLink(() => {
+        parts.splice(index, 1);
+        sync();
+        draw();
+      })), list);
+      wrap.append(box);
+    }
+    if (parts.length && available.length) wrap.append(h("button", {
+      "data-action": "add-note",
+      type: "button", class: "clear-link", onclick: () => {
+        const kind = Object.keys(parts.at(-1))[0];
+        parts.push({ [kind]: "" });
+        sync();
+        draw();
+        wrap.querySelectorAll('[data-field="source.note"]')[parts.length - 1].focus();
+      },
+    }, t("form.note.alternative")));
+  }
+  draw();
+  return wrap;
+}
+
+function customNote(ctx, id) {
+  const source = ctx.record.source;
+  const wrap = h("div", { class: "note-field" });
+  const references = NOTE_REFERENCE_TYPES.has(source.type);
+  const mixed = source.note === MIXED;
+  const choices = new Map((ctx.enums.note_strings || []).map(e => [e.symbol, e.name]));
+  const english = libraryStrings().en || {};
+  for (const event of ctx.enums.events || []) {
+    if (event.si && !references) choices.set(event.si, english[event.si] || event.name);
+  }
+  const uses = new Map();
+  for (const row of ctx.opts.records || []) {
+    const key = row.source?.note;
+    if (typeof key !== "string" || !key) continue;
+    if (!uses.has(key)) uses.set(key, []);
+    uses.get(key).push(row.id ?? row.blueprint);
+    if (english[key] && (!references || key === source.note || !key.startsWith("SI_FURC_EVENT_"))) {
+      choices.set(key, english[key]);
+    }
+  }
+  const pending = draftNotes.get(ctx.record);
+  const current = mixed ? "" : source.note || "";
+  const txt = h("input", { type: "text", id, autocomplete: "off",
+    value: pending?.text ?? choices.get(current) ?? current,
+    placeholder: t(NOTE_PLACEHOLDER[source.type] || "form.note.placeholder"),
+    "data-field": "source.note" });
   const usedBy = h("details", {});
   const showUses = key => {
     const ids = uses.get(key) || [];
@@ -701,11 +797,8 @@ function renderNoteField(ctx, id) {
     }
     ctx.onChange();
   };
-  txt.addEventListener("input", () => {
-    suggestNotes(txt.value.trim());
-    list.open = true;
-    update(true);
-  });
+  const list = noteSuggestions(wrap, txt, choices, key => update(false, key), "form.note.none");
+  txt.addEventListener("input", () => update(true));
   suffix.addEventListener("input", () => update(false));
   wrap.append(h("div", { class: "note-combo" }, txt, clearLink(() => {
     txt.value = "";
