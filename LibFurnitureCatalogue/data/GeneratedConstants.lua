@@ -391,7 +391,7 @@ LFCGeneratedConstants={
       [38]={["crate"]=4}, -- DWEMER - Dwarven
       [39]={["crate"]=2}, -- WILD_HUNT - Wild Hunt
       [40]={["crate"]=68}, -- HARBINGERS - Harbingers of the Divine
-      [41]={["crate"]=69}, -- AETHERIUS - Aetherius
+      [41]={["crate"]=71}, -- AETHERIUS - Aetherius
     },
     ["events"]={
       [1]={["si"]="SI_FURC_EVENT_ANNIVERSARY"}, -- ANNIVERSARY - Anniversary Jubilee
@@ -763,5 +763,5 @@ LFCGeneratedConstants={
       {nil,2},
     },
   },
-  ["vocabulary"]="387a771a446de5aec176f60c77ae19d6deabcc71ed2e93274c64148bdca82c55",
+  ["vocabulary"]="14605118d70a8b6bce44c85e8d377ca003d65a751f159f361ed1e63ebc1d16a2",
 }
