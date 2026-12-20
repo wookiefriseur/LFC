@@ -224,7 +224,7 @@ class Catalogue:
             symbols = [v['symbol'] if isinstance(v, dict) else v for v in values]
             require(all(isinstance(v, str) and v for v in symbols), f'invalid vocabulary: {key}')
             require(len(symbols) == len(set(symbols)), f'duplicate symbols: {key}')
-            numbers = [v['ordinal'] for v in values] if key == 'versions' else range(1, len(values) + 1)
+            numbers = [v['ordinal'] for v in values] if key in ('versions', 'crafts') else range(1, len(values) + 1)
             require(all(integer(n) for n in numbers) and len(set(numbers)) == len(symbols), f'invalid ids: {key}')
             self.symbols[key] = dict(zip(numbers, symbols))
             self.ids[key] = dict(zip(symbols, numbers))
@@ -243,6 +243,16 @@ class Catalogue:
     def enum(self, key, value):
         require(isinstance(value, str) and value in self.ids.get(key, {}), f'unknown {key}: {value!r}')
         return self.ids[key][value]
+
+    def note_part(self, part):
+        groups = {'zone': 'locations', 'npc': 'vendors', 'event': 'events', 'craft': 'crafts'}
+        require(isinstance(part, dict) and len(part) == 1, 'expected one note reference')
+        key, value = next(iter(part.items()))
+        if key == 'item':
+            require(integer(value) and value in self.labels['items'], 'unknown note item')
+            return part
+        require(key in groups, f'unknown note reference: {key}')
+        return {key: self.enum(groups[key], value)}
 
     def source_value(self, source_type, field, value):
         if field in self.vocab_fields or field == 'subtype':
@@ -264,7 +274,13 @@ class Catalogue:
                                placement.get('note')])
             return result
         if field == 'note':
-            require(isinstance(value, str), 'source.note must be text')
+            if not isinstance(value, str):
+                require(source_type == 'drop', 'note references require a drop')
+                if isinstance(value, list):
+                    require(len(value) >= 2 and len(set(map(canonical, value))) == len(value),
+                            'expected distinct note alternatives')
+                    return [self.note_part(part) for part in value]
+                return self.note_part(value)
             if value.startswith('SI_FURC_NOTE_'):
                 return self.enum('note_strings', value)
         elif field == 'leads':
@@ -287,6 +303,8 @@ class Catalogue:
         object_keys(source, {'type', *SOURCE_FIELDS}, ('type',))
         kind = source['type']
         self.enum('source_types', kind)
+        if isinstance(source.get('note'), (dict, list)):
+            require('npc_group' not in source, 'NPC group already supplies the note')
         for key in self.enums['source_type_contracts'][kind]['required']:
             require(key in source and source[key] not in (None, '', []), f'{kind} requires {key}')
         for field, value in source.items():

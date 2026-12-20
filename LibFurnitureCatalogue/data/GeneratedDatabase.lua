@@ -1,7 +1,7 @@
 -- DO NOT MANUALLY EDIT THIS FILE, USE THE WEBINTERFACE PIPELINE INSTEAD
 
 local C=assert(LFCGeneratedConstants,"load GeneratedConstants.lua first")
-assert(C.format==2 and C.vocabulary=="933b2cb73e6afc31159b6c9375586178427aa6909869749cea2e0b2becc8e3a4","generated vocabulary mismatch")
+assert(C.format==2 and C.vocabulary=="57a1d2a0f97cb2eb7cbba26fe87ff3908fe5bd80dd12065cf6d6616748961d8d","generated vocabulary mismatch")
 LFCGeneratedDatabase={format=2,vocabulary=C.vocabulary,
 items={
   [87709]={1152,2,0,{11,2,{},nil,nil,nil,nil,nil,nil,nil,0,nil,nil,nil,"LEVELUP_REWARD"},{8,2,{{5,65}},nil,nil,nil,nil,nil,1}}, -- Imperial Brazier, Spiked

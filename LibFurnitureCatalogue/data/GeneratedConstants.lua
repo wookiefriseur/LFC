@@ -770,5 +770,5 @@ LFCGeneratedConstants={
       {nil,2},
     },
   },
-  ["vocabulary"]="933b2cb73e6afc31159b6c9375586178427aa6909869749cea2e0b2becc8e3a4",
+  ["vocabulary"]="57a1d2a0f97cb2eb7cbba26fe87ff3908fe5bd80dd12065cf6d6616748961d8d",
 }

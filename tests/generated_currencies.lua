@@ -82,6 +82,23 @@ for id, name in ipairs(symbols) do
   end
 end
 
+-- A drop can carry alternatives. Zone and NPC ordinals resolve through different vocabularies.
+local zone, item, craft = 1436, 145595, 6
+env.SI_TEST_NPC, env.SI_TEST_EVENT = 900003, 900004
+env.LFCGeneratedConstants.metadata = {
+  locations = { { zone = zone } },
+  vendors = { { si = "SI_TEST_NPC" } },
+  events = { { si = "SI_TEST_EVENT" } },
+}
+local testId = #symbols + 1
+local offer = { drop, version, {} }
+offer[noteColumn] = { { zone = 1 }, { npc = 1 }, { item = item }, { event = 1 }, { craft = craft } }
+items[testId] = { 2 ^ (drop - 1), version, noBlueprint, offer }
+local parts = env.LibFurnitureCatalogue.Internal.Generated.Records(testId)[1].source.note
+local where, who, what, event, skill = unpack(parts)
+assert(where.zone == zone and who.npc == env.SI_TEST_NPC and what.item == item)
+assert(event == env.SI_TEST_EVENT and skill.craft == craft)
+
 -- The published API promises packs is always a list
 env.LibFurnitureCatalogue.Internal.Constants.ItemSources.CROWN = 9
 for _, file in ipairs({ "data/GeneratedConstants.lua", "data/GeneratedDatabase.lua", "Generated.lua" }) do

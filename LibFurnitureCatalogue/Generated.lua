@@ -106,6 +106,25 @@ for id, key in ipairs(vocabulary.symbols.note_strings or {}) do
   noteIds[id] = assert(_G[key], key)
 end
 local function note(value)
+  if type(value) == "table" then
+    if value[1] then
+      local parts = {}
+      for i, part in ipairs(value) do
+        parts[i] = note(part)
+      end
+      return parts
+    end
+    if value.zone then
+      return { zone = resolve("locations", value.zone) }
+    elseif value.npc then
+      return { npc = resolve("vendors", value.npc) }
+    elseif value.event then
+      return resolve("events", value.event)
+    elseif value.craft then
+      return { craft = value.craft }
+    end
+    return { item = assert(value.item, "unknown note reference") }
+  end
   if type(value) == "number" then
     return assert(noteIds[value], "unknown generated note")
   end

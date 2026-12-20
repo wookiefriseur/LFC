@@ -94,7 +94,22 @@ local ROW = columns("rowFields", { "sources", "version", "blueprint" })
 local RECORD = columns("recordFields", { "type", "version", "cost", "last_seen", "rarity", "container", "blueprint" })
 local firstRecord = #constants.rowFields + 1
 assert(constants.sourceFieldOffset == #constants.recordFields, "source field offset mismatch")
+local noteGroups = { zone = "locations", npc = "vendors", event = "events", craft = "crafts" }
+local function notePart(part)
+  local key, value = next(part)
+  return { [key] = key == "item" and value or symbol(noteGroups[key], value) }
+end
 local function sourceValue(kind, field, value)
+  if field == "note" and type(value) == "table" then
+    if not value[1] then
+      return notePart(value)
+    end
+    local parts = array()
+    for i, part in ipairs(value) do
+      parts[i] = notePart(part)
+    end
+    return parts
+  end
   if field == "note" and type(value) == "number" then
     return symbol("note_strings", value)
   end

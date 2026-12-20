@@ -2283,5 +2283,39 @@
     "common",
     "rare",
     "extremely_rare"
+  ],
+  "crafts": [
+    {
+      "symbol": "BLACKSMITHING",
+      "ordinal": 1
+    },
+    {
+      "symbol": "CLOTHING",
+      "ordinal": 2
+    },
+    {
+      "symbol": "ENCHANTING",
+      "ordinal": 3
+    },
+    {
+      "symbol": "ALCHEMY",
+      "ordinal": 4
+    },
+    {
+      "symbol": "PROVISIONING",
+      "ordinal": 5
+    },
+    {
+      "symbol": "WOODWORKING",
+      "ordinal": 6
+    },
+    {
+      "symbol": "JEWELRY_CRAFTING",
+      "ordinal": 7
+    },
+    {
+      "symbol": "SCRIBING",
+      "ordinal": 8
+    }
   ]
 }

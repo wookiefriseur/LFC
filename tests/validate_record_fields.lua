@@ -121,6 +121,15 @@ if env.LFCGeneratedDatabase then
     return nil, id
   end
   env.LibFurnitureCatalogue.Internal.Generated.Install()
+  env.GetCraftingSkillName = function(id)
+    return "craft:" .. id
+  end
+  local ok, err = run("Query.lua")
+  assert(ok, err)
+  local resolve = env.LibFurnitureCatalogue.Internal.Query.ResolveNote
+  local zone = env.LibFurnitureCatalogue.Internal.Constants.ZoneIds.DUNG_IA
+  assert(resolve({ zone = zone }) == env.GetZoneNameById(zone))
+  assert(resolve({ craft = 6 }) == env.GetCraftingSkillName(6))
   local count = 0
   for id in pairs(env.LFCGeneratedDatabase.items) do
     for _, record in ipairs(env.LibFurnitureCatalogue.Internal.Generated.Records(id)) do

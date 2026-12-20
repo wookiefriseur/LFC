@@ -111,6 +111,19 @@ class GeneratedDatabaseTests(unittest.TestCase):
         self.assertEqual(constants['metadata']['test_vendors'][constants['ids']['test_vendors']['NEW_VENDOR']]['si'], 'SI_NEW_VENDOR')
         self.assertEqual(constants['sourceVocabularies']['vendor'], 'test_vendors')
 
+    def test_drop_note_references(self):
+        item = next(iter(self.catalogue.labels['items']))
+        notes = [{'zone': 'DUNG_IA'}, {'npc': 'ENEMY_AUTOMATON'}, {'event': 'HIGHSEAS'}, {'item': item},
+                 [{'craft': 'CLOTHING'}, {'craft': 'ALCHEMY'}]]
+        self.roundtrip([self.row(source={'type': 'drop', 'note': note}) for note in notes])
+        for note in [{}, [], [notes[0], notes[0]], {'item': -1}, {'zone': 'UNKNOWN_ZONE'},
+                     {'craft': 'UNKNOWN_CRAFT'}, {'zone': 'DUNG_IA', 'item': item}, {'unknown': 1}]:
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                self.catalogue.project(self.row(source={'type': 'drop', 'note': note}))
+        for source in [{'type': 'crown_store'}, {'type': 'drop', 'npc_group': 'ENEMY_RND'}]:
+            with self.assertRaises(ValueError):
+                self.catalogue.project(self.row(source={**source, 'note': notes[0]}))
+
     def test_every_field_and_string_escaping(self):
         source = {
             'type': 'vendor', 'vendor': 'AF', 'subtype': 'achievement',

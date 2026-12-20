@@ -168,7 +168,7 @@ end
 this.GetMats = makeMaterial
 
 local eventDrop = LFC.Internal.Constants.EVENT_DROP
----Resolve one note value: a string id, a literal, or a `{ npc = }` / `{ item = }` part
+---Resolve one note value: a string id, a literal, or a tagged NPC, item, zone or craft reference
 ---@param value string|integer|table
 ---@return string
 local function resolveNote(value)
@@ -181,6 +181,12 @@ local function resolveNote(value)
     end
     if value.npcGroup then
       return resolveNpcGroup(value.npcGroup)
+    end
+    if value.zone then
+      return resolveZone(value.zone)
+    end
+    if value.craft then
+      return GetCraftingSkillName(value.craft)
     end
     if value.item then
       return getItemName(value.item)
