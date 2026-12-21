@@ -269,24 +269,17 @@ local function clear()
 end
 this.Clear = clear
 
-local function log(method, ...)
-  local ok, logger = pcall(LFC.Internal.GetLogger)
-  if ok and logger and type(logger[method]) == "function" then
-    pcall(logger[method], logger, ...)
-  end
-end
-
 local function logDebug(...)
-  log("Debug", ...)
+  LFC.Internal.SafeLog("Debug", ...)
 end
 
 local function logError(...)
-  log("Error", ...)
+  LFC.Internal.SafeLog("Error", ...)
 end
 
 local function setState(value, err)
   lifecycle.current = value
-  lifecycle.error = err ~= nil and tostring(err) or nil
+  lifecycle.error = err ~= nil and LFC.Internal.ErrorText(err) or nil
   LFC.Internal.DBReady = value == state.READY
 end
 
@@ -307,6 +300,7 @@ end
 local function notify(callback)
   local wasNotifying = lifecycle.notifying
   lifecycle.notifying = true
+  -- Restore the flag on error so rescans and rebuilds remain possible
   local ok, err = pcall(callback)
   lifecycle.notifying = wasNotifying
   if not ok then
@@ -664,7 +658,7 @@ local function scanFromFiles(blocking)
     -- a failed build still leaves partial writes behind
     flushDatabaseChange()
     setState(state.FAILED, err)
-    logError("DB build failed: %s", tostring(err))
+    logError("DB build failed: %s", lifecycle.error)
     notify(function()
       publish(apiEvents.SCAN_FAILED, lifecycle.error)
     end)
@@ -706,10 +700,11 @@ local function scanFromFiles(blocking)
       if lifecycle.current ~= state.READY then
         fail(asyncTask.Error)
       else
-        logError("Post-build callback failed: %s", tostring(asyncTask.Error))
+        logError("Post-build callback failed: %s", LFC.Internal.ErrorText(asyncTask.Error))
       end
     end)
   else
+    -- Protect the synch build lifecycle (like OnError does in LibAsync)
     local ok, err = pcall(function()
       for _, step in ipairs(steps) do
         step()
@@ -719,7 +714,7 @@ local function scanFromFiles(blocking)
       if lifecycle.current ~= state.READY then
         fail(err)
       else
-        logError("Post-build callback failed: %s", tostring(err))
+        logError("Post-build callback failed: %s", LFC.Internal.ErrorText(err))
       end
       error(err, 0)
     end

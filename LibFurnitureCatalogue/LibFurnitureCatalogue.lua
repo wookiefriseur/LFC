@@ -80,8 +80,30 @@ local fallbackLogger = setmetatable({}, {
 })
 local logger
 function lib.Internal.GetLogger()
-  if not logger and LibDebugLogger then
-    logger = LibDebugLogger(MAJOR)
+  if not logger then
+    local factory = rawget(_G, "LibDebugLogger")
+    if factory then
+      logger = factory(MAJOR)
+    end
   end
   return logger or fallbackLogger
+end
+
+local function writeLog(method, ...)
+  local target = lib.Internal.GetLogger()
+  target[method](target, ...)
+end
+
+-- Protect logging from external errors, including method lookup
+function lib.Internal.SafeLog(method, ...)
+  pcall(writeLog, method, ...)
+end
+
+-- __tostring on an error could also raise an error, error-ception
+function lib.Internal.ErrorText(err)
+  if type(err) == "string" then
+    return err
+  end
+  local ok, text = pcall(tostring, err)
+  return ok and text or "<unprintable error>"
 end

@@ -132,15 +132,9 @@ end
 -- // START: INTERNAL HELPERS, NOT PART OF THE API //
 --  ================================================
 --
--- The callback registry, plus the two publishers Build.lua fires when a build finishes or fails. In LFC.Internal, not in API table
+-- The callback registry + publishers Build.lua fires when a build finishes or fails
 
-local function logCallbackError(eventName, err)
-  local ok, logger = pcall(internal.GetLogger)
-  if ok then
-    pcall(logger.Error, logger, "Public callback %s failed: %s", eventName, tostring(err))
-  end
-end
-
+-- Isolate public callbacks so a fail cannot skip later listeners.
 local function invokeCallback(eventName, callback, callbackArg, ...)
   local ok, err
   if callbackArg ~= nil then
@@ -149,7 +143,7 @@ local function invokeCallback(eventName, callback, callbackArg, ...)
     ok, err = pcall(callback, ...)
   end
   if not ok then
-    logCallbackError(eventName, err)
+    internal.SafeLog("Error", "Public callback %s failed: %s", eventName, internal.ErrorText(err))
   end
 end
 
@@ -757,7 +751,7 @@ local function noteLegacyCall(name, replacement)
     return
   end
   legacyNoted[name] = true
-  internal.GetLogger():Warn("FurC.%s no longer answers, use LibFurnitureCatalogue.API.%s", name, replacement)
+  internal.SafeLog("Warn", "FurC.%s no longer answers, use LibFurnitureCatalogue.API.%s", name, replacement)
 end
 
 ---@deprecated Use GetEntry

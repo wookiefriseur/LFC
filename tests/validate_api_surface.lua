@@ -190,6 +190,39 @@ for _, name in ipairs({ "GetItemId", "GetItemLink" }) do
   end
 end
 
+-- A broken listener and a broken logger must not interrupt event delivery.
+do
+  local api = env.LibFurnitureCatalogue.API
+  local event = api.Events.SCAN_STARTED
+  local function raise()
+    error("broken logger")
+  end
+  local failure = "callback failed"
+  api.RegisterCallback(event, function()
+    error(failure)
+  end)
+  local delivered = 0
+  api.RegisterCallback(event, function()
+    delivered = delivered + 1
+  end)
+  local function check()
+    delivered = 0
+    internal.PublishEvent(event)
+    assert(delivered == 1, "callback failure interrupted delivery")
+  end
+  check()
+  env.LibDebugLogger = raise
+  check()
+  local logger = setmetatable({}, { __index = raise })
+  env.LibDebugLogger = function()
+    return logger
+  end
+  check()
+  logger.Error = raise
+  failure = setmetatable({}, { __tostring = raise })
+  check()
+end
+
 if #failures > 0 then
   print("API SURFACE VALIDATION FAILED:")
   table.sort(failures)
