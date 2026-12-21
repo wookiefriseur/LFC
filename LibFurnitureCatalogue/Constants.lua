@@ -1,13 +1,12 @@
 -- DB constants: item-source/version enums + source ranking, NPC/location/event name tables
 
-FurC = FurC or {}
-
 local LFC = LibFurnitureCatalogue
+local FC = FurC
 
 --- Collection of some variables for easier access. Not intended as an API. Some values are constants, while others are generated from string localisation and may change between play sessions or game patches.
 local this = {}
 LFC.Internal.Constants = this
-FurC.Constants = this -- TODO: move alias to LFC.Internal
+FC.Constants = this -- TODO: move alias to LFC.Internal
 
 local getZoneStr = GetZoneNameById
 local getCrateStr = GetCrownCrateName

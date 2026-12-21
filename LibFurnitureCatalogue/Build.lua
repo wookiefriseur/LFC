@@ -1,6 +1,7 @@
 -- runtime DB build
 
 local LFC = LibFurnitureCatalogue
+local FC = FurC
 
 local this = {}
 LFC.Internal.Build = this
@@ -363,16 +364,16 @@ local function addSplitFile(dataFile)
     splitFiles[#splitFiles + 1] = dataFile
   end
 end
-addSplitFile(FurC.CrownStore)
-addSplitFile(FurC.Justice)
-addSplitFile(FurC.Fishing)
+addSplitFile(FC.CrownStore)
+addSplitFile(FC.Justice)
+addSplitFile(FC.Fishing)
 
 for _, splitData in ipairs(splitFiles) do
   for versionNumber, versionData in pairs(splitData) do
-    local buckets = FurC.MiscItemSources[versionNumber]
+    local buckets = FC.MiscItemSources[versionNumber]
     if nil == buckets then
       buckets = {}
-      FurC.MiscItemSources[versionNumber] = buckets
+      FC.MiscItemSources[versionNumber] = buckets
     end
     for source, items in pairs(versionData) do
       local existing = buckets[source]
@@ -398,7 +399,8 @@ end
 
 ---@param blocking? boolean scan inline instead of yielding through LibAsync
 local function scanFromFiles(blocking)
-  lifecycle.task = lifecycle.task or (LibAsync and LibAsync:Create("LibFurnitureCatalogue_ScanDataFiles"))
+  local async = rawget(_G, "LibAsync")
+  lifecycle.task = lifecycle.task or (async and async:Create("LibFurnitureCatalogue_ScanDataFiles"))
   local task = lifecycle.task
 
   -- Expects [zone][vendor][itemId]
@@ -448,15 +450,15 @@ local function scanFromFiles(blocking)
       end
     end
 
-    for versionNumber, versionData in pairs(FurC.Recipes) do
+    for versionNumber, versionData in pairs(FC.Recipes) do
       scanArray(versionData, versionNumber, src.CRAFTING)
     end
 
-    for versionNumber, versionData in pairs(FurC.RolisRecipes) do
+    for versionNumber, versionData in pairs(FC.RolisRecipes) do
       scanArray(makeKeySet(versionData), versionNumber, src.CRAFTING)
     end
 
-    for versionNumber, versionData in pairs(FurC.FaustinaRecipes) do
+    for versionNumber, versionData in pairs(FC.FaustinaRecipes) do
       scanArray(makeKeySet(versionData), versionNumber, src.CRAFTING)
     end
   end
@@ -464,7 +466,7 @@ local function scanFromFiles(blocking)
   -- Rows that name their own source
   -- (writ vendor rows do not, because FurC.Rolis/FurC.Faustina already carry them)
   local function scanRecipeSources()
-    for recipeId, row in pairs(FurC.RecipeSources) do
+    for recipeId, row in pairs(FC.RecipeSources) do
       if type(row) == "table" and nil ~= row.source then
         local itemId, blueprintId = resolveRecipe(recipeId)
         if nil == itemId then
@@ -488,16 +490,16 @@ local function scanFromFiles(blocking)
       end
     end
 
-    for versionNumber, versionData in pairs(FurC.Rolis) do
+    for versionNumber, versionData in pairs(FC.Rolis) do
       scanVendorTable(versionData, versionNumber)
     end
-    for versionNumber, versionData in pairs(FurC.Faustina) do
+    for versionNumber, versionData in pairs(FC.Faustina) do
       scanVendorTable(versionData, versionNumber)
     end
   end
 
   local function scanFestivalFiles()
-    for versionNumber, versionData in pairs(FurC.EventItems) do
+    for versionNumber, versionData in pairs(FC.EventItems) do
       for eventName, eventData in pairs(versionData) do
         for _, eventItemData in pairs(eventData) do
           for itemId in pairs(eventItemData) do
@@ -509,7 +511,7 @@ local function scanFromFiles(blocking)
   end
 
   local function scanMiscItemFile()
-    for versionNumber, versionData in pairs(FurC.MiscItemSources) do
+    for versionNumber, versionData in pairs(FC.MiscItemSources) do
       for origin, originData in pairs(versionData) do
         local covered = legacyMirror[originData]
         if covered ~= true then
@@ -531,7 +533,7 @@ local function scanFromFiles(blocking)
   end
 
   local function scanCrownStore()
-    for versionNumber, versionData in pairs(FurC.CrownStore) do
+    for versionNumber, versionData in pairs(FC.CrownStore) do
       for origin, originData in pairs(versionData) do
         for itemId, row in pairs(originData) do
           local itemLink = getItemLink(itemId)
@@ -550,7 +552,7 @@ local function scanFromFiles(blocking)
   end
 
   local function scanAntiquities()
-    for versionNumber, versionData in pairs(FurC.Antiquities) do
+    for versionNumber, versionData in pairs(FC.Antiquities) do
       for origin, originData in pairs(versionData) do
         for itemId in pairs(originData) do
           local itemLink = getItemLink(itemId)
@@ -565,7 +567,7 @@ local function scanFromFiles(blocking)
   end
 
   local function scanJustice()
-    for versionNumber, versionData in pairs(FurC.Justice) do
+    for versionNumber, versionData in pairs(FC.Justice) do
       for origin, originData in pairs(versionData) do
         for itemId in pairs(originData) do
           local itemLink = getItemLink(itemId)
@@ -580,7 +582,7 @@ local function scanFromFiles(blocking)
   end
 
   local function scanFishing()
-    for versionNumber, versionData in pairs(FurC.Fishing) do
+    for versionNumber, versionData in pairs(FC.Fishing) do
       for origin, originData in pairs(versionData) do
         for itemId in pairs(originData) do
           local itemLink = getItemLink(itemId)
@@ -595,24 +597,24 @@ local function scanFromFiles(blocking)
   end
 
   local function scanVendorFiles()
-    for versionNumber, versionData in pairs(FurC.HomeGoodsFurnisher or {}) do
+    for versionNumber, versionData in pairs(FC.HomeGoodsFurnisher or {}) do
       for zoneName, zoneData in pairs(versionData) do
         parseZoneData(zoneName, zoneData, versionNumber, src.HOME_GOODS)
       end
     end
-    for versionNumber, versionData in pairs(FurC.AchievementVendors) do
+    for versionNumber, versionData in pairs(FC.AchievementVendors) do
       for zoneName, zoneData in pairs(versionData) do
         parseZoneData(zoneName, zoneData, versionNumber, src.VENDOR)
       end
     end
 
-    for versionNumber, vendorData in pairs(FurC.LuxuryFurnisher) do
+    for versionNumber, vendorData in pairs(FC.LuxuryFurnisher) do
       for itemId in pairs(vendorData) do
         addDatabaseEntry(itemId, { origin = src.LUXURY, version = versionNumber })
       end
     end
 
-    for versionNumber, versionData in pairs(FurC.PVP) do
+    for versionNumber, versionData in pairs(FC.PVP) do
       for zoneName, zoneData in pairs(versionData) do
         parseZoneData(zoneName, zoneData, versionNumber, src.PVP)
       end
@@ -620,12 +622,12 @@ local function scanFromFiles(blocking)
   end
 
   local function scanRumours()
-    for versionNumber, items in pairs(FurC.Rumours) do
+    for versionNumber, items in pairs(FC.Rumours) do
       for itemId in pairs(items) do
         addDatabaseEntry(itemId, { origin = src.RUMOUR, version = versionNumber })
       end
     end
-    for _, blueprintId in pairs(FurC.RumourRecipes) do
+    for _, blueprintId in pairs(FC.RumourRecipes) do
       local blueprintLink = getItemLink(blueprintId)
       local itemLink = GetItemLinkRecipeResultItemLink(blueprintLink, LINK_STYLE_BRACKETS)
       if #itemLink == 0 then
@@ -755,10 +757,9 @@ end
 this.RebuildDB = rebuildDB
 
 -- Legacy aliases
-FurC = FurC or {}
-FurC.DBQuery = FurC.DBQuery or {}
-FurC.DBQuery.ResolveRecipe = resolveRecipe
-FurC.Upsert = addDatabaseEntry
-FurC.EnsureDB = ensureDB
-FurC.RescanFiles = rescanFiles
-FurC.RebuildDB = rebuildDB
+FC.DBQuery = FC.DBQuery or {}
+FC.DBQuery.ResolveRecipe = resolveRecipe
+FC.Upsert = addDatabaseEntry
+FC.EnsureDB = ensureDB
+FC.RescanFiles = rescanFiles
+FC.RebuildDB = rebuildDB

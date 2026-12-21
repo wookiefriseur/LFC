@@ -1,6 +1,7 @@
 -- Reads and decodes GeneratedDatabase.lua + GeneratedConstants.lua
 
 local LFC = LibFurnitureCatalogue
+local FC = FurC
 local data = assert(LFC.Internal.GeneratedDatabase)
 local vocabulary = assert(LFC.Internal.GeneratedConstants)
 local constants = LFC.Internal.Constants
@@ -348,11 +349,11 @@ function generated.Install()
   local build = LFC.Internal.Build
   blueprintsExist = {}
   LFC.Internal.IgnoredItems = {}
-  FurC.MiscItemSources, FurC.LuxuryFurnisher, FurC.Rolis, FurC.Faustina = {}, {}, {}, {}
+  FC.MiscItemSources, FC.LuxuryFurnisher, FC.Rolis, FC.Faustina = {}, {}, {}, {}
   containers = {}
-  FurC.Books = {}
-  FurC.AchievementVendors, FurC.HomeGoodsFurnisher, FurC.PVP = {}, {}, {}
-  FurC.CrownStore, FurC.Antiquities, FurC.Justice, FurC.Fishing = {}, {}, {}, {}
+  FC.Books = {}
+  FC.AchievementVendors, FC.HomeGoodsFurnisher, FC.PVP = {}, {}, {}
+  FC.CrownStore, FC.Antiquities, FC.Justice, FC.Fishing = {}, {}, {}, {}
   for id, row in pairs(data.items) do
     local mask = 0
     local records = recordsFor(id)
@@ -379,7 +380,7 @@ function generated.Install()
       end
       compatibility.itemDate = record.lastSeen
       if record.source.vendor == constants.NpcIds.MAGES_MYSTIC and not record.source.achievement then
-        bucket(FurC.Books, row[ROW.version])[id] = compatibility
+        bucket(FC.Books, row[ROW.version])[id] = compatibility
       end
       if
         record.source.vendor
@@ -390,7 +391,7 @@ function generated.Install()
           or record.source.type == src.HOME_GOODS
         )
       then
-        local vendors = record.source.type == src.HOME_GOODS and FurC.HomeGoodsFurnisher or FurC.AchievementVendors
+        local vendors = record.source.type == src.HOME_GOODS and FC.HomeGoodsFurnisher or FC.AchievementVendors
         for _, place in ipairs(record.source.locations) do
           local zone = place.location or place.place
           if zone then
@@ -400,13 +401,13 @@ function generated.Install()
           end
         end
       end
-      local view = bucket(FurC.MiscItemSources, row[ROW.version], record.source.type)
+      local view = bucket(FC.MiscItemSources, row[ROW.version], record.source.type)
       view[id] = view[id] or compatibility
       if record.source.type == src.LUXURY then
-        bucket(FurC.LuxuryFurnisher, row[ROW.version])[id] = compatibility
+        bucket(FC.LuxuryFurnisher, row[ROW.version])[id] = compatibility
       end
       if record.source.type == src.ROLIS then
-        local vendor = record.source.vendor == constants.NpcIds.FAUSTINA and FurC.Faustina or FurC.Rolis
+        local vendor = record.source.vendor == constants.NpcIds.FAUSTINA and FC.Faustina or FC.Rolis
         bucket(vendor, row[ROW.version])[row[ROW.blueprint] ~= 0 and row[ROW.blueprint] or id] = compatibility
       end
     end
@@ -438,8 +439,8 @@ function generated.Install()
   for _, container in pairs(containers) do
     table.sort(container.contents)
   end
-  FurC.BookCollections, FurC.FurnishingFolios = {}, {}
-  local byKind = { books = FurC.BookCollections, folio = FurC.FurnishingFolios }
+  FC.BookCollections, FC.FurnishingFolios = {}, {}
+  local byKind = { books = FC.BookCollections, folio = FC.FurnishingFolios }
   for id, container in pairs(containers) do
     local target = byKind[container.kind]
     if target then

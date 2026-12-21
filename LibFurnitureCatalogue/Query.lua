@@ -1,8 +1,8 @@
 -- DB read path: Find, ingredient/material queries, per-source description renderers
 
-local FurC = FurC or {}
-FurC.DBQuery = FurC.DBQuery or {}
-local this = FurC.DBQuery
+local FC = FurC
+FC.DBQuery = FC.DBQuery or {}
+local this = FC.DBQuery
 LibFurnitureCatalogue.Internal.Query = this
 
 local LFC = LibFurnitureCatalogue
@@ -280,11 +280,11 @@ local function bakedDataFiles()
       dataFiles[#dataFiles + 1] = dataFile
     end
   end
-  add(FurC.MiscItemSources)
-  add(FurC.CrownStore)
-  add(FurC.Antiquities)
-  add(FurC.Justice)
-  add(FurC.Fishing)
+  add(FC.MiscItemSources)
+  add(FC.CrownStore)
+  add(FC.Antiquities)
+  add(FC.Justice)
+  add(FC.Fishing)
   if #dataFiles == expected then
     BAKED_DATA_FILES = dataFiles
   end
@@ -330,15 +330,15 @@ end
 ---@param recipeArray? FurCEntry
 ---@return table? row
 local function recipeRow(recipeKey, recipeArray)
-  if nil == FurC.RecipeSources then
+  if nil == FC.RecipeSources then
     return nil
   end
-  local row = FurC.RecipeSources[recipeKey]
+  local row = FC.RecipeSources[recipeKey]
   if nil ~= row then
     return row
   end
   recipeArray = recipeArray or find(recipeKey)
-  return FurC.RecipeSources[recipeArray.blueprint or recipeKey]
+  return FC.RecipeSources[recipeArray.blueprint or recipeKey]
 end
 
 local function getCraftingSkillType(recipeKey, recipeArray)
@@ -446,10 +446,10 @@ local function vendorRecord(rec, recipeKey, version, data, source)
 end
 
 local function luxuryRecord(rec, recipeKey, version)
-  local versionData = FurC.LuxuryFurnisher[version]
+  local versionData = FC.LuxuryFurnisher[version]
   local itemData = versionData and versionData[recipeKey]
   if not itemData then
-    for _, vData in pairs(FurC.LuxuryFurnisher) do
+    for _, vData in pairs(FC.LuxuryFurnisher) do
       if vData[recipeKey] then
         itemData = vData[recipeKey]
         break
@@ -481,9 +481,9 @@ local function pvpRecord(rec, recipeKey, version)
     end
   end
 
-  local vendor, location, item = findIn(FurC.PVP[version])
+  local vendor, location, item = findIn(FC.PVP[version])
   if not item then
-    for _, versionData in pairs(FurC.PVP) do
+    for _, versionData in pairs(FC.PVP) do
       vendor, location, item = findIn(versionData)
       if item then
         break
@@ -508,15 +508,15 @@ end
 
 local function voucherRecord(rec, recipeKey, blueprintId, version)
   local vendor = npcIds.ROLIS
-  local entry = voucherEntry(FurC.Rolis[version], recipeKey, blueprintId)
+  local entry = voucherEntry(FC.Rolis[version], recipeKey, blueprintId)
   if not entry then
-    entry = voucherEntry(FurC.Faustina[version], recipeKey, blueprintId)
-      or voucherEntry(FurC.FaustinaRecipes[version], recipeKey, blueprintId)
+    entry = voucherEntry(FC.Faustina[version], recipeKey, blueprintId)
+      or voucherEntry(FC.FaustinaRecipes[version], recipeKey, blueprintId)
     vendor = npcIds.FAUSTINA
   end
   if not entry then
-    if FurC.FurnishingFolios then
-      for folioId, folioData in pairs(FurC.FurnishingFolios) do
+    if FC.FurnishingFolios then
+      for folioId, folioData in pairs(FC.FurnishingFolios) do
         if folioData.contents then
           for _, contentId in ipairs(folioData.contents) do
             if contentId == recipeKey or contentId == blueprintId then
@@ -543,7 +543,7 @@ local function voucherRecord(rec, recipeKey, blueprintId, version)
 end
 
 local function eventRecord(rec, recipeKey)
-  for _, events in pairs(FurC.EventItems) do
+  for _, events in pairs(FC.EventItems) do
     for eventName, sources in pairs(events) do
       for srcName, items in pairs(sources) do
         local item = items[recipeKey]
@@ -622,7 +622,7 @@ end
 local function crownRecord(rec, recipeKey, recipeArray, source)
   local records = {}
   local versions = {}
-  for version in pairs(FurC.CrownStore or {}) do
+  for version in pairs(FC.CrownStore or {}) do
     versions[#versions + 1] = version
   end
   table.sort(versions)
@@ -633,7 +633,7 @@ local function crownRecord(rec, recipeKey, recipeArray, source)
   local seen = {}
   for _, bucket in ipairs({ src.EDITOR, src.CROWN }) do
     for _, version in ipairs(versions) do
-      local data = FurC.CrownStore[version]
+      local data = FC.CrownStore[version]
       local row = data and data[bucket] and data[bucket][recipeKey]
       if row then
         for _, record in ipairs(crownRecords(rec, row, bucket)) do
@@ -743,15 +743,15 @@ local SOURCE_MODEL = {
     return crownRecord(rec, recipeKey, recipeArray, src.EDITOR)
   end,
   [src.VENDOR] = function(rec, recipeKey, recipeArray)
-    if not vendorRecord(rec, recipeKey, recipeArray.version, FurC.AchievementVendors, src.VENDOR) then
+    if not vendorRecord(rec, recipeKey, recipeArray.version, FC.AchievementVendors, src.VENDOR) then
       miscRecord(rec, recipeKey, recipeArray, src.VENDOR)
     end
   end,
   [src.HOME_GOODS] = function(rec, recipeKey, recipeArray)
-    vendorRecord(rec, recipeKey, recipeArray.version, FurC.HomeGoodsFurnisher, src.HOME_GOODS)
+    vendorRecord(rec, recipeKey, recipeArray.version, FC.HomeGoodsFurnisher, src.HOME_GOODS)
   end,
   [src.ACHIEVEMENT] = function(rec, recipeKey, recipeArray)
-    vendorRecord(rec, recipeKey, recipeArray.version, FurC.AchievementVendors, src.ACHIEVEMENT)
+    vendorRecord(rec, recipeKey, recipeArray.version, FC.AchievementVendors, src.ACHIEVEMENT)
   end,
   [src.LUXURY] = function(rec, recipeKey, recipeArray)
     luxuryRecord(rec, recipeKey, recipeArray.version)

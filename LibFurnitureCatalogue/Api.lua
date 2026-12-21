@@ -90,6 +90,7 @@
 -- LibFurnitureCatalogue.Internal is not public API
 --
 local LFC = LibFurnitureCatalogue
+local FC = FurC
 local api = LFC.API
 local internal = LFC.Internal
 local lifecycle = internal.Lifecycle
@@ -743,8 +744,6 @@ end
 -- So the names stay callable and answer the miss value of their old contract. No data comes back through FurC any more, migrate to the API above for that!
 ---------------------------------------------------------------------------
 
-FurC = FurC or {}
-
 local legacyNoted = {}
 local function noteLegacyCall(name, replacement)
   if legacyNoted[name] then
@@ -756,35 +755,35 @@ end
 
 ---@deprecated Use GetEntry
 ---@return table entry always empty
-function FurC.Find()
+function FC.Find()
   noteLegacyCall("Find", "GetEntry")
   return {}
 end
 
 ---@deprecated Use GetItemDescription
 ---@return string description always empty
-function FurC.GetItemDescription()
+function FC.GetItemDescription()
   noteLegacyCall("GetItemDescription", "GetItemDescription")
   return ""
 end
 
 ---@deprecated Use GetIngredients
 ---@return table ingredients always empty
-function FurC.GetIngredients()
+function FC.GetIngredients()
   noteLegacyCall("GetIngredients", "GetIngredients")
   return {}
 end
 
 ---@deprecated Use GetIngredients, and format the map yourself
 ---@return string mats always empty
-function FurC.GetMats()
+function FC.GetMats()
   noteLegacyCall("GetMats", "GetIngredients")
   return ""
 end
 
 -- no DB behind these two
 ---@deprecated Use LibFurnitureCatalogue.API.GetItemId
-FurC.GetItemId = api.GetItemId
+FC.GetItemId = api.GetItemId
 
 ---@deprecated Use LibFurnitureCatalogue.API.GetItemLink
-FurC.GetItemLink = api.GetItemLink
+FC.GetItemLink = api.GetItemLink
