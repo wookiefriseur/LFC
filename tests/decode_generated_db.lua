@@ -1,11 +1,12 @@
 local directory, destination, fixture, runtimeRoot = unpack(arg, 1, 4)
-local env = { assert = assert }
+local internal = {}
+local env = { assert = assert, LibFurnitureCatalogue = { Internal = internal } }
 for _, name in ipairs({ "GeneratedConstants.lua", "GeneratedDatabase.lua" }) do
   local chunk = assert(loadfile(directory .. "/" .. name))
   setfenv(chunk, env)
   chunk()
 end
-local constants, database = env.LFCGeneratedConstants, env.LFCGeneratedDatabase
+local constants, database = internal.GeneratedConstants, internal.GeneratedDatabase
 assert(constants.format == 2 and database.format == 2)
 assert(constants.vocabulary == database.vocabulary)
 
@@ -217,7 +218,7 @@ output:close()
 
 if runtimeRoot then
   local sandbox = dofile(runtimeRoot .. "/tests/eso_sandbox.lua")()
-  sandbox.LFCGeneratedConstants = constants
+  sandbox.LibFurnitureCatalogue.Internal.GeneratedConstants = constants
   local chunk = assert(loadfile(runtimeRoot .. "/LibFurnitureCatalogue/Constants.lua"))
   setfenv(chunk, sandbox)
   chunk()

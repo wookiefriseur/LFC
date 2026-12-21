@@ -60,7 +60,8 @@ do
   local api = env.LibFurnitureCatalogue.API
   local versions, keys = api.GetDataVersions(), api.GetDataVersionKeys()
   local latest = 0
-  for name, id in pairs(env.LFCGeneratedConstants.ids.versions) do
+  local ids = internal.GeneratedConstants.ids.versions
+  for name, id in pairs(ids) do
     assert(versions[name] == id, "API version differs from generated vocabulary: " .. name)
     assert(keys[id] == name, "API reverse version differs: " .. name)
     latest = math.max(latest, id)
@@ -72,13 +73,13 @@ do
   assert(api.GetDataVersions().ECHOES == 40 and api.GetDataVersionKeys()[40] == "ECHOES")
 
   local future = latest + 7
-  env.LFCGeneratedConstants.ids.versions.FUTURE_TEST = future
+  ids.FUTURE_TEST = future
   loadInto(env, root .. "/Constants.lua")
   assert(api.GetDataVersions().FUTURE_TEST == future)
   assert(api.GetDataVersionKeys()[future] == "FUTURE_TEST")
   assert(api.GetDataVersions().LATEST == future)
-  assert(env.LFCGeneratedConstants.ids.versions.LATEST == nil)
-  env.LFCGeneratedConstants.ids.versions.FUTURE_TEST = nil
+  assert(ids.LATEST == nil)
+  ids.FUTURE_TEST = nil
   loadInto(env, root .. "/Constants.lua")
 end
 

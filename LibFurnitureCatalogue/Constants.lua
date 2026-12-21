@@ -214,7 +214,7 @@ do
 end
 
 -- Symbol -> one metadata field of a vocabulary the webinterface can extend. A hand-kept copy here missed every value added there.
-local generated = assert(LFCGeneratedConstants)
+local generated = assert(LFC.Internal.GeneratedConstants)
 local function fromVocabulary(key, field)
   local out = {}
   for name, ordinal in pairs(generated.ids[key]) do

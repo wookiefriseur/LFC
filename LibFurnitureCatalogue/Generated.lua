@@ -1,7 +1,8 @@
 -- Reads and decodes GeneratedDatabase.lua + GeneratedConstants.lua
 
 local LFC = LibFurnitureCatalogue
-local data, vocabulary = assert(LFCGeneratedDatabase), assert(LFCGeneratedConstants)
+local data = assert(LFC.Internal.GeneratedDatabase)
+local vocabulary = assert(LFC.Internal.GeneratedConstants)
 local constants = LFC.Internal.Constants
 local src = constants.ItemSources
 local generated = {}

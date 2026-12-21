@@ -63,7 +63,8 @@ for name in pairs(expected) do
 end
 env.SI_FURC_NOTE_TEST_EXISTING = 900001
 
-env.LFCGeneratedConstants = {
+local internal = env.LibFurnitureCatalogue.Internal
+internal.GeneratedConstants = {
   rowFields = { "sources", "version", "blueprint" },
   recordFields = recordFields,
   sourceFieldOffset = #recordFields,
@@ -75,7 +76,7 @@ env.LFCGeneratedConstants = {
     note_strings = { [noteId] = "SI_FURC_NOTE_TEST_EXISTING" },
   },
 }
-env.LFCGeneratedDatabase = { items = items, rumours = {}, blueprints = {} }
+internal.GeneratedDatabase = { items = items, rumours = {}, blueprints = {} }
 local chunk = assert(loadfile(root .. "/LibFurnitureCatalogue/Generated.lua"))
 setfenv(chunk, env)
 chunk()
@@ -90,7 +91,7 @@ end
 -- A drop can carry alternatives. Zone and NPC ordinals resolve through different vocabularies.
 local zone, item, craft = 1436, 145595, 6
 env.SI_TEST_NPC, env.SI_TEST_EVENT = 900003, 900004
-env.LFCGeneratedConstants.metadata = {
+internal.GeneratedConstants.metadata = {
   locations = { { zone = zone } },
   vendors = { { si = "SI_TEST_NPC" } },
   events = { { si = "SI_TEST_EVENT" } },
@@ -120,9 +121,9 @@ end
 checkPack(itemId)
 checkPack(otherItemId)
 
-local layout = env.LFCGeneratedConstants
+local layout = internal.GeneratedConstants
 local firstRecord = #layout.rowFields + 1
-local record = env.LFCGeneratedDatabase.items[itemId][firstRecord]
+local record = internal.GeneratedDatabase.items[itemId][firstRecord]
 local columns = {}
 for i, field in ipairs(layout.sourceFields) do
   columns[field] = layout.sourceFieldOffset + i

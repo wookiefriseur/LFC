@@ -518,9 +518,9 @@ def render(constants, database, labels=None):
     def rows(table):
         return ''.join(f'  [{key}]={lua(row)},{comment(items.get(key, ""))}\n' for key, row in sorted(table.items()))
 
-    data = (HEADER + 'local C=assert(LFCGeneratedConstants,"load GeneratedConstants.lua first")\n'
+    data = (HEADER + 'local C=assert(LibFurnitureCatalogue.Internal.GeneratedConstants,"load GeneratedConstants.lua first")\n'
             f'assert(C.format=={FORMAT} and C.vocabulary=={lua(database["vocabulary"])},"generated vocabulary mismatch")\n'
-            f'LFCGeneratedDatabase={{format={FORMAT},vocabulary=C.vocabulary,\nitems={{\n' + rows(database['items'])
+            f'LibFurnitureCatalogue.Internal.GeneratedDatabase={{format={FORMAT},vocabulary=C.vocabulary,\nitems={{\n' + rows(database['items'])
             + '},\n-- rumours[furnishing or blueprint id] = version\nrumours={\n' + rows(database['rumours'])
             + '},\n-- blueprints[blueprint id] = furnishing id\nblueprints={\n' + rows(database['blueprints']) + '}}\n')
     # Keep the full encoding vocabulary in Python. Ship only lookups read by Constants.lua and Generated.lua.
@@ -531,7 +531,7 @@ def render(constants, database, labels=None):
     runtime['ids'] = {k: v for k, v in constants['ids'].items() if k in named}
     runtime['symbols'] = {k: v for k, v in symbols.items() if runtime_symbols(k)}
     runtime['metadata'] = {k: v for k, v in constants['metadata'].items() if v and k in resolved}
-    return {'GeneratedConstants.lua': HEADER + 'LFCGeneratedConstants=' + lua_block(runtime, note) + '\n', 'GeneratedDatabase.lua': data}
+    return {'GeneratedConstants.lua': HEADER + 'LibFurnitureCatalogue.Internal.GeneratedConstants=' + lua_block(runtime, note) + '\n', 'GeneratedDatabase.lua': data}
 
 
 def verify(output, projection, lua_command, constants, *, check_runtime=False):

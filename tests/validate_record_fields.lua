@@ -101,7 +101,8 @@ for _, rel in ipairs(dataFiles) do
   end
 end
 
-if env.LFCGeneratedDatabase then
+local database = env.LibFurnitureCatalogue.Internal.GeneratedDatabase
+if database then
   local function copy(value)
     if type(value) ~= "table" then
       return value
@@ -131,7 +132,7 @@ if env.LFCGeneratedDatabase then
   assert(resolve({ zone = zone }) == env.GetZoneNameById(zone))
   assert(resolve({ craft = 6 }) == env.GetCraftingSkillName(6))
   local count = 0
-  for id in pairs(env.LFCGeneratedDatabase.items) do
+  for id in pairs(database.items) do
     for _, record in ipairs(env.LibFurnitureCatalogue.Internal.Generated.Records(id)) do
       count = count + 1
       for field in pairs(record.source) do

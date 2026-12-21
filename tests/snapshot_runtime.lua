@@ -1,9 +1,14 @@
 local root, fc, generatedDir, destination = arg[1], arg[2], arg[3], arg[4]
 dofile(fc .. "/.scripts/test_stubs.lua")
-dofile(generatedDir .. "/GeneratedConstants.lua")
-dofile(generatedDir .. "/GeneratedDatabase.lua")
-local blueprints = LFCGeneratedDatabase.blueprints
-LFCGeneratedConstants, LFCGeneratedDatabase = nil, nil
+local function loadBlueprints()
+  local internal = {}
+  local env = { assert = assert, LibFurnitureCatalogue = { Internal = internal } }
+  for _, name in ipairs({ "GeneratedConstants.lua", "GeneratedDatabase.lua" }) do
+    setfenv(assert(loadfile(generatedDir .. "/" .. name)), env)()
+  end
+  return internal.GeneratedDatabase.blueprints
+end
+local blueprints = loadBlueprints()
 local function idOf(link)
   return tonumber(link:match("item:(%d+)"))
 end
