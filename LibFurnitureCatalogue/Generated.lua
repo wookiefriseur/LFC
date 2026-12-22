@@ -364,7 +364,8 @@ function generated.Install()
       if record.source.type == src.IGNORED then
         LFC.Internal.IgnoredItems[id] = true
       end
-      local compatibility = ZO_DeepTableCopy(record.source)
+      -- Only top-level fields change, so no need for a full rebuild
+      local compatibility = ZO_ShallowTableCopy(record.source)
       compatibility.type = nil
       if compatibility.locations then
         local zones = {}
