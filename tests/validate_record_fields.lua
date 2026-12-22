@@ -128,13 +128,22 @@ if database then
   local ok, err = run("Query.lua")
   assert(ok, err)
   local resolve = env.LibFurnitureCatalogue.Internal.Query.ResolveNote
-  local zone = env.LibFurnitureCatalogue.Internal.Constants.ZoneIds.DUNG_IA
+  local constants = env.LibFurnitureCatalogue.Internal.Constants
+  local zone = constants.ZoneIds.DUNG_IA
   assert(resolve({ zone = zone }) == env.GetZoneNameById(zone))
   assert(resolve({ craft = 6 }) == env.GetCraftingSkillName(6))
   local count = 0
   for id in pairs(database.items) do
     for _, record in ipairs(env.LibFurnitureCatalogue.Internal.Generated.Records(id)) do
       count = count + 1
+      local sourceType = record.source.type
+      assert(constants.SourceNames[sourceType], "unknown generated source type for item " .. id)
+      assert(
+        not constants.NotASource[sourceType]
+          and sourceType ~= constants.ItemSources.NONE
+          and sourceType ~= constants.ItemSources.OTHER,
+        "filter used as a generated source for item " .. id
+      )
       for field in pairs(record.source) do
         assert(declared[field], "undeclared generated source field: " .. field)
       end
