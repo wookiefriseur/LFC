@@ -275,12 +275,14 @@ local function recordsFor(id, active)
       end
     else
       assert(source.type, "unknown generated source")
-      if #record[RECORD.cost] == 0 then
+      local costs = record[RECORD.cost]
+      if #costs == 0 then
         result[#result + 1] = { source = source, lastSeen = record[RECORD.last_seen] }
       else
-        for _, cost in ipairs(record[RECORD.cost]) do
+        for index, cost in ipairs(costs) do
           local currency = assert(currencies[symbol("currencies", cost[1])], "unsupported game currency")
-          local origin = ZO_DeepTableCopy(source)
+          -- reuse existing copy if it's just a different currency. Last price can take decoded source, no need to recreate the whole source
+          local origin = index == #costs and source or ZO_DeepTableCopy(source)
           if kind == "crown_store" and currency == CURT_TRADE_BARS then
             origin.type = src.BAZAAR
           end

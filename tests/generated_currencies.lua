@@ -47,14 +47,16 @@ local expected = {
   SEALS = 11,
   ARCHIVAL_FORTUNES = 12,
 }
-local symbols, items = {}, {}
+local symbols, currencyIds, items = {}, {}, {}
 local recordFields = { "type", "version", "cost", "last_seen", "rarity", "container", "blueprint" }
 local noteColumn = #recordFields + 1
-local drop, version, noBlueprint = 1, 2, 0
+local drop, crownStore = 1, 2
+local version, noBlueprint = 2, 0
 local noteId, price = 1, 25
 for name in pairs(expected) do
   local id = #symbols + 1
   symbols[id] = name
+  currencyIds[name] = id
   local record = { drop, version, { { id, price } } }
   if name == "CROWNS" then
     record[noteColumn] = noteId
@@ -71,12 +73,14 @@ internal.GeneratedConstants = {
   sourceFields = { "note" },
   sourceVocabularies = {},
   symbols = {
-    source_types = { [drop] = "drop" },
+    source_types = { [drop] = "drop", [crownStore] = "crown_store" },
     currencies = symbols,
     note_strings = { [noteId] = "SI_FURC_NOTE_TEST_EXISTING" },
   },
 }
 internal.GeneratedDatabase = { items = items, rumours = {}, blueprints = {} }
+local src = internal.Constants.ItemSources
+src.CROWN, src.BAZAAR = 9, 10
 local chunk = assert(loadfile(root .. "/LibFurnitureCatalogue/Generated.lua"))
 setfenv(chunk, env)
 chunk()
@@ -105,8 +109,22 @@ local where, who, what, event, skill = unpack(parts)
 assert(where.zone == zone and who.npc == env.SI_TEST_NPC and what.item == item)
 assert(event == env.SI_TEST_EVENT and skill.craft == craft)
 
+-- Crown Store and Bazaar offers must retain distinct source types regardless of price order
+local multiId = testId + 1
+local crowns, bars = { currencyIds.CROWNS, price }, { currencyIds.TRADE_BARS, price }
+for _, costs in ipairs({ { crowns, bars }, { bars, crowns } }) do
+  local record = { crownStore, version, costs }
+  record[noteColumn] = { item = item }
+  items[multiId] = { 2 ^ (crownStore - 1), version, noBlueprint, record }
+  local offers = internal.Generated.Records(multiId)
+  assert(#offers == 2 and offers[1].source.note ~= offers[2].source.note)
+  for _, result in ipairs(offers) do
+    local expectedType = result.cost.currency == env.CURT_TRADE_BARS and src.BAZAAR or src.CROWN
+    assert(result.source.type == expectedType)
+  end
+end
+
 -- The published API promises packs is always a list
-env.LibFurnitureCatalogue.Internal.Constants.ItemSources.CROWN = 9
 for _, file in ipairs({ "data/GeneratedConstants.lua", "data/GeneratedDatabase.lua", "Generated.lua" }) do
   local load = assert(loadfile(root .. "/LibFurnitureCatalogue/" .. file))
   setfenv(load, env)
