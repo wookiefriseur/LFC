@@ -339,23 +339,12 @@ function generated.Key(id)
   end
 end
 
-local function bucket(table_, version, source)
-  table_[version] = table_[version] or {}
-  if source then
-    table_[version][source] = table_[version][source] or {}
-    return table_[version][source]
-  end
-  return table_[version]
-end
 function generated.Install()
   local build = LFC.Internal.Build
   blueprintsExist = {}
   LFC.Internal.IgnoredItems = {}
-  FC.MiscItemSources, FC.LuxuryFurnisher, FC.Rolis, FC.Faustina = {}, {}, {}, {}
   containers = {}
   FC.Books = {}
-  FC.AchievementVendors, FC.HomeGoodsFurnisher, FC.PVP = {}, {}, {}
-  FC.CrownStore, FC.Antiquities, FC.Justice, FC.Fishing = {}, {}, {}, {}
   for id, row in pairs(data.items) do
     local mask = 0
     local records = recordsFor(id)
@@ -364,54 +353,11 @@ function generated.Install()
       if record.source.type == src.IGNORED then
         LFC.Internal.IgnoredItems[id] = true
       end
-      -- Only top-level fields change, so no need for a full rebuild
-      local compatibility = ZO_ShallowTableCopy(record.source)
-      compatibility.type = nil
-      if compatibility.locations then
-        local zones = {}
-        for _, place in ipairs(compatibility.locations) do
-          if place.location then
-            zones[#zones + 1] = place.location
-          end
-          compatibility.place = compatibility.place or place.place
-        end
-        compatibility.locations = #zones > 1 and zones or nil
-        compatibility.location = #zones == 1 and zones[1] or nil
-      end
-      if record.cost then
-        compatibility.itemPrice, compatibility.currency = record.cost.amount, record.cost.currency
-      end
-      compatibility.itemDate = record.lastSeen
+      -- FC <= 9.0.0 filters books by version and item ID
       if record.source.vendor == constants.NpcIds.MAGES_MYSTIC and not record.source.achievement then
-        bucket(FC.Books, row[ROW.version])[id] = compatibility
-      end
-      if
-        record.source.vendor
-        and record.source.locations
-        and (
-          record.source.type == src.VENDOR
-          or record.source.type == src.ACHIEVEMENT
-          or record.source.type == src.HOME_GOODS
-        )
-      then
-        local vendors = record.source.type == src.HOME_GOODS and FC.HomeGoodsFurnisher or FC.AchievementVendors
-        for _, place in ipairs(record.source.locations) do
-          local zone = place.location or place.place
-          if zone then
-            local locations = bucket(vendors, row[ROW.version], zone)
-            locations[record.source.vendor] = locations[record.source.vendor] or {}
-            locations[record.source.vendor][id] = compatibility
-          end
-        end
-      end
-      local view = bucket(FC.MiscItemSources, row[ROW.version], record.source.type)
-      view[id] = view[id] or compatibility
-      if record.source.type == src.LUXURY then
-        bucket(FC.LuxuryFurnisher, row[ROW.version])[id] = compatibility
-      end
-      if record.source.type == src.ROLIS then
-        local vendor = record.source.vendor == constants.NpcIds.FAUSTINA and FC.Faustina or FC.Rolis
-        bucket(vendor, row[ROW.version])[row[ROW.blueprint] ~= 0 and row[ROW.blueprint] or id] = compatibility
+        local version = row[ROW.version]
+        FC.Books[version] = FC.Books[version] or {}
+        FC.Books[version][id] = true
       end
     end
     local blueprint = rowBlueprint(row)
