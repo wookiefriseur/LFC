@@ -258,16 +258,16 @@ end
 this.Clear = clear
 
 local function logDebug(...)
-  LFC.Internal.SafeLog("Debug", ...)
+  LFC.Internal.Log("Debug", ...)
 end
 
 local function logError(...)
-  LFC.Internal.SafeLog("Error", ...)
+  LFC.Internal.Log("Error", ...)
 end
 
 local function setState(value, err)
   lifecycle.current = value
-  lifecycle.error = err ~= nil and LFC.Internal.ErrorText(err) or nil
+  lifecycle.error = err ~= nil and tostring(err) or nil
   LFC.Internal.DBReady = value == state.READY
 end
 
@@ -288,12 +288,8 @@ end
 local function notify(callback)
   local wasNotifying = lifecycle.notifying
   lifecycle.notifying = true
-  -- Restore the flag on error so rescans and rebuilds remain possible
-  local ok, err = pcall(callback)
+  callback()
   lifecycle.notifying = wasNotifying
-  if not ok then
-    error(err, 0)
-  end
 end
 
 local function parseFurnitureItem(itemLink, override) -- saves to DB, returns recipeArray
@@ -377,11 +373,12 @@ local function scanFromFiles(blocking)
       if lifecycle.current ~= state.READY then
         fail(asyncTask.Error)
       else
-        logError("Post-build callback failed: %s", LFC.Internal.ErrorText(asyncTask.Error))
+        -- this should never be reached, unless we broke the lifecycle code
+        logError("Post-build callback failed: %s", tostring(asyncTask.Error))
       end
     end)
   else
-    -- Protect the synch build lifecycle (like OnError does in LibAsync)
+    -- Protect sync build lifecycle so we don't get stuck during it (like OnError does in LibAsync)
     local ok, err = pcall(function()
       install()
       finish()
@@ -390,7 +387,7 @@ local function scanFromFiles(blocking)
       if lifecycle.current ~= state.READY then
         fail(err)
       else
-        logError("Post-build callback failed: %s", LFC.Internal.ErrorText(err))
+        logError("Post-build callback failed: %s", tostring(err))
       end
       error(err, 0)
     end

@@ -135,7 +135,7 @@ end
 --
 -- The callback registry + publishers Build.lua fires when a build finishes or fails
 
--- Isolate public callbacks so a fail cannot skip later listeners.
+-- Isolate public callbacks so a fail cannot skip later listeners or bleed into others
 local function invokeCallback(eventName, callback, callbackArg, ...)
   local ok, err
   if callbackArg ~= nil then
@@ -144,7 +144,7 @@ local function invokeCallback(eventName, callback, callbackArg, ...)
     ok, err = pcall(callback, ...)
   end
   if not ok then
-    internal.SafeLog("Error", "Public callback %s failed: %s", eventName, internal.ErrorText(err))
+    internal.Log("Error", "Public callback %s failed: %s", eventName, tostring(err))
   end
 end
 
@@ -750,7 +750,7 @@ local function noteLegacyCall(name, replacement)
     return
   end
   legacyNoted[name] = true
-  internal.SafeLog("Warn", "FurC.%s no longer answers, use LibFurnitureCatalogue.API.%s", name, replacement)
+  internal.Log("Warn", "FurC.%s no longer answers, use LibFurnitureCatalogue.API.%s", name, replacement)
 end
 
 ---@deprecated Use GetEntry

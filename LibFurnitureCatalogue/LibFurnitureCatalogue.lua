@@ -89,21 +89,8 @@ function lib.Internal.GetLogger()
   return logger or fallbackLogger
 end
 
-local function writeLog(method, ...)
+-- trust LibDebugLogger to handle errors
+function lib.Internal.Log(method, ...)
   local target = lib.Internal.GetLogger()
   target[method](target, ...)
-end
-
--- Protect logging from external errors, including method lookup
-function lib.Internal.SafeLog(method, ...)
-  pcall(writeLog, method, ...)
-end
-
--- __tostring on an error could also raise an error, error-ception
-function lib.Internal.ErrorText(err)
-  if type(err) == "string" then
-    return err
-  end
-  local ok, text = pcall(tostring, err)
-  return ok and text or "<unprintable error>"
 end
