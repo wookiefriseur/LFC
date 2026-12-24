@@ -461,7 +461,7 @@ end
 ---@field partOf integer|nil item id of the container, folio or collection the item is bought as part of
 ---@field container integer|nil item id of the container it is found in
 ---@field containerKind (integer|integer[])|nil locale string id(s) naming a kind of container, resolve with GetString
----@field npcClass (integer|integer[])|nil monster social class string id(s), the game's own, resolve with GetString
+---@field npcClass (integer|string|(integer|string)[])|nil monster social class string id(s), the game's own, resolve with LFC.Internal.Constants.Resolvers.NpcClass. A string is the name of a string id that was removed from the game
 ---@field leads true|nil the antiquity is assembled from several leads; the player's codex has the count
 ---@field rarity integer|nil locale string id naming how rare the source is, resolve with GetString
 

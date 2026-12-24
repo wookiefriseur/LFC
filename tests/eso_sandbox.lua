@@ -46,6 +46,14 @@ local function makeSandbox(root)
     local chunk = assert(loadfile(root .. "/data/GeneratedConstants.lua"))
     setfenv(chunk, env)
     chunk()
+    -- Client defines string ids as plain globals, so rawget has to find ones the vocabulary names
+    for _, group in pairs(env.LibFurnitureCatalogue.Internal.GeneratedConstants.metadata) do
+      for _, meta in pairs(group) do
+        if type(meta) == "table" and meta.si then
+          rawset(env, meta.si, env[meta.si])
+        end
+      end
+    end
   end
   return env
 end

@@ -15,8 +15,11 @@ local function getStr(id)
   return GetString(id)
 end
 
---- Monster Social Classes are the game's strings, not ours (missing one renders empty)
+--- Monster Social Classes are the game's strings, not ours (a missing one shows its raw name, so it gets reported)
 local function getNpcClassStr(id)
+  if type(id) == "string" then
+    return id
+  end
   return (id and sFormat("<<1>>", GetString(id))) or ""
 end
 
@@ -335,7 +338,7 @@ local SOCIAL_CLASS_STRINGS = {
 
 this.NpcClassIds = {}
 for key, stringId in pairs(SOCIAL_CLASS_STRINGS) do
-  this.NpcClassIds[key] = _G[stringId]
+  this.NpcClassIds[key] = rawget(_G, stringId) or stringId -- in case those get patched out
 end
 
 -- Groups of enemies, rendered plural
@@ -344,9 +347,7 @@ this.NpcGroupIds = stringsOf("npc_groups")
 this.NPC = {}
 this.NpcByName = {}
 deriveNames(this.NpcIds, getStr, this.NPC, this.NpcByName)
-deriveNames(SOCIAL_CLASS_STRINGS, function(stringId)
-  return getNpcClassStr(_G[stringId])
-end, this.NPC, this.NpcByName)
+deriveNames(this.NpcClassIds, getNpcClassStr, this.NPC, this.NpcByName)
 deriveNames(this.NpcGroupIds, getNpcGroupStr, this.NPC, this.NpcByName)
 
 this.AchievementIds = { UNKNOWN = 0 }

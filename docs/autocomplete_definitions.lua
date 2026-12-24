@@ -420,6 +420,14 @@ SI_MONSTERSOCIALCLASS46 = 1065
 ---@type MonsterSocialClass Daedra
 SI_MONSTERSOCIALCLASS47 = 1066
 
+-- LIBS
+
+----------------------------
+-- LibFurnitureCatalogue
+----------------------------
+
+LibFurnitureCatalogue = {}
+
 -- ////// END   : Manual entries and overrides
 
 -- ////// START : GENERATED FROM LibFurnitureCatalogue/locale/en.lua

@@ -87,6 +87,9 @@ local function resolve(group, id)
     return result
   end
   local meta = assert(vocabulary.metadata[group][id], "missing generated game identifier")
+  if group == "npc_classes" then
+    return rawget(_G, meta.si) or meta.si -- a patch could drop it, show its raw name then
+  end
   return meta.zone or meta.item or meta.crate or meta.skill_line or assert(_G[meta.si], meta.si)
 end
 local function placements(values)
