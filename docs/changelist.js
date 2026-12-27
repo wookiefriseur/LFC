@@ -90,13 +90,10 @@ function numericOf(path, value) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-// A change of magnitude rather than of value: the digit count moved, or the ratio is a factor of ten either way.
+// The new number is at least ten times larger or smaller.
 function isMagnitudeJump(a, b) {
-  if (a == null || b == null || a === b) return false;
-  const digits = (n) => String(Math.abs(Math.trunc(n))).length;
-  if (digits(a) !== digits(b)) return true;
-  if (a === 0 || b === 0) return false;
-  const ratio = Math.abs(b) / Math.abs(a);
+  if (a == null || b == null || a === 0 || b === 0) return false;
+  const ratio = Math.abs(b / a);
   return ratio >= 10 || ratio <= 0.1;
 }
 

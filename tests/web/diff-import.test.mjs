@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { DirtyBuffer, serialiseDiff, buildIssueBody } from "../../docs/diff.js";
 import { readDiff, planDiff, applySteps } from "../../docs/diff-import.js";
 import { canonicalSource } from "../../docs/validate.js";
+import { changeRows } from "../../docs/changelist.js";
 
 const DATA = new URL("../../docs/data/", import.meta.url);
 const enums = JSON.parse(fs.readFileSync(new URL("enums.json", DATA)));
@@ -209,4 +210,16 @@ test("a name line of another game language is compared with that language's name
   assert.deepEqual(errors, []);
   assert.deepEqual(asked, [["items", 94097, "de"]]);
   assert.equal(steps[0].before, "Alt");
+});
+
+test("TENFOLD marks a factor of ten!", () => {
+  const marked = (from, to) => {
+    const record = (amount) => ({ id: 224921, source: { type: "vendor", vendor: "HGF" }, cost: [{ currency: "GOLD", amount }], availability: { version: "THIEVES" } });
+    const buffer = new DirtyBuffer();
+    buffer.update("vendor#0", record(from), record(to), "vendor");
+    const [row] = changeRows(buffer, { enums });
+    return row.markers.includes("TENFOLD");
+  };
+  for (const [from, to] of [[90, 100], [9000, 10000], [10000, 9000], [10, 99], [0, 5000]]) assert.equal(marked(from, to), false, `${from} -> ${to}`);
+  for (const [from, to] of [[4000, 40000], [3000, 300], [50, 5000]]) assert.equal(marked(from, to), true, `${from} -> ${to}`);
 });
