@@ -16,7 +16,7 @@
 {"id":134675,"source":{"type":"writ_vendor","vendor":"FAUSTINA"},"cost":[{"currency":"WRIT_VOUCHERS","amount":500}],"availability":{"version":"DRAGONS"}}
 {"id":137870,"source":{"type":"writ_vendor","vendor":"FAUSTINA"},"cost":[{"currency":"WRIT_VOUCHERS","amount":125}],"availability":{"version":"ALTMER"}}
 {"id":137947,"source":{"type":"writ_vendor","vendor":"FAUSTINA"},"cost":[{"currency":"WRIT_VOUCHERS","amount":250}],"availability":{"version":"ALTMER"}}
-{"id":139391,"source":{"type":"writ_vendor","vendor":"FAUSTINA","achievement":1801},"cost":[{"currency":"WRIT_VOUCHERS","amount":10}],"availability":{"version":"DRAGONS"}}
+{"id":139391,"source":{"type":"writ_vendor","vendor":"FAUSTINA","achievement":2227},"cost":[{"currency":"WRIT_VOUCHERS","amount":10}],"availability":{"version":"DRAGONS"}}
 {"id":171568,"source":{"type":"writ_vendor","vendor":"FAUSTINA","locations":[{"place":"ANY_CAPITAL"}]},"cost":[{"currency":"WRIT_VOUCHERS","amount":1100}],"availability":{"version":"HOMESTEAD"},"container":"folio"}
 {"id":171569,"source":{"type":"writ_vendor","vendor":"FAUSTINA","locations":[{"place":"ANY_CAPITAL"}]},"cost":[{"currency":"WRIT_VOUCHERS","amount":600}],"availability":{"version":"REACH"},"container":"folio"}
 {"id":171571,"source":{"type":"writ_vendor","vendor":"FAUSTINA","locations":[{"place":"ANY_CAPITAL"}]},"cost":[{"currency":"WRIT_VOUCHERS","amount":600}],"availability":{"version":"DRAGONS"},"container":"folio"}
