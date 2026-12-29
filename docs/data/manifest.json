@@ -28,19 +28,19 @@
       "name": "vendor.jsonl",
       "type": "vendor",
       "records": 1386,
-      "digest": "8ff0550ce565f0f2"
+      "digest": "c59afc81949ab3d3"
     },
     {
       "name": "pvp_vendor.jsonl",
       "type": "pvp_vendor",
       "records": 84,
-      "digest": "091f905dff6fda54"
+      "digest": "f55240b8ae42a10b"
     },
     {
       "name": "writ_vendor.jsonl",
       "type": "writ_vendor",
       "records": 56,
-      "digest": "4bd5eb077ca387e1"
+      "digest": "ecc3920a6aeadd6b"
     },
     {
       "name": "luxury.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "23cb3dabbf503973",
+  "digest": "20a37f8b6199adac",
   "counts": {
     "records": 10215,
     "ids": 12489,

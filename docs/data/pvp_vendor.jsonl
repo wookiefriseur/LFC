@@ -71,7 +71,7 @@
 {"id":120038,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":935},"cost":[{"currency":"AP","amount":250000}],"availability":{"version":"HOMESTEAD"}}
 {"id":120075,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":705},"cost":[{"currency":"AP","amount":200000}],"availability":{"version":"HOMESTEAD"}}
 {"id":120079,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":114},"cost":[{"currency":"AP","amount":100000}],"availability":{"version":"HOMESTEAD"}}
-{"id":153751,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":2510},"cost":[{"currency":"AP","amount":2000000}],"availability":{"version":"SCALES"}}
+{"id":153751,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":2510},"cost":[{"currency":"AP","amount":2000000}],"availability":{"version":"SCALES"},"notes":"or 2511 (i think only furnishing which can be bought via 2 achieves)"}
 {"id":203600,"source":{"type":"pvp_vendor","vendor":"AF","locations":[{"location":"CYRO"}],"achievement":3985},"cost":[{"currency":"AP","amount":1000000}],"availability":{"version":"BASE43"}}
 {"id":211572,"source":{"type":"pvp_vendor","vendor":"COLL_MERCH","locations":[{"location":"IMPCITY"}]},"cost":[{"currency":"TEL_VAR","amount":18000}],"availability":{"version":"BASE44"}}
 {"id":211573,"source":{"type":"pvp_vendor","vendor":"COLL_MERCH","locations":[{"location":"IMPCITY"}]},"cost":[{"currency":"TEL_VAR","amount":16000}],"availability":{"version":"BASE44"}}
