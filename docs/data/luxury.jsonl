@@ -84,9 +84,9 @@
 {"id":126562,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":50000}],"availability":{"version":"MORROWIND","last_seen":"2026-12-25"}}
 {"id":126563,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"MORROWIND","last_seen":"2026-12-25"}}
 {"id":126564,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"MORROWIND","last_seen":"2026-12-19"}}
-{"id":126565,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-05"}}
-{"id":126566,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-05"}}
-{"id":126567,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-05"}}
+{"id":126565,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"MORROWIND","last_seen":"2027-01-01"}}
+{"id":126566,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"MORROWIND","last_seen":"2027-01-01"}}
+{"id":126567,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"MORROWIND","last_seen":"2027-01-01"}}
 {"id":126569,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-12"}}
 {"id":126570,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-12"}}
 {"id":126571,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"MORROWIND","last_seen":"2025-12-12"}}
@@ -207,7 +207,7 @@
 {"id":134846,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"DRAGONS","last_seen":"2026-12-11"}}
 {"id":139092,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":24000}],"availability":{"version":"DRAGONS","last_seen":"2026-12-19"}}
 {"id":139093,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3500}],"availability":{"version":"DRAGONS","last_seen":"2026-12-25"}}
-{"id":139094,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":40000}],"availability":{"version":"DRAGONS","last_seen":"2025-12-05"}}
+{"id":139094,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":40000}],"availability":{"version":"DRAGONS","last_seen":"2027-01-01"}}
 {"id":139095,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":650}],"availability":{"version":"DRAGONS","last_seen":"2025-12-12"}}
 {"id":139096,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":1000}],"availability":{"version":"DRAGONS","last_seen":"2025-12-12"}}
 {"id":139097,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"DRAGONS","last_seen":"2025-12-19"}}
@@ -276,7 +276,7 @@
 {"id":151864,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4000}],"availability":{"version":"KITTY","last_seen":"2026-08-07"}}
 {"id":151865,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4000}],"availability":{"version":"KITTY","last_seen":"2026-08-07"}}
 {"id":151866,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"KITTY","last_seen":"2026-08-07"}}
-{"id":151915,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":5000}],"availability":{"version":"KITTY","last_seen":"2025-12-05"}}
+{"id":151915,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":5000}],"availability":{"version":"KITTY","last_seen":"2027-01-01"}}
 {"id":151944,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"KITTY","last_seen":"2025-12-12"}}
 {"id":151945,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":450}],"availability":{"version":"KITTY","last_seen":"2025-12-19"}}
 {"id":151946,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"KITTY","last_seen":"2025-12-26"}}
@@ -331,7 +331,7 @@
 {"id":159451,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":12000}],"availability":{"version":"HARROW","last_seen":"2026-12-11"}}
 {"id":159454,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4000}],"availability":{"version":"HARROW","last_seen":"2026-12-19"}}
 {"id":159455,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3500}],"availability":{"version":"HARROW","last_seen":"2026-12-25"}}
-{"id":165998,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SKYRIM","last_seen":"2025-12-05"}}
+{"id":165998,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SKYRIM","last_seen":"2027-01-01"}}
 {"id":165999,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SKYRIM","last_seen":"2025-12-12"}}
 {"id":166000,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4000}],"availability":{"version":"SKYRIM","last_seen":"2025-12-19"}}
 {"id":166001,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":7000}],"availability":{"version":"SKYRIM","last_seen":"2025-12-26"}}
@@ -388,7 +388,7 @@
 {"id":175761,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":12000}],"availability":{"version":"BLACKW","last_seen":"2026-12-11"}}
 {"id":175762,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":12000}],"availability":{"version":"BLACKW","last_seen":"2026-12-19"}}
 {"id":175763,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"BLACKW","last_seen":"2026-12-25"}}
-{"id":175764,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"BLACKW","last_seen":"2025-12-05"}}
+{"id":175764,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"BLACKW","last_seen":"2027-01-01"}}
 {"id":175765,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"BLACKW","last_seen":"2025-12-12"}}
 {"id":175766,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":1000}],"availability":{"version":"BLACKW","last_seen":"2025-12-19"}}
 {"id":175767,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"BLACKW","last_seen":"2025-12-26"}}
@@ -445,7 +445,7 @@
 {"id":187792,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"BRETON","last_seen":"2026-12-11"}}
 {"id":187793,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":30000}],"availability":{"version":"BRETON","last_seen":"2026-12-19"}}
 {"id":187794,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":40000}],"availability":{"version":"BRETON","last_seen":"2026-12-25"}}
-{"id":187795,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"BRETON","last_seen":"2025-12-05"}}
+{"id":187795,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":8000}],"availability":{"version":"BRETON","last_seen":"2027-01-01"}}
 {"id":187796,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":35000}],"availability":{"version":"BRETON","last_seen":"2025-12-12"}}
 {"id":189473,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":800}],"availability":{"version":"DEPTHS","last_seen":"2025-12-19"}}
 {"id":189474,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3500}],"availability":{"version":"DEPTHS","last_seen":"2025-12-26"}}
@@ -505,7 +505,7 @@
 {"id":198044,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":1500}],"availability":{"version":"BASED","last_seen":"2025-12-26"}}
 {"id":198045,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":12000}],"availability":{"version":"BASED","last_seen":"2026-02-27"}}
 {"id":198046,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":12000}],"availability":{"version":"BASED","last_seen":"2026-03-06"}}
-{"id":198047,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":35000}],"availability":{"version":"BASED","last_seen":"2025-12-05"}}
+{"id":198047,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":35000}],"availability":{"version":"BASED","last_seen":"2027-01-01"}}
 {"id":198048,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":18000}],"availability":{"version":"BASED","last_seen":"2026-12-19"}}
 {"id":198049,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":50000}],"availability":{"version":"BASED","last_seen":"2026-01-09"}}
 {"id":198050,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"BASED","last_seen":"2026-01-02"}}
@@ -561,7 +561,7 @@
 {"id":204633,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"WEALD","last_seen":"2026-12-25"}}
 {"id":204634,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"WEALD","last_seen":"2026-10-23"}}
 {"id":204635,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"WEALD","last_seen":"2026-10-30"}}
-{"id":210869,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"BASE43","last_seen":"2025-12-05"}}
+{"id":210869,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"BASE43","last_seen":"2027-01-01"}}
 {"id":210870,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"BASE43","last_seen":"2025-12-12"}}
 {"id":210871,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":500}],"availability":{"version":"WEALD","last_seen":"2025-12-19"}}
 {"id":210872,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":2500}],"availability":{"version":"WEALD","last_seen":"2025-12-26"}}
@@ -619,7 +619,7 @@
 {"id":218007,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4000}],"availability":{"version":"SHADOWS","last_seen":"2026-12-11"}}
 {"id":218008,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"SHADOWS","last_seen":"2026-12-19"}}
 {"id":218009,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"BASED","last_seen":"2026-12-25"}}
-{"id":218010,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SHADOWS","last_seen":"2025-12-05"}}
+{"id":218010,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SHADOWS","last_seen":"2027-01-01"}}
 {"id":218011,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":24000}],"availability":{"version":"SHADOWS","last_seen":"2025-12-12"}}
 {"id":218012,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":750}],"availability":{"version":"SHADOWS","last_seen":"2025-12-19"}}
 {"id":218013,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SHADOWS","last_seen":"2025-12-26"}}
@@ -675,3 +675,4 @@
 {"id":227373,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":50000}],"availability":{"version":"ECHOES","last_seen":"2026-12-11"}}
 {"id":227374,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":75000}],"availability":{"version":"ECHOES","last_seen":"2026-12-19"}}
 {"id":227375,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"ECHOES","last_seen":"2026-12-25"}}
+{"id":227376,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"ECHOES","last_seen":"2027-01-01"}}
