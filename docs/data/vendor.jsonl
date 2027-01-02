@@ -132,7 +132,7 @@
 {"id":119933,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"CRAGLORN"}],"achievement":1663,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":5000}],"availability":{"version":"HOMESTEAD"}}
 {"id":119934,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"CRAGLORN"}],"achievement":1664,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":5000}],"availability":{"version":"HOMESTEAD"}}
 {"id":119935,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"CRAGLORN"}],"achievement":909,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"HOMESTEAD"}}
-{"id":119937,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"GOLDCOAST"}],"achievement":1436,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":500000}],"availability":{"version":"HOMESTEAD"}}
+{"id":119937,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"GOLDCOAST"}],"achievement":1436,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":50000}],"availability":{"version":"HOMESTEAD"}}
 {"id":119939,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"GOLDCOAST"}],"achievement":1438,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"HOMESTEAD"}}
 {"id":119940,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"GOLDCOAST"}],"achievement":1439,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"HOMESTEAD"}}
 {"id":119941,"source":{"type":"vendor","vendor":"AF","locations":[{"location":"GOLDCOAST"}],"achievement":1440,"subtype":"achievement"},"cost":[{"currency":"GOLD","amount":2500}],"availability":{"version":"HOMESTEAD"}}

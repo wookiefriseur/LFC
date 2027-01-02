@@ -490,8 +490,8 @@
 {"id":193805,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":25000}],"availability":{"version":"SCRIBE","last_seen":"2026-08-14"}}
 {"id":193806,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SCRIBE","last_seen":"2026-08-21"}}
 {"id":196204,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":15000}],"availability":{"version":"NECROM","last_seen":"2026-09-25"}}
-{"id":196205,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":18000}],"availability":{"version":"NECROM","last_seen":"2026-10-02"}}
-{"id":196206,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":2700}],"availability":{"version":"NECROM","last_seen":"2026-10-09"}}
+{"id":196205,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"NECROM","last_seen":"2026-10-02"}}
+{"id":196206,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"NECROM","last_seen":"2026-10-09"}}
 {"id":196207,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":35000}],"availability":{"version":"NECROM","last_seen":"2026-10-16"}}
 {"id":196208,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3500}],"availability":{"version":"NECROM","last_seen":"2026-11-06"}}
 {"id":196209,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4500}],"availability":{"version":"NECROM","last_seen":"2026-11-06"}}
@@ -540,7 +540,7 @@
 {"id":203582,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":20000}],"availability":{"version":"SCIONS","last_seen":"2026-07-17"}}
 {"id":203583,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"SCIONS","last_seen":"2026-07-24"}}
 {"id":203584,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":60000}],"availability":{"version":"SCIONS","last_seen":"2026-07-31"}}
-{"id":203585,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":9000}],"availability":{"version":"SCIONS","last_seen":"2026-08-07"}}
+{"id":203585,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":10000}],"availability":{"version":"SCIONS","last_seen":"2026-08-07"}}
 {"id":203586,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":3000}],"availability":{"version":"SCIONS","last_seen":"2026-08-14"}}
 {"id":203587,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":80000}],"availability":{"version":"SCIONS","last_seen":"2026-08-21"}}
 {"id":203588,"source":{"type":"luxury","vendor":"LUXF"},"cost":[{"currency":"GOLD","amount":4500}],"availability":{"version":"SCIONS","last_seen":"2026-08-28"}}
