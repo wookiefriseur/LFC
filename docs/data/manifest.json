@@ -28,7 +28,7 @@
       "name": "vendor.jsonl",
       "type": "vendor",
       "records": 1386,
-      "digest": "c59afc81949ab3d3"
+      "digest": "e500d3682b3d6481"
     },
     {
       "name": "pvp_vendor.jsonl",
@@ -46,7 +46,7 @@
       "name": "luxury.jsonl",
       "type": "luxury",
       "records": 678,
-      "digest": "ab6c27397cd5a8af"
+      "digest": "eec4a28afd012daa"
     },
     {
       "name": "event_drop.jsonl",
@@ -70,7 +70,7 @@
       "name": "crown_store.jsonl",
       "type": "crown_store",
       "records": 1735,
-      "digest": "85490f53772b844e"
+      "digest": "b085764c41f44473"
     },
     {
       "name": "recipe.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "f236122c473b57c9",
+  "digest": "fc660874d1e48efa",
   "counts": {
     "records": 10215,
     "ids": 12489,
