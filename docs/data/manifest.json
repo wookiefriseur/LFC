@@ -70,7 +70,7 @@
       "name": "crown_store.jsonl",
       "type": "crown_store",
       "records": 1735,
-      "digest": "b085764c41f44473"
+      "digest": "85490f53772b844e"
     },
     {
       "name": "recipe.jsonl",
@@ -139,7 +139,7 @@
       "digest": "3fc76eaadb5f56ce"
     }
   ],
-  "digest": "fc660874d1e48efa",
+  "digest": "df1a24227c54d8c0",
   "counts": {
     "records": 10215,
     "ids": 12489,
