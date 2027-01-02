@@ -1399,7 +1399,7 @@
 {"id":190940,"source":{"type":"crown_store"},"cost":[{"currency":"CROWNS","amount":1000}],"availability":{"version":"DRUID"}}
 {"id":190941,"source":{"type":"crown_store"},"cost":[{"currency":"CROWNS","amount":1000}],"availability":{"version":"SCRIBE"}}
 {"id":190942,"source":{"type":"crown_store"},"cost":[{"currency":"CROWNS","amount":1000}],"availability":{"version":"SCIONS"}}
-{"id":190945,"source":{"type":"crown_store"},"cost":[{"currency":"CROWNS","amount":3000}],"availability":{"version":"DRUID"}}
+{"id":190945,"source":{"type":"crown_store"},"cost":[{"currency":"CROWNS","amount":2100}],"availability":{"version":"DRUID"}}
 {"id":192405,"source":{"type":"crown_store","packs":["MAORMER"]},"cost":[],"availability":{"version":"DRUID"}}
 {"id":192406,"source":{"type":"crown_store","packs":["MAORMER"]},"cost":[],"availability":{"version":"DRUID"}}
 {"id":192407,"source":{"type":"crown_store","packs":["MAORMER"]},"cost":[],"availability":{"version":"DRUID"}}
