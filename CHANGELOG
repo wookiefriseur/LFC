@@ -1,3 +1,10 @@
+1.6.0 (2027-01-02)
+- corrected many prices and some achievements
+- lux furnishing updates
+- confirmed sources for Beauty Goddess and Markarth Dwarven Relic
+- don't break DB on missing game strings anymore
+- internal refactor and cleanup (thx Baertram)
+
 1.5.0 (2026-12-20)
 - added aetherius crown crate items
 - fixed source for Empathic Portal Remnant (thanks Leila Graylock)
